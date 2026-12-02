@@ -3,7 +3,7 @@
     "projectName": "Plot Intelligence",
     "projectSubtitle": "面向大语言模型的情节数据、生成与评测研究",
     "projectSubtitleEn": "Plot Data Mining, Generation & Evaluation for Large Language Models",
-    "syncedAt": "2026-12-02 11:04 UTC",
+    "syncedAt": "2026-12-02 11:23 UTC",
     "planVersion": "v2.1 (2026-12-02)",
     "currentPhase": "Phase 1–2 · 实证数据体检与多假说审计期",
     "coreQuestion": "大语言模型能否通过学习大规模人类创作的情节数据，获得更强的情节理解、规划与生成能力？",
