@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ClueEdge, ClueNode } from '../types/research';
+import { LiquidSegmented } from './LiquidSegmented';
 
 interface ClueBoardProps {
   nodes: ClueNode[];
@@ -219,18 +220,20 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
     <section className="space-y-5 animate-panel-enter">
       {/* Editorial Header + Pin Filter Controls */}
       <div className="manuscript-card p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--vermilion)' }}>
-              <Pin className="w-3.5 h-3.5" />
-              <span>研究线索板 · 猜想、踩坑与瓶颈推演墙</span>
-            </div>
-            <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight">
-              把所有未解猜想、实测大坑与解法钉在同一块软木板上
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-xl glass-tile inline-flex items-center justify-center shrink-0" style={{ color: 'var(--vermilion)' }}>
+              <Pin className="w-4 h-4" />
+            </span>
+            <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight m-0">
+              研究线索板
             </h2>
-            <p className="text-xs m-0" style={{ color: 'var(--ink-3)' }}>
-              悬停点亮因果红线 · 按住图钉便签可自由拖拽排布 · 点击任意便签翻开完整研究卷宗
-            </p>
+            <span
+              className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
+              style={{ backgroundColor: 'var(--vermilion-soft)', borderColor: 'color-mix(in srgb, var(--vermilion) 26%, transparent)', color: 'var(--vermilion)' }}
+            >
+              {allNodes.length} 线索 · {edges.length} 因果链
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -238,63 +241,39 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
               <button
                 type="button"
                 onClick={() => setPositions({})}
-                className="pressable inline-flex items-center gap-1 px-3 py-1.5 rounded-full border text-xs cursor-pointer"
-                style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', color: 'var(--ink-2)' }}
+                className="liquid-glass pressable inline-flex items-center gap-1 px-3 h-8 rounded-full text-xs cursor-pointer"
+                style={{ color: 'var(--ink-2)' }}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>重置排布</span>
+                <span>重置</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => setComposerOpen((v) => !v)}
-              className="pressable inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              style={{ backgroundColor: 'var(--ink)', color: 'var(--surface)' }}
+              className="liquid-glass pressable inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-semibold cursor-pointer"
+              style={{ color: 'var(--ink)' }}
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5" style={{ color: 'var(--teal)' }} />
               <span>钉上新线索</span>
             </button>
           </div>
         </div>
 
-        {/* Pin Legend & Filter Strip */}
+        {/* Pin Legend & Liquid-Glass Filter Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t text-xs" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setKindFilter('all')}
-              className="pressable px-3 py-1 rounded-full border font-medium cursor-pointer"
-              style={{
-                backgroundColor: kindFilter === 'all' ? 'var(--ink)' : 'var(--bg)',
-                borderColor: kindFilter === 'all' ? 'var(--ink)' : 'var(--border)',
-                color: kindFilter === 'all' ? 'var(--surface)' : 'var(--ink-2)',
-              }}
-            >
-              全部 ({allNodes.length})
-            </button>
-            {(['hypothesis', 'pitfall', 'bottleneck', 'clue'] as const).map((k) => {
-              const meta = KIND_META[k];
-              const cnt = allNodes.filter((n) => n.kind === k).length;
-              const active = kindFilter === k;
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setKindFilter(active ? 'all' : k)}
-                  className="pressable inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-medium cursor-pointer"
-                  style={{
-                    backgroundColor: active ? meta.bg : 'var(--bg)',
-                    borderColor: active ? meta.color : 'var(--border)',
-                    color: active ? meta.color : 'var(--ink-2)',
-                  }}
-                >
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: meta.color }} />
-                  <span>{meta.label}</span>
-                  <span className="font-mono-num text-[11px]">{cnt}</span>
-                </button>
-              );
-            })}
-          </div>
+          <LiquidSegmented
+            ariaLabel="按类型筛选线索便签"
+            value={kindFilter}
+            onChange={setKindFilter}
+            options={[
+              { id: 'all', label: '全部', badge: allNodes.length },
+              { id: 'hypothesis', label: '猜想', badge: allNodes.filter((n) => n.kind === 'hypothesis').length, dotColor: 'var(--ochre)' },
+              { id: 'pitfall', label: '大坑', badge: allNodes.filter((n) => n.kind === 'pitfall').length, dotColor: 'var(--vermilion)' },
+              { id: 'bottleneck', label: '瓶颈', badge: allNodes.filter((n) => n.kind === 'bottleneck').length, dotColor: '#b44834' },
+              { id: 'clue', label: '解法', badge: allNodes.filter((n) => n.kind === 'clue').length, dotColor: 'var(--teal)' },
+            ]}
+          />
 
           <div className="hidden sm:flex items-center gap-3 text-[11px]" style={{ color: 'var(--ink-3)' }}>
             <span className="inline-flex items-center gap-1">
@@ -514,9 +493,6 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
                       style={{ backgroundColor: meta.bg, color: meta.color }}
                     >
                       {node.code} · {node.kindZh}
-                    </span>
-                    <span className="text-[9.5px] font-mono-num" style={{ color: 'var(--ink-4)' }}>
-                      点开卷宗
                     </span>
                   </div>
 

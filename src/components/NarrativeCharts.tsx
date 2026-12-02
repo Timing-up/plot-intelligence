@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BarChart3, Layers, ScatterChart, Users } from 'lucide-react';
 import type { ConStoryModel, ResearchData } from '../types/research';
 import { ARC_ZH_MAP, DOC_THEME_ZH } from '../utils/format';
+import { LiquidSegmented } from './LiquidSegmented';
 
 interface NarrativeChartsProps {
   initialAudit: ResearchData['initialAudit'];
@@ -54,34 +55,19 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
 
   return (
     <div className="space-y-4">
-      {/* Focused Sub-View Switcher (1 clean chart on stage at a time!) */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {(
-          [
-            { id: 'arcs', label: '7 类故事弧（439 篇）' },
-            { id: 'doc', label: 'DOC V2 读者偏好（7,000 对）' },
-            { id: 'bubble', label: '9 模型篇幅 × 错误率气泡图' },
-            { id: 'litvista', label: 'LitVISTA 小说骨架与跨度' },
-          ] as const
-        ).map((t) => {
-          const active = subTab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setSubTab(t.id)}
-              className="pressable px-3.5 py-1.5 rounded-full text-xs font-medium border cursor-pointer"
-              style={{
-                backgroundColor: active ? 'var(--teal)' : 'var(--surface)',
-                borderColor: active ? 'var(--teal)' : 'var(--border)',
-                color: active ? '#fff' : 'var(--ink-2)',
-              }}
-            >
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* Focused Liquid-Glass Sub-View Switcher */}
+      <LiquidSegmented
+        ariaLabel="跨库基线图表切换"
+        size="md"
+        value={subTab}
+        onChange={setSubTab}
+        options={[
+          { id: 'arcs', label: '7 类故事弧', badge: '439' },
+          { id: 'doc', label: 'DOC V2 偏好', badge: '7k' },
+          { id: 'bubble', label: '篇幅 × 错率' },
+          { id: 'litvista', label: 'LitVISTA 骨架' },
+        ]}
+      />
 
       {/* Chart A: Vonnegut 7 Story Arcs Comparison */}
       {subTab === 'arcs' && (
@@ -273,9 +259,6 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           <h3 className="font-editorial text-lg font-bold mt-1">
             同样写到 9,000 词，旗舰模型之间的出错率仍相差近 5 倍
           </h3>
-          <p className="text-xs mt-1" style={{ color: 'var(--ink-3)' }}>
-            横轴为英文词数中位数（越右越长），纵轴为每万词报错数（越低越稳），圆面积对应「至少出 1 错的故事占比」；点击气泡看四类写作任务明细。
-          </p>
         </div>
 
         <div className="w-full overflow-x-auto">

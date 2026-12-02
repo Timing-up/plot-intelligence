@@ -4,6 +4,7 @@ import type { ResearchData } from '../types/research';
 import { ConStoryHeatmap } from './ConStoryHeatmap';
 import { ExpACalibration } from './ExpACalibration';
 import { NarrativeCharts } from './NarrativeCharts';
+import { LiquidSegmented } from './LiquidSegmented';
 
 interface ExperimentLabProps {
   data: ResearchData;
@@ -29,21 +30,26 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
 
   return (
     <section className="space-y-5 animate-panel-enter">
-      {/* Unified Single-Focus Experiment Workbench Switcher (ONE experiment per stage!) */}
-      <div className="manuscript-card p-4 sm:p-5 space-y-3">
+      {/* Unified Single-Focus Liquid-Glass Experiment Workbench Switcher */}
+      <div className="manuscript-card p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <FlaskConical className="w-4 h-4" style={{ color: 'var(--teal)' }} />
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-xl glass-tile inline-flex items-center justify-center" style={{ color: 'var(--teal)' }}>
+              <FlaskConical className="w-4 h-4" />
+            </span>
             <h2 className="font-editorial text-lg sm:text-xl font-bold tracking-tight m-0">
-              实验台 · 分实验独立视窗
+              实验台
             </h2>
+            <span
+              className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
+              style={{ backgroundColor: 'var(--teal-soft)', borderColor: 'color-mix(in srgb, var(--teal) 26%, transparent)', color: 'var(--teal)' }}
+            >
+              5 组视窗
+            </span>
           </div>
-          <span className="text-xs" style={{ color: 'var(--ink-3)' }}>
-            点击切换不同实验，每次只专注看一组实测数据
-          </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" role="tablist" aria-label="切换独立实验视窗">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" role="tablist" aria-label="独立实验视窗">
           {tabs.map((t) => {
             const isSel = activeExp === t.id;
             return (
@@ -53,30 +59,40 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
                 role="tab"
                 aria-selected={isSel}
                 onClick={() => setActiveExp(t.id)}
-                className="pressable text-left rounded-xl border px-3 py-2.5 cursor-pointer space-y-1"
+                className={`glass-tile glass-tile-interactive pressable text-left px-3.5 py-2.5 cursor-pointer space-y-1.5 ${
+                  isSel ? 'ring-1' : ''
+                }`}
                 style={{
-                  backgroundColor: isSel ? 'var(--ink)' : 'var(--bg)',
-                  borderColor: isSel ? 'var(--ink)' : 'var(--border)',
-                  color: isSel ? 'var(--surface)' : 'var(--ink)',
+                  borderColor: isSel ? 'var(--teal)' : undefined,
+                  boxShadow: isSel
+                    ? 'inset 0 1.5px 1px rgba(255,255,255,0.92), 0 10px 26px -10px rgba(15, 118, 121, 0.34)'
+                    : undefined,
                 }}
               >
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono-num text-[10.5px] font-bold opacity-85">{t.code}</span>
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono-num text-[10.5px] font-bold"
+                    style={{ color: isSel ? 'var(--teal)' : 'var(--ink-2)' }}
+                  >
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ backgroundColor: isSel ? 'var(--teal)' : t.done ? 'var(--ink-4)' : 'var(--ochre)' }}
+                    />
+                    {t.code}
+                  </span>
                   <span
                     className="font-mono-num text-[9.5px] px-1.5 py-0.2 rounded-full"
                     style={{
-                      backgroundColor: isSel
-                        ? 'rgba(255,255,255,0.16)'
-                        : t.done
-                          ? 'var(--teal-soft)'
-                          : 'var(--ochre-soft)',
-                      color: isSel ? 'var(--surface)' : t.done ? 'var(--teal)' : 'var(--ochre)',
+                      backgroundColor: t.done ? 'var(--teal-soft)' : 'var(--ochre-soft)',
+                      color: t.done ? 'var(--teal)' : 'var(--ochre)',
                     }}
                   >
                     {t.badge}
                   </span>
                 </div>
-                <div className="text-xs font-semibold truncate">{t.label}</div>
+                <div className="text-xs font-semibold truncate" style={{ color: 'var(--ink)' }}>
+                  {t.label}
+                </div>
               </button>
             );
           })}
@@ -101,33 +117,17 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
               </h3>
             </div>
 
-            <div
-              className="inline-flex flex-wrap rounded-full border p-0.5 text-xs"
-              style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
-            >
-              {(
-                [
-                  { id: 'tragic', label: '结局极性' },
-                  { id: 'tp', label: '高潮位置' },
-                  { id: 'entropy', label: '弧线多样度' },
-                  { id: 'bill', label: '成本账单' },
-                ] as const
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setA1Metric(m.id)}
-                  className="pressable px-3 py-1 rounded-full font-medium cursor-pointer"
-                  style={{
-                    backgroundColor: a1Metric === m.id ? 'var(--surface)' : 'transparent',
-                    color: a1Metric === m.id ? 'var(--ink)' : 'var(--ink-3)',
-                    boxShadow: a1Metric === m.id ? 'var(--shadow-hair)' : 'none',
-                  }}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
+            <LiquidSegmented
+              ariaLabel="Exp A1 实测维度"
+              value={a1Metric}
+              onChange={setA1Metric}
+              options={[
+                { id: 'tragic', label: '结局极性' },
+                { id: 'tp', label: '高潮位置' },
+                { id: 'entropy', label: '弧线多样度' },
+                { id: 'bill', label: '成本账单' },
+              ]}
+            />
           </div>
 
           {/* Focused Visual Stage for the Selected Metric */}
@@ -243,10 +243,9 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
                   return (
                     <div
                       key={f.id}
-                      className="rounded-xl border overflow-hidden"
+                      className="glass-tile glass-tile-interactive overflow-hidden"
                       style={{
-                        backgroundColor: 'var(--bg)',
-                        borderColor: open ? 'var(--border-strong)' : 'var(--border)',
+                        borderColor: open ? 'var(--border-strong)' : undefined,
                       }}
                     >
                       <button
@@ -390,8 +389,7 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
                 {exp.designSteps.map((st, idx) => (
                   <div
                     key={st.label}
-                    className="rounded-xl border p-3.5 flex items-center justify-between gap-2"
-                    style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+                    className="glass-tile glass-tile-interactive p-3.5 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
                       <div className="font-mono-num text-[10px] font-bold" style={{ color: 'var(--teal)' }}>

@@ -4,6 +4,7 @@ import { AlertOctagon, BookMarked, BookOpen, ExternalLink, Search, Sparkles, X }
 import type { DatasetItem, PaperItem, ResearchData, ResearchGap } from '../types/research';
 import { DatasetBookshelf } from './DatasetBookshelf';
 import { OverlapHeatmap } from './OverlapHeatmap';
+import { LiquidSegmented } from './LiquidSegmented';
 
 interface AssetLibraryProps {
   datasets: DatasetItem[];
@@ -120,55 +121,25 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
       {/* Top Bar */}
       <section className="manuscript-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 className="font-editorial text-lg font-semibold">
-              {view === 'bookshelf' ? '语料与评测藏书架' : '25 篇核心文献坐标星图'}
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-xl glass-tile inline-flex items-center justify-center shrink-0" style={{ color: 'var(--teal)' }}>
+              {view === 'bookshelf' ? <BookOpen className="w-4 h-4" /> : <BookMarked className="w-4 h-4" />}
+            </span>
+            <h2 className="font-editorial text-xl font-bold m-0">
+              {view === 'bookshelf' ? '语料与评测藏书架' : '核心文献坐标星图'}
             </h2>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
-              {view === 'bookshelf'
-                ? '点击书脊翻开双页精装书，直观查看数据介绍、切分构成、真实字段 Schema 与样例'
-                : '点击任意星点从右侧滑出论文详情与防撞车说明'}
-            </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div
-              className="inline-flex rounded-full border p-0.5 text-xs"
-              style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
-              role="tablist"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === 'bookshelf'}
-                onClick={() => setView('bookshelf')}
-                className="pressable inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium cursor-pointer"
-                style={{
-                  backgroundColor: view === 'bookshelf' ? 'var(--surface)' : 'transparent',
-                  color: view === 'bookshelf' ? 'var(--ink)' : 'var(--ink-3)',
-                  boxShadow: view === 'bookshelf' ? 'var(--shadow-hair)' : 'none',
-                }}
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>语料书架 ({datasets.length})</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === 'papers'}
-                onClick={() => setView('papers')}
-                className="pressable inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium cursor-pointer"
-                style={{
-                  backgroundColor: view === 'papers' ? 'var(--surface)' : 'transparent',
-                  color: view === 'papers' ? 'var(--ink)' : 'var(--ink-3)',
-                  boxShadow: view === 'papers' ? 'var(--shadow-hair)' : 'none',
-                }}
-              >
-                <BookMarked className="w-3.5 h-3.5" />
-                <span>文献星图 ({papers.length})</span>
-              </button>
-            </div>
-          </div>
+          <LiquidSegmented
+            ariaLabel="切换语料书架或文献星图"
+            size="md"
+            value={view}
+            onChange={setView}
+            options={[
+              { id: 'bookshelf', label: '语料书架', badge: datasets.length, icon: BookOpen },
+              { id: 'papers', label: '文献星图', badge: papers.length, icon: BookMarked },
+            ]}
+          />
         </div>
 
         {/* Search & Filter */}
@@ -303,22 +274,18 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
                 </svg>
               </div>
 
-              {/* Hover preview strip */}
-              <div className="pt-2 border-t flex items-center justify-between gap-2 text-xs min-h-[28px]" style={{ borderColor: 'var(--border)' }}>
-                {hoveredPaper ? (
-                  <>
-                    <span className="truncate font-medium">
-                      <span className="font-mono-num mr-1.5" style={{ color: 'var(--teal)' }}>{hoveredPaper.id}</span>
-                      {hoveredPaper.title}
-                    </span>
-                    <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--ink-3)' }}>
-                      点击展开详情 →
-                    </span>
-                  </>
-                ) : (
-                  <span style={{ color: 'var(--ink-3)' }}>悬停星点预览标题 · 点击任意论文打开右侧详情抽屉</span>
-                )}
-              </div>
+              {/* Live hover preview strip (only displays paper metadata, zero helper copy) */}
+              {hoveredPaper && (
+                <div className="pt-2 border-t flex items-center justify-between gap-2 text-xs min-h-[28px] animate-panel-enter" style={{ borderColor: 'var(--border)' }}>
+                  <span className="truncate font-medium">
+                    <span className="font-mono-num mr-1.5" style={{ color: 'var(--teal)' }}>{hoveredPaper.id}</span>
+                    {hoveredPaper.title}
+                  </span>
+                  <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--ink-3)' }}>
+                    {hoveredPaper.authorYear}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Compact 3 Research Gaps Strip */}

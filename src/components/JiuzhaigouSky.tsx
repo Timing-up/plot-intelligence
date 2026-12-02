@@ -284,12 +284,11 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
               className="absolute inset-0 w-full h-full object-cover"
               style={{
                 objectPosition: s.objectPosition,
-                imageRendering: 'pixelated',
                 opacity: isActive ? 1 : 0,
                 filter: isDark
-                  ? 'brightness(0.47) contrast(1.16) saturate(0.90) hue-rotate(-8deg)'
-                  : 'brightness(1.01) saturate(1.03)',
-                transition: 'opacity 750ms cubic-bezier(0.23, 1, 0.32, 1), filter 500ms ease',
+                  ? 'brightness(0.46) contrast(1.14) saturate(0.86) hue-rotate(-8deg)'
+                  : 'brightness(1.01) saturate(0.96)',
+                transition: 'opacity 800ms cubic-bezier(0.23, 1, 0.32, 1), filter 500ms ease',
               }}
             />
           );

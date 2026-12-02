@@ -173,26 +173,29 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
 
   return (
     <div className="space-y-5">
-      {/* Headline Metric (echoing Worldbook Observatory header) */}
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h3 className="font-editorial text-xl sm:text-2xl font-semibold tracking-tight">
-            {datasets.length} 册语料与评测藏书，本地已落地 {landedPct}%
+      {/* Headline Metric + Live Hover Telemetry (zero instructional copy!) */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-2.5">
+          <h3 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight m-0">
+            {datasets.length} 册藏书 · 已落地 {landedPct}%
           </h3>
-          <p className="text-xs mt-1" style={{ color: 'var(--ink-3)' }}>
-            {hoveredBook
-              ? `正在悬停：${hoveredBook.name}（${hoveredBook.formatBadge} · ${hoveredBook.scale}）— 点击翻开专注阅读`
-              : '点击书架上任意一本藏书，翻开双页精装书查看介绍、数据切分与真实字段 Schema'}
-          </p>
+          {hoveredBook && (
+            <span
+              className="font-mono-num text-xs px-2.5 py-0.5 rounded-full animate-panel-enter"
+              style={{ backgroundColor: 'var(--teal-soft)', color: 'var(--teal)' }}
+            >
+              {hoveredBook.name} · {hoveredBook.formatBadge} · {hoveredBook.scale}
+            </span>
+          )}
         </div>
         {statusFilter !== 'all' && (
           <button
             type="button"
             onClick={() => setStatusFilter('all')}
-            className="pressable text-xs px-3 py-1 rounded-full border cursor-pointer"
-            style={{ borderColor: 'var(--border)', color: 'var(--ink-2)', backgroundColor: 'var(--surface)' }}
+            className="liquid-glass pressable text-xs px-3 h-7 rounded-full cursor-pointer"
+            style={{ color: 'var(--ink)' }}
           >
-            显示全部 11 册
+            全部 {datasets.length} 册
           </button>
         )}
       </div>
@@ -334,21 +337,15 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
               <strong className="font-mono-num" style={{ color: 'var(--ink)' }}>{plannedAll.length}</strong>
             </button>
           </div>
-          <span className="text-[11px]">每册宽度映射数据规模，点击色块可按类筛选</span>
         </div>
       </div>
 
-      {/* 2. Three Editorial Library Data Cards (Book-Stack Chart · Punched Catalog Cards · Bookmark Leaderboard) */}
+      {/* 2. Three Tactile Liquid-Glass Library Data Widgets */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Card 1: Stacked Horizontal Book-Pile Chart */}
-        <div className="rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}>
+        <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <h4 className="font-editorial text-sm font-semibold">核心藏书规模堆叠图</h4>
-              <p className="text-[11px] mt-0.5" style={{ color: 'var(--ink-3)' }}>
-                书堆高度映射体量 · 空心书表示待拉取
-              </p>
-            </div>
+            <h4 className="font-editorial text-sm font-bold m-0">藏书规模堆叠</h4>
             <span className="font-mono-num text-[11px]" style={{ color: 'var(--ink-3)' }}>7 套代表</span>
           </div>
 
@@ -396,10 +393,10 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         </div>
 
         {/* Card 2: Punched Library Catalog Index Cards (A / B / C / D) */}
-        <div className="rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}>
+        <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-editorial text-sm font-semibold">藏书索引卡速查</h4>
-            <span className="text-[11px]" style={{ color: 'var(--ink-3)' }}>点卡片直达翻阅</span>
+            <h4 className="font-editorial text-sm font-bold m-0">藏书索引卡</h4>
+            <span className="font-mono-num text-[10.5px]" style={{ color: 'var(--ink-3)' }}>A–D</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
@@ -439,10 +436,10 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         </div>
 
         {/* Card 3: Bookmark-Ribbon Scale Leaderboard */}
-        <div className="rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}>
+        <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-editorial text-sm font-semibold">体量前五藏书榜</h4>
-            <span className="text-[11px]" style={{ color: 'var(--vermilion)' }}>点击直接翻开</span>
+            <h4 className="font-editorial text-sm font-bold m-0">体量前五榜</h4>
+            <span className="font-mono-num text-[10.5px]" style={{ color: 'var(--vermilion)' }}>TOP 5</span>
           </div>
 
           <div className="space-y-2.5">

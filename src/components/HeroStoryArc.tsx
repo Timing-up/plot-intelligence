@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { ResearchData } from '../types/research';
 import { TP_LABELS } from '../utils/format';
 import { ActivityHeatmap } from './ActivityHeatmap';
+import { LiquidSegmented } from './LiquidSegmented';
 
 interface HeroStoryArcProps {
   data: ResearchData;
@@ -86,40 +87,20 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <div
-              className="inline-flex rounded-full border p-0.5 text-[11px]"
-              style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
-            >
-              <button
-                type="button"
-                onClick={() => setHeroView('arc')}
-                className="pressable px-2.5 py-1 rounded-full font-medium cursor-pointer"
-                style={{
-                  backgroundColor: heroView === 'arc' ? 'var(--surface)' : 'transparent',
-                  color: heroView === 'arc' ? 'var(--ink)' : 'var(--ink-3)',
-                  boxShadow: heroView === 'arc' ? 'var(--shadow-hair)' : 'none',
-                }}
-              >
-                5 转折点弧线
-              </button>
-              <button
-                type="button"
-                onClick={() => setHeroView('expA1')}
-                className="pressable px-2.5 py-1 rounded-full font-medium cursor-pointer"
-                style={{
-                  backgroundColor: heroView === 'expA1' ? 'var(--surface)' : 'transparent',
-                  color: heroView === 'expA1' ? 'var(--ink)' : 'var(--ink-3)',
-                  boxShadow: heroView === 'expA1' ? 'var(--shadow-hair)' : 'none',
-                }}
-              >
-                Exp A1 新结果
-              </button>
-            </div>
+            <LiquidSegmented
+              ariaLabel="切换首页核心图表"
+              value={heroView}
+              onChange={setHeroView}
+              options={[
+                { id: 'arc', label: '5 转折点' },
+                { id: 'expA1', label: 'Exp A1' },
+              ]}
+            />
             <button
               type="button"
               onClick={onGoExperiments}
-              className="pressable inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full border cursor-pointer"
-              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--teal)' }}
+              className="liquid-glass pressable inline-flex items-center gap-1 text-xs font-medium px-3 h-9 rounded-full cursor-pointer"
+              style={{ color: 'var(--teal)' }}
             >
               <span>实验台</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -129,10 +110,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
 
         {/* Centerpiece Visualization */}
         {heroView === 'arc' ? (
-          <div
-            className="rounded-xl border p-4 animate-panel-enter"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
+          <div className="glass-tile p-4 animate-panel-enter">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-[11px]">
               <span className="font-semibold" style={{ color: 'var(--ink-2)' }}>
                 5 转折点位置分布（人类 vs GPT-4 · 439 篇专家标注）
@@ -275,10 +253,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             </div>
           </div>
         ) : (
-          <div
-            className="rounded-xl border p-4 space-y-3 animate-panel-enter"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-          >
+          <div className="glass-tile p-4 space-y-3 animate-panel-enter">
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="font-semibold" style={{ color: 'var(--ink-2)' }}>
                 Exp A1 最新实测：2026 轻量模型悲剧/下坡类占比 vs 人类真值（n=30 同题）

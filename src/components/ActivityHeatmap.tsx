@@ -92,10 +92,7 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ days, onGoProg
       </div>
 
       {/* Authentic GitHub-Style 16-Week Contribution Matrix */}
-      <div
-        className="rounded-xl border p-3.5 space-y-2 overflow-x-auto editorial-scroll"
-        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-      >
+      <div className="glass-tile p-3.5 space-y-2 overflow-x-auto editorial-scroll">
         {/* Month Axis */}
         <div className="flex items-center gap-1 pl-5 text-[10px] font-mono-num min-w-[290px]" style={{ color: 'var(--ink-3)' }}>
           <div className="grid grid-cols-16 gap-[3px] flex-1">
@@ -185,10 +182,7 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ days, onGoProg
 
       {/* Selected Day Live Activity Breakdown */}
       {activeDay && (
-        <div
-          className="rounded-xl border px-3.5 py-2.5 space-y-1.5"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
+        <div className="glass-tile px-3.5 py-2.5 space-y-1.5">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-mono-num font-bold" style={{ color: 'var(--ink)' }}>
               {activeDay.date}
@@ -228,7 +222,7 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ days, onGoProg
             </ul>
           ) : (
             <p className="text-[11px] m-0" style={{ color: 'var(--ink-3)' }}>
-              当天暂无登记的实验或数据运行记录；点击深绿色方格查看具体实验产出。
+              暂无当日记录
             </p>
           )}
         </div>

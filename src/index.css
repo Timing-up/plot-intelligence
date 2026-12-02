@@ -320,23 +320,147 @@ body {
       0 2px 8px rgba(15, 42, 62, 0.12);
   }
 
-  /* Frosted Cotton Paper Panel overlapping the Pixel Lake Horizon */
+  /* Frosted Liquid-Glass Hero Panel overlapping the Abstract Lake Horizon */
   .glass-panel {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    border: 1px solid var(--glass-edge);
-    box-shadow: var(--shadow-float);
-    border-radius: 16px;
+    position: relative;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 253, 249, 0.78) 0%,
+      rgba(249, 246, 239, 0.58) 55%,
+      rgba(254, 252, 248, 0.72) 100%
+    );
+    backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
+    -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.03);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+      inset 0 -1px 1.5px rgba(24, 38, 52, 0.06),
+      0 20px 46px -18px rgba(20, 34, 48, 0.24),
+      0 2px 8px rgba(20, 34, 48, 0.06);
+    border-radius: 20px;
   }
 
-  /* Editorial Cotton Folio Sheet (replaces generic SaaS rounded card soup) */
+  [data-theme="dark"] .glass-panel {
+    background: linear-gradient(
+      155deg,
+      rgba(32, 46, 60, 0.74) 0%,
+      rgba(18, 28, 38, 0.58) 55%,
+      rgba(26, 38, 50, 0.68) 100%
+    );
+    border: 1px solid rgba(235, 246, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0.8px rgba(235, 246, 255, 0.22),
+      inset 0 -1px 1.2px rgba(0, 0, 0, 0.45),
+      0 22px 50px -16px rgba(0, 0, 0, 0.66);
+  }
+
+  /* Site-Wide Liquid Glass Studio Surface (replaces flat traditional cards across ALL subpages!) */
   .manuscript-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-card);
+    position: relative;
+    background: linear-gradient(
+      155deg,
+      rgba(254, 252, 248, 0.76) 0%,
+      rgba(249, 246, 239, 0.58) 55%,
+      rgba(253, 251, 246, 0.72) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.90),
+      inset 0 -1px 1px rgba(28, 36, 44, 0.05),
+      0 14px 36px -18px rgba(24, 38, 52, 0.18),
+      0 1.5px 4px rgba(24, 38, 52, 0.06);
+    border-radius: 18px;
+    transition:
+      border-color 200ms var(--ease-out-expo),
+      box-shadow 240ms var(--ease-out-expo),
+      transform 220ms var(--ease-out-expo);
+  }
+
+  [data-theme="dark"] .manuscript-card {
+    background: linear-gradient(
+      155deg,
+      rgba(29, 41, 54, 0.72) 0%,
+      rgba(18, 27, 36, 0.56) 55%,
+      rgba(24, 35, 46, 0.66) 100%
+    );
+    border: 1px solid rgba(235, 246, 255, 0.13);
+    box-shadow:
+      inset 0 1px 0.8px rgba(235, 246, 255, 0.18),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.42),
+      0 18px 44px -16px rgba(0, 0, 0, 0.60);
+  }
+
+  /* Tactile 3D Nested Liquid-Glass Widget Tile (hover depth + top specular bevel!) */
+  .glass-tile {
+    position: relative;
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(247, 244, 237, 0.48) 100%
+    );
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      inset 0 1px 0.8px rgba(255, 255, 255, 0.92),
+      inset 0 -1px 1px rgba(28, 36, 44, 0.05),
+      0 8px 20px -10px rgba(24, 38, 52, 0.16),
+      0 1px 2px rgba(24, 38, 52, 0.06);
     border-radius: 14px;
-    transition: border-color 180ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+    transition:
+      transform 220ms var(--ease-out-expo),
+      box-shadow 220ms var(--ease-out-expo),
+      border-color 180ms var(--ease-out-expo);
+  }
+
+  .glass-tile-interactive:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1.5px rgba(15, 118, 121, 0.16),
+      0 14px 28px -10px rgba(20, 42, 56, 0.24),
+      0 2px 6px rgba(20, 42, 56, 0.08);
+  }
+
+  [data-theme="dark"] .glass-tile {
+    background: linear-gradient(
+      165deg,
+      rgba(36, 51, 66, 0.64) 0%,
+      rgba(20, 30, 40, 0.46) 100%
+    );
+    border: 1px solid rgba(235, 246, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0.6px rgba(235, 246, 255, 0.18),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.45),
+      0 10px 24px -10px rgba(0, 0, 0, 0.56);
+  }
+
+  [data-theme="dark"] .glass-tile-interactive:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(154, 228, 242, 0.34);
+    box-shadow:
+      inset 0 1px 1px rgba(235, 246, 255, 0.28),
+      0 16px 32px -10px rgba(0, 0, 0, 0.72);
+  }
+
+  /* PCB Circuit-Board Blueprint Surface for Git Progress Tree */
+  .pcb-blueprint {
+    background-image:
+      radial-gradient(rgba(15, 118, 121, 0.14) 1px, transparent 1px),
+      linear-gradient(to right, rgba(28, 36, 44, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 36, 44, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px, 72px 72px, 72px 72px;
+  }
+
+  [data-theme="dark"] .pcb-blueprint {
+    background-image:
+      radial-gradient(rgba(76, 201, 192, 0.16) 1px, transparent 1px),
+      linear-gradient(to right, rgba(235, 246, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(235, 246, 255, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px, 72px 72px, 72px 72px;
   }
 
   .manuscript-card-interactive:hover {
@@ -687,6 +811,20 @@ body {
 
 .animate-glass-roll {
   animation: glassRollIn 260ms var(--ease-out-expo) both;
+}
+
+@keyframes circuitPulse {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.circuit-signal-flow {
+  stroke-dasharray: 6 18;
+  animation: circuitPulse 2.4s linear infinite;
 }
 
 @keyframes scenicBreathe {

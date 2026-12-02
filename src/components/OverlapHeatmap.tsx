@@ -65,9 +65,6 @@ export const OverlapHeatmap: React.FC<OverlapHeatmapProps> = ({ matrix }) => {
           <h3 className="font-editorial text-lg font-bold mt-1">
             严守「同一部作品绝不同时落入训练集与测试集」红线
           </h3>
-          <p className="text-xs mt-1" style={{ color: 'var(--ink-3)' }}>
-            点击任意交点查看已实测重合部数与训前隔离去重策略；虚线框表示正式训练前待补跑查重。
-          </p>
         </div>
       </div>
 

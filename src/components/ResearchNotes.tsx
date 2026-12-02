@@ -89,11 +89,14 @@ export const ResearchNotes: React.FC<ResearchNotesProps> = ({ repoNotes, blindMo
     <div className="space-y-5 animate-panel-enter">
       <section className="manuscript-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-editorial text-lg font-semibold">研究笔记与灵感画廊</h2>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
-              点击任意卡片从右侧抽屉沉浸阅读正文；支持本地随手记与一键复制 Markdown
-            </p>
+          <div className="flex items-center gap-2.5">
+            <h2 className="font-editorial text-xl font-bold m-0">研究随笔与灵感</h2>
+            <span
+              className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
+              style={{ backgroundColor: 'var(--teal-soft)', borderColor: 'color-mix(in srgb, var(--teal) 26%, transparent)', color: 'var(--teal)' }}
+            >
+              {allNotes.length} 篇
+            </span>
           </div>
           <button
             type="button"
@@ -193,8 +196,7 @@ export const ResearchNotes: React.FC<ResearchNotesProps> = ({ repoNotes, blindMo
                 key={note.id}
                 type="button"
                 onClick={() => setActiveNote(note)}
-                className="pressable manuscript-card-interactive rounded-2xl border p-4 text-left flex flex-col justify-between gap-3 cursor-pointer"
-                style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+                className="pressable glass-tile glass-tile-interactive p-4 text-left flex flex-col justify-between gap-3 cursor-pointer"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px]">

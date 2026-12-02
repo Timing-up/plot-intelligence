@@ -110,8 +110,42 @@ export const Layout: React.FC<LayoutProps> = ({
   const showScenicBackdrop = activeTab === 'overview';
   const activeIdx = Math.max(0, NAV_ITEMS.findIndex((i) => i.id === activeTab));
 
+  // Muted 4-Season Ambient Mineral Light-Mesh behind ALL pages so Liquid Glass refracts real color site-wide!
+  const auraGradients: Record<SeasonId, { light: string; dark: string }> = {
+    summer: {
+      light:
+        'radial-gradient(58% 44% at 14% 12%, rgba(126, 178, 198, 0.24), transparent 70%), radial-gradient(48% 42% at 86% 18%, rgba(108, 168, 152, 0.20), transparent 68%), radial-gradient(52% 46% at 52% 88%, rgba(188, 164, 130, 0.16), transparent 72%)',
+      dark:
+        'radial-gradient(56% 42% at 16% 14%, rgba(34, 96, 118, 0.28), transparent 70%), radial-gradient(48% 40% at 84% 20%, rgba(28, 92, 90, 0.24), transparent 68%), radial-gradient(50% 42% at 50% 88%, rgba(44, 62, 86, 0.22), transparent 72%)',
+    },
+    spring: {
+      light:
+        'radial-gradient(56% 44% at 16% 14%, rgba(224, 178, 192, 0.24), transparent 70%), radial-gradient(48% 42% at 84% 18%, rgba(132, 184, 168, 0.20), transparent 68%), radial-gradient(52% 46% at 50% 88%, rgba(180, 198, 214, 0.18), transparent 72%)',
+      dark:
+        'radial-gradient(56% 42% at 16% 14%, rgba(114, 68, 86, 0.24), transparent 70%), radial-gradient(48% 40% at 84% 20%, rgba(32, 92, 86, 0.24), transparent 68%), radial-gradient(50% 42% at 50% 88%, rgba(38, 62, 84, 0.22), transparent 72%)',
+    },
+    autumn: {
+      light:
+        'radial-gradient(56% 44% at 16% 14%, rgba(208, 166, 108, 0.24), transparent 70%), radial-gradient(48% 42% at 84% 18%, rgba(186, 118, 96, 0.19), transparent 68%), radial-gradient(52% 46% at 50% 88%, rgba(124, 164, 172, 0.18), transparent 72%)',
+      dark:
+        'radial-gradient(56% 42% at 16% 14%, rgba(116, 78, 42, 0.24), transparent 70%), radial-gradient(48% 40% at 84% 20%, rgba(102, 48, 44, 0.22), transparent 68%), radial-gradient(50% 42% at 50% 88%, rgba(28, 72, 86, 0.22), transparent 72%)',
+    },
+    winter: {
+      light:
+        'radial-gradient(56% 44% at 16% 14%, rgba(154, 186, 212, 0.26), transparent 70%), radial-gradient(48% 42% at 84% 18%, rgba(142, 194, 206, 0.22), transparent 68%), radial-gradient(52% 46% at 50% 88%, rgba(196, 208, 220, 0.20), transparent 72%)',
+      dark:
+        'radial-gradient(56% 42% at 16% 14%, rgba(44, 86, 122, 0.28), transparent 70%), radial-gradient(48% 40% at 84% 20%, rgba(36, 98, 120, 0.24), transparent 68%), radial-gradient(50% 42% at 50% 88%, rgba(32, 54, 78, 0.22), transparent 72%)',
+    },
+  };
+
   return (
-    <div className="min-h-screen flex flex-col pb-22 md:pb-12">
+    <div className="min-h-screen flex flex-col pb-22 md:pb-12 relative">
+      {/* Site-Wide Diffused Seasonal Mineral Light-Mesh behind all Liquid-Glass panels */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 transition-all duration-700"
+        style={{ backgroundImage: auraGradients[season][theme] }}
+      />
       {/* True Optical Liquid Glass 3-Cluster Floating Header with Dynamic Magnifier Lens */}
       <header className="fixed top-0 left-0 right-0 z-30 pointer-events-none px-3 sm:px-6 pt-3">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
