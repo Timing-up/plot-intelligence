@@ -1,0 +1,1192 @@
+#!/usr/bin/env python3
+"""Sync real local Plot Intelligence workspace artifacts into web/src/data/researchData.json.
+
+Security & Double-Blind Guardrails:
+  - Whitelist-only reads from verified research artifacts under Plot/.
+  - NEVER reads .env, API keys, copyrighted full texts, or Zotero absolute host paths.
+  - Produces a clean, reproducible JSON snapshot with exact provenance and verification status.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+WEB_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = WEB_DIR.parent
+OUT_PATH = WEB_DIR / "src" / "data" / "researchData.json"
+
+ARCS_7 = [
+    "Man in Hole",
+    "Double Man in Hole",
+    "Cinderella",
+    "Rags to Riches",
+    "Riches to Rags",
+    "Oedipus",
+    "Icarus",
+]
+TRAGIC_ARCS = {"Riches to Rags", "Oedipus", "Icarus"}
+HARD_PAIRS: dict[str, set[str]] = {
+    "Man in Hole": {"Double Man in Hole", "Cinderella"},
+    "Double Man in Hole": {"Man in Hole", "Cinderella"},
+    "Cinderella": {"Rags to Riches", "Man in Hole", "Double Man in Hole"},
+    "Rags to Riches": {"Cinderella"},
+    "Riches to Rags": {"Oedipus"},
+    "Oedipus": {"Riches to Rags"},
+    "Icarus": set(),
+}
+
+SUBTYPE_META: dict[str, dict[str, str]] = {
+    "factual_detail_quantitative_mismatches": {"zh": "数量 / 数字前后打架", "category": "factual_detail", "catZh": "事实细节", "depth": "surface"},
+    "timeline_plot_abandoned_plot_elements": {"zh": "埋下线索后忘收尾", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "mixed"},
+    "factual_detail_nomenclature_confusions": {"zh": "人名或称呼混乱", "category": "factual_detail", "catZh": "事实细节", "depth": "surface"},
+    "timeline_plot_absolute_time_contradictions": {"zh": "绝对时间冲突", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "surface"},
+    "factual_detail_appearance_mismatches": {"zh": "外貌描写前后打架", "category": "factual_detail", "catZh": "事实细节", "depth": "surface"},
+    "world_building_core_rules_violations": {"zh": "违背世界观核心规则", "category": "world_building", "catZh": "世界观", "depth": "mid"},
+    "world_building_geographical_contradictions": {"zh": "地理空间位置打架", "category": "world_building", "catZh": "世界观", "depth": "surface"},
+    "characterization_memory_contradictions": {"zh": "人物记忆前后矛盾", "category": "characterization", "catZh": "人物设定", "depth": "mid"},
+    "timeline_plot_causeless_effects": {"zh": "无因之果 / 突兀转折", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "deep"},
+    "timeline_plot_causal_logic_violations": {"zh": "因果逻辑违背", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "deep"},
+    "narrative_style_perspective_confusions": {"zh": "人称或视角混乱", "category": "narrative_style", "catZh": "叙事风格", "depth": "mid"},
+    "narrative_style_style_shifts": {"zh": "文风突变", "category": "narrative_style", "catZh": "叙事风格", "depth": "surface"},
+    "world_building_social_norms_violations": {"zh": "违背社会常识或规范", "category": "world_building", "catZh": "世界观", "depth": "mid"},
+    "characterization_skill_power_fluctuations": {"zh": "人物能力或战力飘忽", "category": "characterization", "catZh": "人物设定", "depth": "mid"},
+    "narrative_style_tone_inconsistencies": {"zh": "语气基调脱节", "category": "narrative_style", "catZh": "叙事风格", "depth": "surface"},
+    "timeline_plot_simultaneity_contradictions": {"zh": "同时发生事件冲突", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "mid"},
+    "characterization_knowledge_contradictions": {"zh": "人物知识 / 背景矛盾", "category": "characterization", "catZh": "人物设定", "depth": "deep"},
+    "characterization_forgotten_abilities": {"zh": "忘掉已设定能力", "category": "characterization", "catZh": "人物设定", "depth": "deep"},
+    "timeline_plot_duration_timeline_contradictions": {"zh": "时间间隔逻辑打架", "category": "timeline_plot", "catZh": "时间线与情节", "depth": "mid"},
+}
+
+MODEL_LABELS: dict[str, dict[str, str]] = {
+    "gpt5_reasoning": {"name": "GPT-5-Reasoning", "family": "OpenAI", "tier": "frontier"},
+    "gemini_25_pro": {"name": "Gemini-2.5-Pro", "family": "Google", "tier": "frontier"},
+    "deepseek_v32_exp": {"name": "DeepSeek-V3.2-Exp", "family": "DeepSeek", "tier": "open"},
+    "claude_sonnet_45": {"name": "Claude-Sonnet-4.5", "family": "Anthropic", "tier": "frontier"},
+    "qwen3_235b_thinking": {"name": "Qwen3-235B-Thinking", "family": "Qwen", "tier": "open"},
+    "superwriter": {"name": "SuperWriter (Agent)", "family": "Agent", "tier": "agent"},
+    "gpt4o_1120": {"name": "GPT-4o-1120", "family": "OpenAI", "tier": "legacy"},
+    "qwen3_4b_instruct_2507": {"name": "Qwen3-4B-Instruct", "family": "Qwen", "tier": "small"},
+    "deepseek_r1": {"name": "DeepSeek-R1", "family": "DeepSeek", "tier": "open"},
+}
+
+
+def shannon_entropy(counts: Counter[str]) -> float:
+    total = sum(counts.values())
+    if total == 0:
+        return 0.0
+    return round(-sum((c / total) * math.log2(c / total) for c in counts.values() if c > 0), 3)
+
+
+def parse_exp_a_calibration() -> dict[str, Any]:
+    runs_dir = ROOT_DIR / "resources" / "exp_a_runs"
+    models_out: list[dict[str, Any]] = []
+
+    price_ref = {
+        "deepseek-v4-flash": (0.20, 1.00),
+        "deepseek-v4-flash-think": (0.20, 1.00),
+        "qwen3.8-flash": (0.15, 0.80),
+        "gpt-5-mini": (0.30, 1.20),
+    }
+
+    for path in sorted(runs_dir.glob("calib_*.jsonl")):
+        all_rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        rows = [r for r in all_rows if r.get("ok") and "gt_arc" in r]
+        failed_count = len(all_rows) - len(rows)
+        if not rows:
+            continue
+        raw_judge = rows[0].get("judge_model", path.stem.replace("calib_", ""))
+        jver = rows[0].get("judge_version", "")
+        judge_name = f"{raw_judge} ({jver})" if jver else raw_judge
+        resolved = rows[0].get("resolved_model", raw_judge)
+
+        n = len(rows)
+        exact = 0
+        soft = 0
+        tragic_correct = 0
+        tp_abs_errs: dict[str, list[float]] = {f"tp{i}": [] for i in range(1, 6)}
+        confusion: dict[str, dict[str, int]] = {gt: {pr: 0 for pr in ARCS_7} for gt in ARCS_7}
+        pred_counts: Counter[str] = Counter()
+        gt_counts: Counter[str] = Counter()
+        prompt_tokens = 0
+        completion_tokens = 0
+        reasoning_tokens = 0
+        latencies: list[float] = []
+        samples: list[dict[str, Any]] = []
+
+        for r in rows:
+            gt = r["gt_arc"]
+            pr = r.get("story_arc", "Unknown")
+            gt_counts[gt] += 1
+            pred_counts[pr] += 1
+            if gt in confusion and pr in confusion[gt]:
+                confusion[gt][pr] += 1
+
+            is_exact = pr == gt
+            is_soft = is_exact or (pr in HARD_PAIRS.get(gt, set()))
+            is_tragic_ok = (gt in TRAGIC_ARCS) == (pr in TRAGIC_ARCS)
+            if is_exact:
+                exact += 1
+            if is_soft:
+                soft += 1
+            if is_tragic_ok:
+                tragic_correct += 1
+
+            n_sents = max(int(r.get("n_sents", 1)), 1)
+            gt_tp = r.get("gt_tp", {})
+            pr_tp = r.get("tps", {})
+            for k in ("tp1", "tp2", "tp3", "tp4", "tp5"):
+                if k in gt_tp and k in pr_tp:
+                    tp_abs_errs[k].append(abs(float(pr_tp[k]) - float(gt_tp[k])) / n_sents)
+
+            usage = r.get("usage", {})
+            prompt_tokens += int(usage.get("prompt_tokens", 0))
+            completion_tokens += int(usage.get("completion_tokens", 0))
+            reasoning_tokens += int(
+                (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+            )
+            latencies.append(float(r.get("elapsed_sec", 0.0)))
+
+            samples.append(
+                {
+                    "calibId": r["calib_id"],
+                    "source": r["source"],
+                    "nSents": n_sents,
+                    "gtArc": gt,
+                    "predArc": pr,
+                    "exact": is_exact,
+                    "soft": is_soft,
+                    "tragicMatch": is_tragic_ok,
+                    "briefReason": (r.get("parsed") or {}).get("brief_reason", ""),
+                    "gtTp5Pct": round(float(gt_tp.get("tp5", 0)) / n_sents * 100, 1),
+                    "predTp5Pct": round(float(pr_tp.get("tp5", 0)) / n_sents * 100, 1),
+                }
+            )
+
+        in_p, out_p = price_ref.get(raw_judge, (0.30, 1.20))
+        est_cost_usd = round((prompt_tokens / 1e6) * in_p + (completion_tokens / 1e6) * out_p, 4)
+
+        tp_mae_pct = {
+            k: round(sum(vals) / len(vals) * 100, 2) if vals else 0.0
+            for k, vals in tp_abs_errs.items()
+        }
+        avg_tp_mae = round(sum(tp_mae_pct.values()) / len(tp_mae_pct), 2)
+
+        models_out.append(
+            {
+                "judgeModel": judge_name,
+                "resolvedModel": f"{resolved} · {failed_count} 条拒答/失败" if failed_count else resolved,
+                "n": n,
+                "exactMatchPct": round(exact / n * 100, 1),
+                "exactCount": exact,
+                "softMatchPct": round(soft / n * 100, 1),
+                "softCount": soft,
+                "tragicBinaryPct": round(tragic_correct / n * 100, 1),
+                "tragicBinaryCount": tragic_correct,
+                "predEntropyBits": shannon_entropy(pred_counts),
+                "gtEntropyBits": shannon_entropy(gt_counts),
+                "avgTpMaePct": avg_tp_mae,
+                "tpMaePct": tp_mae_pct,
+                "promptTokens": prompt_tokens,
+                "completionTokens": completion_tokens,
+                "reasoningTokens": reasoning_tokens,
+                "avgLatencySec": round(sum(latencies) / len(latencies), 2),
+                "estCostUsd": est_cost_usd,
+                "predDist": dict(pred_counts),
+                "gtDist": dict(gt_counts),
+                "confusion": confusion,
+                "samples": samples,
+            }
+        )
+
+    return {
+        "arcs": ARCS_7,
+        "status": "calibration_done",
+        "note": "已完成 30 条平衡样本（15 人类 + 15 GPT-4，覆盖全 7 类弧线）的便宜裁判校准；正式生成 2026 模型样本待确认裁判校准方案后启动。",
+        "models": models_out,
+    }
+
+
+def parse_papers_index() -> list[dict[str, Any]]:
+    path = ROOT_DIR / "paper" / "index.md"
+    if not path.exists():
+        return []
+
+    papers: list[dict[str, Any]] = []
+    current_group = ""
+    deep_read_ids = {
+        "P:plotter",
+        "P:doc_v2",
+        "P:e2eplot",
+        "P:roleplot",
+        "P:plottwist",
+        "P:polaris",
+        "P:narrix",
+        "P:narrative_state_tracking",
+        "P:tian2024_human_level_narratives",
+        "P:narrative_flattening",
+    }
+    crowded_warnings = {
+        "P:plotter": "已占先：纯推理期「事件图 + 人物图 + 多裁判循环审图写剧本」",
+        "P:plottwist": "已占先：维基电影情节 + 离线大模型打分 + DPO 训小模型写英文梗概",
+        "P:narrative_state_tracking": "已占先：固定大纲 + 每章增量维护人物/事件/伏笔状态表降 ConStory 矛盾率",
+        "P:polaris": "已占先：付费短篇 + 18 维评分卡 GRPO 端到端训 9B 写长故事",
+    }
+    summaries_zh = {
+        "P:plotter": "ACL Findings 2026 · 双图（事件图+人物图）多智能体审图规划，仅测 50 个前提，无改稿或模型训练。",
+        "P:doc_v2": "ACL 2023 · 3 层树状大纲控制 + 350M 控制器，公开了 7,000 对高质量人工偏好标注（已落地）。",
+        "P:e2eplot": "arXiv 2023 · 用 Llama2 合成大纲 SFT + RLHF 提速大纲生成，但没用人类真实小说。",
+        "P:roleplot": "ACL 2025 · 角色扮演中用隐空间检测「何时推进剧情」，不管因果逻辑与全局冲突。",
+        "P:plottwist": "LUHME 2026 · 5k 维基电影情节 + Qwen3 DPO，完全缺专家人工评测，只做英文梗概。",
+        "P:polaris": "EMNLP 2026 · 4×A100 跑 48h 训 9B 写长文，原短篇语料因版权完全不能公开且情节文笔混在一起。",
+        "P:narrix": "CHI 2026 · 从范文抽局部叙事策略拖拽重混，作者承认缺跨章节全局协调与冲突解决。",
+        "P:narrative_state_tracking": "arXiv 2026 · 10K–100K 词状态追踪，附录亲测指出 ConStory 裁判无错误报率高达 25%。",
+        "P:storylens": "EMNLP Findings 2026 · 偏好对齐的故事改写与语境叙事丰富。",
+        "P:tian2024_human_level_narratives": "EMNLP 2024 · 诊断早期 GPT-4 故事弧塌缩与高潮提前，公开 1,638 篇配对电影梗概（已落地）。",
+        "P:narrative_flattening": "EMNLP 2026 · 追踪 Base→SFT→DPO→RLVR 逐步压扁主题/情感/风格，纯诊断未测情节结构且无解法。",
+        "P:interpretable_narrative_mechanisms": "arXiv 2026 · 语言模型内部可解释叙事机制分析。",
+        "P:genie": "arXiv 2026 · 细粒度叙事新颖性（novelty）评测指标。",
+        "P:matlin2025_llm_suspense": "arXiv 2025 · 大模型与人类对故事悬念感知的一致性研究。",
+        "P:wilmot2020_suspense_uncertainty": "ACL 2020 · 以不确定性降低建模短篇小说悬念的经典方法。",
+        "P:readerscope": "读者反馈校准与在线受控故事生成。",
+        "P:qidian_webnovel": "JOHD 2025 · 中文起点网文与多语言读者反馈语料介绍。",
+        "P:rushes": "arXiv 2026 · 多元对齐人类偏好数据集。",
+        "P:wang2024_personalized_alignment": "arXiv 2024 · 开放式文本生成的个性化对齐评测。",
+        "P:cupid": "arXiv 2025 · 交互式个性化与语境对齐评测基准。",
+        "P:knowsim": "arXiv 2026 · 基于可学习用户模拟器的信息校准评测。",
+        "P:ganguly_text_aesthetics": "文本美感与趣味性自动预测基础研究。",
+        "P:po_emo": "LREC 2020 · 德英诗歌审美情绪标注语料。",
+        "P:nrc_vad_v2": "arXiv 2025 · 55k+ 英文词项效价/唤醒/支配度词典 v2。",
+        "P:nrc_vad_v1": "ACL 2018 · 20k 英文词项 VAD 情感词典基础版。",
+    }
+
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            current_group = re.sub(r"^##\s+[A-D]\.\s*", "", line).strip()
+            current_group = re.sub(r"（\d+\s*篇）$", "", current_group).strip()
+            continue
+        if line.startswith("| `P:"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 7:
+                pid = cells[0].strip("`")
+                title = cells[1]
+                author_year = cells[2]
+                year_m = re.search(r"(20\d{2})", author_year)
+                year = int(year_m.group(1)) if year_m else None
+                url = cells[6] if cells[6].startswith("http") else ""
+                papers.append(
+                    {
+                        "id": pid,
+                        "title": title,
+                        "authorYear": author_year,
+                        "year": year,
+                        "group": current_group,
+                        "deepRead": pid in deep_read_ids,
+                        "crowdedWarning": crowded_warnings.get(pid, ""),
+                        "summaryZh": summaries_zh.get(pid, ""),
+                        "url": url,
+                    }
+                )
+    return papers
+
+
+def build_data() -> dict[str, Any]:
+    initial_audit = json.loads((ROOT_DIR / "resources" / "initial_data_audit.json").read_text(encoding="utf-8"))
+    constory_audit = json.loads((ROOT_DIR / "resources" / "constory_9models_audit.json").read_text(encoding="utf-8"))
+
+    # Transform ConStory per-model data & heatmap matrix
+    all_subtypes = [item["subtype"] for item in constory_audit["aggregate_subtype_ranking"]]
+    subtypes_enriched = []
+    for item in constory_audit["aggregate_subtype_ranking"]:
+        st = item["subtype"]
+        meta = SUBTYPE_META.get(st, {"zh": st, "category": item["category"], "catZh": item["category"], "depth": "mid"})
+        subtypes_enriched.append(
+            {
+                "id": st,
+                "labelZh": meta["zh"],
+                "category": item["category"],
+                "categoryZh": meta["catZh"],
+                "depth": meta["depth"],
+                "bugs": item["bugs"],
+                "sharePct": item["share_pct"],
+            }
+        )
+
+    models_enriched = []
+    for m in constory_audit["per_model"]:
+        mid = m["model"]
+        ml = MODEL_LABELS.get(mid, {"name": mid, "family": "Other", "tier": "other"})
+        en_stats = m.get("en", {})
+        total_words_est = max(en_stats.get("stories", m["valid_stories"]) * en_stats.get("mean_words", 1000.0), 1.0)
+        subtype_cells = {}
+        for st in all_subtypes:
+            raw_bugs = int(m.get("by_subtype_bugs", {}).get(st, 0))
+            story_pct = float(m.get("by_subtype_story_pct", {}).get(st, 0.0))
+            per_10k = round(raw_bugs / total_words_est * 10000.0, 3)
+            subtype_cells[st] = {
+                "bugs": raw_bugs,
+                "storyPct": story_pct,
+                "per10kWords": per_10k,
+            }
+        models_enriched.append(
+            {
+                "id": mid,
+                "name": ml["name"],
+                "family": ml["family"],
+                "tier": ml["tier"],
+                "validStories": m["valid_stories"],
+                "medianWords": round(float(en_stats.get("median_words", 0)), 0),
+                "meanWords": round(float(en_stats.get("mean_words", 0)), 0),
+                "buggyRatePct": m["buggy_story_rate_pct"],
+                "totalBugs": m["total_bugs"],
+                "avgBugsPerStory": m["avg_bugs_per_story"],
+                "bugsPer10k": float(en_stats.get("bugs_per_10k_words", m["bugs_per_10k_units_all"])),
+                "byTask": m.get("by_task", {}),
+                "bySubtype": subtype_cells,
+            }
+        )
+    # Sort models by bugsPer10k ascending (cleanest first)
+    models_enriched.sort(key=lambda x: x["bugsPer10k"])
+
+    # Clean sample quotes for inspection drawer (short excerpts + human audit notes)
+    quote_audit_notes = {
+        ("claude_sonnet_45", "20"): "人工复核判定【典型误报】：开头只是描写维修工心里想着明天要修哪几家客户的锅炉和瓷砖，用来烘托日常氛围，并非剧情伏笔，但自动检查器仍按“废弃伏笔”扣了分。",
+        ("deepseek_r1", "9"): "人工复核判定【真实硬伤】：角色明确捡到神秘纸条 “Winterfell remembers. - R.”，后续全文彻底忘记回收该线索。",
+        ("qwen3_4b_instruct_2507", "5"): "人工复核参考：小参数开源模型在近 5,000 词长文中高频出现前后因果或事实冲突。",
+    }
+    quotes_out = []
+    for q in constory_audit.get("sample_quotes", []):
+        entry = q.get("entry") or {}
+        key = (q["model"], str(q["id"]))
+        quotes_out.append(
+            {
+                "model": q["model"],
+                "modelName": MODEL_LABELS.get(q["model"], {}).get("name", q["model"]),
+                "storyId": str(q["id"]),
+                "task": q.get("task", ""),
+                "subtype": q["subtype"],
+                "subtypeZh": SUBTYPE_META.get(q["subtype"], {}).get("zh", q["subtype"]),
+                "exactQuote": (entry.get("exact_quote") or "")[:420],
+                "location": entry.get("location") or "",
+                "contradictionPair": entry.get("contradiction_pair") or "",
+                "context": (entry.get("context") or "")[:360],
+                "auditNote": quote_audit_notes.get(key, ""),
+            }
+        )
+
+    # Extra verified manual inspection excerpts recorded in constory_9models_audit.md
+    quotes_out.append(
+        {
+            "model": "claude_sonnet_45",
+            "modelName": "Claude-Sonnet-4.5",
+            "storyId": "227",
+            "task": "manual_check",
+            "subtype": "timeline_plot_causal_logic_violations",
+            "subtypeZh": "因果逻辑违背",
+            "exactQuote": "前文明确写信件最终没有寄出去，尾声对方却说收到了那封信。",
+            "location": "手动抽查 4 条因果报错中的唯一真因果矛盾",
+            "contradictionPair": "另外 3 条被归进因果类的报错实为数字打架（结婚 1 个月 vs 3 年、床位 3 张 vs 5 张、卧室 4 间 vs 3 间）。",
+            "context": "来自 resources/constory_9models_audit.md 第四节人工原文质检记录。",
+            "auditNote": "人工复核判定【真实因果冲突】，但同时暴露自动检查器存在严重的错类归因。",
+        }
+    )
+
+    exp_a = parse_exp_a_calibration()
+    papers = parse_papers_index()
+
+    # Cross-corpus overlap matrix (real audited numbers from link.md §4 & initial_data_audit.json)
+    overlap_matrix = {
+        "rows": [
+            {"id": "D:cmu_book_summary", "label": "CMU Book Summary", "size": "16,559 本"},
+            {"id": "D:wikiplots", "label": "WikiPlots", "size": "112,936 条"},
+            {"id": "D:booksum", "label": "BookSum", "size": "213 本 / 12,515 章"},
+        ],
+        "cols": [
+            {"id": "D:wikiplots", "label": "WikiPlots", "size": "112,936 条"},
+            {"id": "B:litvista", "label": "LitVISTA", "size": "100 部小说"},
+            {"id": "B:narrative_discourse", "label": "Narrative-Discourse", "size": "816 人类片名"},
+            {"id": "D:booksum_internal", "label": "BookSum 跨集自查", "size": "train/dev/test"},
+        ],
+        "cells": [
+            {
+                "row": "D:cmu_book_summary",
+                "col": "D:wikiplots",
+                "count": 12810,
+                "denom": 16256,
+                "pct": 78.8,
+                "status": "audited",
+                "severity": "high",
+                "note": "按归一化书名匹配，CMU 与 WikiPlots 高达 78.8% 重合；联合使用时必须按作品归并去重。",
+            },
+            {
+                "row": "D:cmu_book_summary",
+                "col": "B:litvista",
+                "count": 56,
+                "denom": 100,
+                "pct": 56.0,
+                "status": "audited",
+                "severity": "high",
+                "note": "LitVISTA 100 部公版小说中 56 部出现在 CMU 摘要库里；训前必须按作品名全量剔除。",
+            },
+            {
+                "row": "D:cmu_book_summary",
+                "col": "B:narrative_discourse",
+                "count": 64,
+                "denom": 816,
+                "pct": 7.8,
+                "status": "audited",
+                "severity": "medium",
+                "note": "64 部人类电影原著标题与 CMU 图书库重合；用作评测集时需隔离。",
+            },
+            {
+                "row": "D:cmu_book_summary",
+                "col": "D:booksum_internal",
+                "count": None,
+                "denom": None,
+                "pct": None,
+                "status": "pending",
+                "severity": "pending",
+                "note": "CMU 与 BookSum 之间的书名重合尚待补跑核查脚本。",
+            },
+            {
+                "row": "D:wikiplots",
+                "col": "D:wikiplots",
+                "count": None,
+                "denom": None,
+                "pct": None,
+                "status": "self",
+                "severity": "none",
+                "note": "同一语料自身对角项（WikiPlots 内部同时混杂电影、剧集、小说、电子游戏）。",
+            },
+            {
+                "row": "D:wikiplots",
+                "col": "B:litvista",
+                "count": 67,
+                "denom": 100,
+                "pct": 67.0,
+                "status": "audited",
+                "severity": "high",
+                "note": "LitVISTA 100 部小说中 67 部在 WikiPlots 有对应条目；训前必须剔除。",
+            },
+            {
+                "row": "D:wikiplots",
+                "col": "B:narrative_discourse",
+                "count": 272,
+                "denom": 816,
+                "pct": 33.3,
+                "status": "audited",
+                "severity": "high",
+                "note": "三分之一（272 / 816）的 Narrative-Discourse 人类电影梗概与 WikiPlots 标题重合。",
+            },
+            {
+                "row": "D:wikiplots",
+                "col": "D:booksum_internal",
+                "count": None,
+                "denom": None,
+                "pct": None,
+                "status": "pending",
+                "severity": "pending",
+                "note": "WikiPlots 与 BookSum 交叉重合待正式建训练集前补查。",
+            },
+            {
+                "row": "D:booksum",
+                "col": "D:wikiplots",
+                "count": None,
+                "denom": None,
+                "pct": None,
+                "status": "pending",
+                "severity": "pending",
+                "note": "待按归一化书名核查 BookSum 213 本书与 WikiPlots 的交集。",
+            },
+            {
+                "row": "D:booksum",
+                "col": "B:litvista",
+                "count": 37,
+                "denom": 100,
+                "pct": 37.0,
+                "status": "audited",
+                "severity": "high",
+                "note": "按古腾堡书籍编号实测重合 37 部（train 29 / dev 5 / test 3），需作品级剔除。",
+            },
+            {
+                "row": "D:booksum",
+                "col": "B:narrative_discourse",
+                "count": 0,
+                "denom": 213,
+                "pct": 0.0,
+                "status": "pending",
+                "severity": "low",
+                "note": "BookSum 主体为古典文学名著，Narrative-Discourse 为冷门电影梗概；正式冻结前补做脚本确认。",
+            },
+            {
+                "row": "D:booksum",
+                "col": "D:booksum_internal",
+                "count": 3,
+                "denom": 213,
+                "pct": 1.4,
+                "status": "audited",
+                "severity": "medium",
+                "note": "按编号精确交集为 0，但模糊书名查出 3 部莎士比亚戏剧因版本编号不同跨 train/dev/test 重复！",
+            },
+        ],
+    }
+
+    # Research activity calendar (real dates recorded in workspace files: 2026-12-01..2026-12-02 + 33-day ACL sprint window)
+    sprint_calendar = [
+        {"date": "2026-11-30", "level": 1, "done": True, "events": ["明确研究定位：聚焦 Plot 本身，区分表层文笔与深层结构"]},
+        {"date": "2026-12-01", "level": 4, "done": True, "events": [
+            "接入 Zotero 25 篇文献软链与 paper/index.md",
+            "下载落地 CMU Book Summary、WikiPlots、BookSum 三大真实语料",
+            "落地 DOC V2 (7,000 对)、LitVISTA (100 部)、Narrative-Discourse (1,638 篇)",
+            "归档 19 轮先导探索对话（《荒凉山庄》与形式化工具箱）",
+        ]},
+        {"date": "2026-12-02", "level": 4, "done": True, "events": [
+            "修订 ACL 2027 5 周研究计划 PLAN.md v2.1",
+            "完成首轮本地真实语料体检（initial_data_audit.json）",
+            "拉取并分析 ConStory-Bench 9 模型 17,707 篇长故事（6,378 条报错）与原文抽查",
+            "完成 10 篇核心 Plot 论文精读横向对比与防撞车分析",
+            "测通双网关 API 客户端并完成实验 A 裁判校准（DeepSeek-V4-Flash & GPT-5-Mini 各 30 条）",
+        ]},
+        {"date": "2026-12-03", "level": 0, "done": False, "milestone": "Exp A 裁判复盘", "events": ["复盘实验 A 裁判校准偏差，确定正式评测口径并试跑 2026 新模型生成"]},
+        {"date": "2026-12-04", "level": 0, "done": False, "events": ["核查中文评测集 LOT 或网文语料可用性"]},
+        {"date": "2026-12-05", "level": 0, "done": False, "events": ["启动 H4 跨体裁 20–30 条真实样本多粒度表征试测"]},
+        {"date": "2026-12-06", "level": 0, "done": False, "events": ["完成公开评测脚手架冒烟跑通"]},
+        {"date": "2026-12-07", "level": 0, "done": False, "milestone": "Gate 1A", "events": ["阶段卡点 Gate 1A：跨体裁数据与表征就绪"]},
+        {"date": "2026-12-08", "level": 0, "done": False, "events": ["冻结 50–100 条 dev/audit 分层审计样本池"]},
+        {"date": "2026-12-09", "level": 0, "done": False, "events": ["H1 实测：真实 vs 多模型情节结构差距与多样性"]},
+        {"date": "2026-12-10", "level": 0, "done": False, "events": ["H2 实测：真实小说跨段因果、伏笔与认知隔离误差"]},
+        {"date": "2026-12-11", "level": 0, "done": False, "events": ["H3 实测：真实多方冲突改稿回归与裁判去偏验证"]},
+        {"date": "2026-12-12", "level": 0, "done": False, "events": ["汇总 H1–H3 跨家族定量审计结果"]},
+        {"date": "2026-12-13", "level": 0, "done": False, "events": ["撰写多假说实证审计报告"]},
+        {"date": "2026-12-14", "level": 0, "done": False, "milestone": "Gate 1B", "events": ["阶段卡点 Gate 1B：按实测证据强弱在路线 A/B/C 中锁定唯一主线"]},
+        {"date": "2026-12-15", "level": 0, "done": False, "events": ["完成作品级防污染最终核查与数据定版"]},
+        {"date": "2026-12-16", "level": 0, "done": False, "events": ["启动锁定主线的全量实验 / 训练 / 基准构建"]},
+        {"date": "2026-12-17", "level": 0, "done": False, "events": ["主实验推进与中间监控"]},
+        {"date": "2026-12-18", "level": 0, "done": False, "events": ["跨基座模型对照跑数"]},
+        {"date": "2026-12-19", "level": 0, "done": False, "events": ["补齐主表关键指标与多样性同报"]},
+        {"date": "2026-12-20", "level": 0, "done": False, "events": ["主表复验与误差分析"]},
+        {"date": "2026-12-21", "level": 0, "done": False, "milestone": "Gate 2", "events": ["阶段卡点 Gate 2：冻结全量主结果、数据与模型版本"]},
+        {"date": "2026-12-22", "level": 0, "done": False, "events": ["冻结 100–120 组双盲人工评测样本与标注指南"]},
+        {"date": "2026-12-23", "level": 0, "done": False, "events": ["启动论文 Method / Setup / Main Results 起草与消融实验"]},
+        {"date": "2026-12-24", "level": 0, "done": False, "events": ["跨题材泛化与固定不同 Writer 稳健性实验"]},
+        {"date": "2026-12-25", "level": 0, "done": False, "events": ["典型案例图与可视化图表绘制"]},
+        {"date": "2026-12-26", "level": 0, "done": False, "events": ["推进双盲人工标注回收与一致性统计"]},
+        {"date": "2026-12-27", "level": 0, "done": False, "events": ["完成双盲人评显著性检验与自动指标相关性分析"]},
+        {"date": "2026-12-28", "level": 0, "done": False, "milestone": "合规核查", "events": ["ARR 合规检查日：OpenReview、ORCID、单位履历与审稿人资格确认"]},
+        {"date": "2026-12-29", "level": 0, "done": False, "events": ["论文全稿整合（8 页长文或 4 页短文）"]},
+        {"date": "2026-12-30", "level": 0, "done": False, "events": ["补写 Limitations、Ethical Considerations 与 Appendix"]},
+        {"date": "2026-12-31", "level": 0, "done": False, "events": ["按需完成最后 1–2 个轻量补强实验"]},
+        {"date": "2027-01-01", "level": 0, "done": False, "events": ["全文语言润色与排版核校"]},
+        {"date": "2027-01-02", "level": 0, "done": False, "events": ["严格双盲匿名检查，打包最小复现脚本"]},
+        {"date": "2027-01-03", "level": 0, "done": False, "milestone": "预上传", "events": ["缓冲日：提前 24 小时预上传稳定版 PDF"]},
+        {"date": "2027-01-04", "level": 0, "done": False, "milestone": "ARR 截稿", "events": ["ACL 2027 (ARR Jan 2027) 最终截稿 23:59 AoE；48h 内交 Responsible NLP Checklist"]},
+    ]
+
+    # Datasets & Benchmarks catalog (from link.md)
+    datasets = [
+        {
+            "id": "D:booksum",
+            "name": "BookSum",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "partial",
+            "statusZh": "语料已落地",
+            "scale": "12,515 章节行 / 213 本书 (369 MB)",
+            "scaleScore": 82,
+            "license": "BSD-3 / 公版原著",
+            "usage": "单章原文中位数 2,773 词 vs 人工摘要 271 词（约 10:1 压缩比），用于多粒度情节提取与对照。",
+            "caveat": "按编号跨集 0 泄露，但模糊书名查出 3 部莎士比亚戏剧跨 train/dev/test 重复。",
+            "url": "https://github.com/salesforce/booksum",
+        },
+        {
+            "id": "D:cmu_book_summary",
+            "name": "CMU Book Summary",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "linked",
+            "statusZh": "已落地",
+            "scale": "16,559 本英文图书摘要 (41 MB)",
+            "scaleScore": 62,
+            "license": "CC BY-SA 3.0",
+            "usage": "跨题材情节模式统计（科幻奇幻 46.8%，悬疑推理犯罪惊悚 18.8%，22.5% 缺题材标签）。",
+            "caveat": "与 WikiPlots 重合 12,810 部（78.8%），联合使用必须去重。",
+            "url": "https://www.cs.cmu.edu/~dbamman/booksummaries.html",
+        },
+        {
+            "id": "D:wikiplots",
+            "name": "WikiPlots",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "partial",
+            "statusZh": "语料已落地",
+            "scale": "112,936 条作品情节 (223 MB)",
+            "scaleScore": 100,
+            "license": "Wikipedia CC BY-SA",
+            "usage": "大规模跨媒介情节挖掘与结构统计。",
+            "caveat": "混杂影视、剧集、游戏与小说；与 LitVISTA 重 67 部、与 Narrative-Discourse 重 272 部。",
+            "url": "https://github.com/markriedl/WikiPlots",
+        },
+        {
+            "id": "D:pg19",
+            "name": "PG-19",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "planned",
+            "statusZh": "候选待拉取",
+            "scale": "28,752 部完整英文书籍",
+            "scaleScore": 90,
+            "license": "公版书籍（需筛选小说）",
+            "usage": "全书级长篇情节提取候选语料。",
+            "caveat": "需按书名和文本指纹与 BookSum / LitVISTA 隔离防污染。",
+            "url": "https://github.com/google-deepmind/pg19",
+        },
+        {
+            "id": "D:guofeng_webnovel",
+            "name": "GuoFeng Webnovel",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "planned",
+            "statusZh": "需学术审批",
+            "scale": "中英双语现代网络小说章节",
+            "scaleScore": 55,
+            "license": "学术申请表单审批",
+            "usage": "补齐现代网文强钩子、高频反转与跨语言情节切片。",
+            "caveat": "暂未拿到下载授权，待与 Qidian-Webnovel 一并评估。",
+            "url": "https://github.com/longyuewangdcu/GuoFeng-Webnovel",
+        },
+        {
+            "id": "D:imsdb",
+            "name": "IMSDB 电影剧本",
+            "kind": "dataset",
+            "direction": "Data",
+            "status": "planned",
+            "statusZh": "待核实许可",
+            "scale": "电影剧本分场与纯动作对话",
+            "scaleScore": 45,
+            "license": "版权与来源待核实",
+            "usage": "天然带分场与出场人物，候选用于多方冲突场景骨架抽样（H3）。",
+            "caveat": "受限原著只能保留统计与抽取脚本，不可二次分发原文。",
+            "url": "",
+        },
+        {
+            "id": "B:constory_bench",
+            "name": "ConStory-Bench",
+            "kind": "benchmark",
+            "direction": "Evaluation",
+            "status": "partial",
+            "statusZh": "已落 9 模型评测",
+            "scale": "2,000 提示词 + 17,707 篇生成故事 (574 MB)",
+            "scaleScore": 96,
+            "license": "MIT",
+            "usage": "长篇故事 19 类一致性错误跨模型对比与自动检查器盲区审计。",
+            "caveat": "数据卡号称中英双语，实测 0 条纯中文；官方裁判无错误报率约 25% 且 79% 报错集中在表层事实。",
+            "url": "https://huggingface.co/datasets/jayden8888/ConStory-Bench",
+        },
+        {
+            "id": "B:doc_v2",
+            "name": "DOC V2 人工偏好",
+            "kind": "benchmark",
+            "direction": "Evaluation",
+            "status": "partial",
+            "statusZh": "数据与论文已落地",
+            "scale": "7,000 对同前提情节人工对比 (62.4 MB)",
+            "scaleScore": 78,
+            "license": "Apache 2.0",
+            "usage": "附 Q1–Q6 多维评分与中位数 61 词手写理由，是校准自动裁判与人类审美最扎实的数据。",
+            "caveat": "仅英文、基于早期大纲生成系统对比；代码待按需接入。",
+            "url": "https://github.com/facebookresearch/doc-storygen-v2",
+        },
+        {
+            "id": "B:narrative_discourse",
+            "name": "Narrative-Discourse",
+            "kind": "benchmark",
+            "direction": "Evaluation",
+            "status": "partial",
+            "statusZh": "数据与论文已落地",
+            "scale": "1,638 篇配对梗概 + 439 篇专家精标 (8.1 MB)",
+            "scaleScore": 65,
+            "license": "Apache 2.0",
+            "usage": "7 类故事弧线 + 5 个转折点标准真值；正在作为实验 A 的基准锚点检验 2026 新模型。",
+            "caveat": "原配对模型是 2024 早期 GPT-4；与 WikiPlots 重合 272 部。",
+            "url": "https://github.com/PlusLabNLP/Narrative-Discourse",
+        },
+        {
+            "id": "B:litvista",
+            "name": "LitVISTA",
+            "kind": "benchmark",
+            "direction": "Evaluation",
+            "status": "partial",
+            "statusZh": "已落地",
+            "scale": "100 部公版小说 / 7,703 事件锚点 (2.3 MB)",
+            "scaleScore": 50,
+            "license": "MIT",
+            "usage": "专家标注叙事功能（驱动/呼应/暂停）与事件父子依赖边，用于检验长距离结构理解。",
+            "caveat": "test 集有 1 篇空标注文件；与三大语料库重合 37–67 部，必须剔除隔离。",
+            "url": "https://huggingface.co/datasets/VivldArc/VISTA",
+        },
+        {
+            "id": "B:lot",
+            "name": "LOT 中文故事基准",
+            "kind": "benchmark",
+            "direction": "Evaluation",
+            "status": "planned",
+            "statusZh": "待接入",
+            "scale": "中文情节补全、事件顺序与大纲引导生成",
+            "scaleScore": 40,
+            "license": "开源（待核查版本）",
+            "usage": "弥补 ConStory-Bench 实际无中文故事的缺口。",
+            "caveat": "尚未下载验证数据格式与最新基线。",
+            "url": "https://github.com/thu-coai/LOT-LongLM",
+        },
+    ]
+
+    # Four hypotheses & three equal candidate routes (from PLAN.md v2.1)
+    hypotheses = [
+        {
+            "id": "H1",
+            "title": "人类真实情节 vs. 模型生成情节的结构分布差距",
+            "plainQuestion": "把 2026 年的新一代大模型放进真实电影/小说里测，它们还会像早期 GPT-4 那样扎堆写“先遇挫再大团圆”、把高潮提前并留长尾巴吗？",
+            "status": "in_progress",
+            "statusZh": "部分实测 + 实验 A 校准中",
+            "verifiedSignal": "早期 GPT-4 上已测出强烈塌缩（熵 2.024 vs 人类 2.541；51.1% 扎堆 Man in Hole；高潮提前 11.6%）。实验 A 已完成 2 个低价裁判 30 条校准。",
+            "unverifiedGap": "2025–2026 新一代旗舰/开源模型（DeepSeek-V4、Qwen3.8、GPT-5 等）在同口径下是否依然塌缩，尚未跑完生成与评测。",
+            "supportsRoutes": ["A", "B"],
+            "progressPct": 45,
+        },
+        {
+            "id": "H2",
+            "title": "真实长文中的长程因果、伏笔与人物认知隔离误差",
+            "plainQuestion": "跳出人工编造的小推理题，在真实长篇小说里，模型到底有多容易弄丢伏笔、写出无因之果，或者让角色“提前知道自己不该知道的秘密”？",
+            "status": "in_progress",
+            "statusZh": "已完成 ConStory 9 模型审计",
+            "verifiedSignal": "17,707 篇长故事里，GPT-5 表层错误已压到 0.11 错/万词，但 Claude-4.5 (29.6%)、SuperWriter (28.4%)、Qwen3-4B (48.2%) 仍高频犯错；现有检查器只抓表层（79%），深层信息差报出 0 条。",
+            "unverifiedGap": "信息差穿帮报出 0 条，是因为自由写故事本来很少写秘密博弈，还是自动检查器根本抓不出来？尚未人工抽检正文定论。",
+            "supportsRoutes": ["B", "C"],
+            "progressPct": 40,
+        },
+        {
+            "id": "H3",
+            "title": "多方冲突改稿时的“修东坏西”回归与裁判偏置",
+            "plainQuestion": "先导对话里在手写推理题上看到“改好一处剧情把前面本来对的设定改坏”，以及自动裁判选择性挑证据——这在真实多方冲突小说里普遍吗？",
+            "status": "pending",
+            "statusZh": "待真实语料检验（仅手写猜想）",
+            "verifiedSignal": "文献与抽查已证实裁判偏置确实存在（NSTAgent 实测 ConStory 无错误报 25%；我们校准发现便宜裁判显著偏向正能量弧线）。",
+            "unverifiedGap": "多轮改稿引发的连环改坏率，目前只在单个模型的两道手写短题里见过，尚未在真实抽样的冲突小说章节上测过，不能当作既定结论。",
+            "supportsRoutes": ["B", "C"],
+            "progressPct": 20,
+        },
+        {
+            "id": "H4",
+            "title": "多粒度情节表征在真实小说上的可抽取与一致度",
+            "plainQuestion": "如果把真实小说拆成「传统大纲」「因果冲突链」「三层状态表」，不同人或模型拆出来的结果能不能对得上（一致度能否过 0.75）？",
+            "status": "pending",
+            "statusZh": "计划 Week 1 末（12/05–12/07）启动",
+            "verifiedSignal": "LitVISTA 99 部真实小说已验证：驱动事件仅占 17.3%，跨段依赖 95% 落在 935 字符内，跨千字长依赖占 4.73%。",
+            "unverifiedGap": "20–30 条跨体裁真实样本（文学/类型/网文/剧本）双人独立抽取与一致度测试尚未开始。",
+            "supportsRoutes": ["A", "C"],
+            "progressPct": 15,
+        },
+    ]
+
+    candidate_routes = [
+        {
+            "id": "A",
+            "code": "路线 A",
+            "name": "真实情节数据 × 多粒度表征 × 情节学习",
+            "publicAlias": "候选主线 α（数据与生成学习）",
+            "lockCondition": "实验 A 与 H1 证实 2026 新模型依然存在跨题材结构塌缩/高潮提前，且 H4 证实在真实小说上能稳定抽出干净的多粒度情节表示。",
+            "deliverable": "作品级去重的多粒度人类情节语料 + 对比人类情节与合成情节对 7B–14B 模型的影响 + 固定写手对比下游故事质量。",
+            "strengthNow": "已有 3 大真实语料落地 + Narrative-Discourse 强前期信号 + 避开了 POLARIS 版权不可公开与 E2EPlot 纯合成数据的短板。",
+            "riskNow": "33 天冲刺周期内模型微调和 100 组双盲人评的时间较紧，须严格控制规模。",
+            "evidenceScore": 62,
+        },
+        {
+            "id": "B",
+            "code": "路线 B",
+            "name": "真实语料能力诊断 × 去偏原子化情节评测",
+            "publicAlias": "候选主线 β（诊断与评测校准）",
+            "lockCondition": "H1/H2/H3 共同暴露现有自动裁判存在高误报与维度盲区（只查数字不看人物动机、冲突与高潮节奏），且跨模型规律清晰。",
+            "deliverable": "真实跨体裁情节诊断基准 + 与人类偏好对齐的原子化去偏评测协议/轻量评估器 + 多家族模型系统体检报告。",
+            "strengthNow": "目前手上证据最扎实：DOC V2 7,000 对理由 + ConStory 17,707 篇实测 + NSTAgent 25% 误报佐证 + Exp A 裁判偏差新发现。",
+            "riskNow": "纯诊断或基准论文容易被审稿人追问“那怎么修”，需要配套清晰可复现的评测器或轻量验证。",
+            "evidenceScore": 76,
+        },
+        {
+            "id": "C",
+            "code": "路线 C",
+            "name": "多方耦合冲突改稿 × 依赖传播规划",
+            "publicAlias": "候选主线 γ（局部修改与依赖规划）",
+            "lockCondition": "H3 在真实抽样小说/剧本上证实“改稿连环改坏”是普遍痛点（非手写谜题特例），且极简三层状态表标注一致度达到 0.75 以上。",
+            "deliverable": "真实语料改稿冲突评测集 + 免训练依赖传播四臂对照框架 + 双盲人工评测与多样性防坍缩检查。",
+            "strengthNow": "精准切中 PLOTTER（只管从零生成）和 Narrix（缺全局协调）之间的空白，叙事形式化思路有辨识度。",
+            "riskNow": "目前普遍性仍停留在手写个案猜想阶段，若 Week 2 真实语料抽测不显著须果断弃选。",
+            "evidenceScore": 35,
+        },
+    ]
+
+    # 5-week ACL 2027 Sprint Timeline (from PLAN.md)
+    sprint_weeks = [
+        {
+            "week": "Week 1",
+            "dates": "12/02 – 12/07",
+            "days": "Day 1–6",
+            "status": "in_progress",
+            "title": "竞品快筛 + 跨体裁真实语料落地 + 公开评测跑通 + H4 试测",
+            "gate": "Gate 1A（12/07）：3+ 语料作品级切分 + 2+ 评测跑通 + H4 一致度初检",
+            "tasks": [
+                {"text": "落地 CMU / WikiPlots / BookSum 三大语料并做首轮统计体检", "done": True},
+                {"text": "落地 DOC V2 / LitVISTA / Narrative-Discourse / ConStory-Bench 9 模型", "done": True},
+                {"text": "完成 10 篇核心 Plot 论文精读与防撞车对比矩阵", "done": True},
+                {"text": "测通双网关 API 并完成实验 A 便宜裁判 30 条校准", "done": True},
+                {"text": "核查中文评测集 LOT 或网文语料，完成作品级防污染切分脚本", "done": False},
+                {"text": "抽样 20–30 条跨体裁真实样本跑 H4 三种粒度抽取与一致度初检", "done": False},
+            ],
+        },
+        {
+            "week": "Week 2",
+            "dates": "12/08 – 12/14",
+            "days": "Day 7–13",
+            "status": "pending",
+            "title": "H1 / H2 / H3 无预设平行实证审计 + 拍板锁定唯一主线",
+            "gate": "Gate 1B（12/14）：产出实证审计报告，严格按证据锁定路线 A / B / C 之一",
+            "tasks": [
+                {"text": "构建 50–100 条跨题材分层 dev/audit 审计池（严禁触碰测试集）", "done": False},
+                {"text": "完成实验 A：测 2026 新一代多家族模型的故事弧塌缩与高潮提前", "done": False},
+                {"text": "完成 H2 & H3 实测：长程伏笔/认知隔离误差 + 真实冲突改稿回归率", "done": False},
+                {"text": "输出《多假说实证审计报告》与 paper_pitch.md，锁定 ACL 2027 主线", "done": False},
+            ],
+        },
+        {
+            "week": "Week 3",
+            "dates": "12/15 – 12/21",
+            "days": "Day 14–20",
+            "status": "pending",
+            "title": "全量防污染定版 + 锁定主线规模化实验与主表收敛",
+            "gate": "Gate 2（12/21）：主表核心结论跨模型稳定成立，冻结数据与模型版本",
+            "tasks": [
+                {"text": "跑完训练集与全部评测集的作品级去重，将防污染状态更新为 verified", "done": False},
+                {"text": "按锁定主线跑齐主表、跨基座对照与多样性防坍缩指标", "done": False},
+                {"text": "登记全部自研数据、脚本与实验产物至 link.md", "done": False},
+            ],
+        },
+        {
+            "week": "Week 4",
+            "dates": "12/22 – 12/28",
+            "days": "Day 21–27",
+            "status": "pending",
+            "title": "关键消融 + 百例级双盲人工评测 + 论文初稿 + 行政合规",
+            "gate": "12/28 ARR 合规检查日：全员 OpenReview / ORCID / 审稿人资格确认",
+            "tasks": [
+                {"text": "完成核心消融、跨题材泛化与固定不同 Writer 的稳健性验证", "done": False},
+                {"text": "完成 100–120 组双盲人工评分（汇报胜率、显著性与标注一致度）", "done": False},
+                {"text": "并行起草 Method、Experimental Setup、Main Results 与 Related Work", "done": False},
+                {"text": "完成 OpenReview、ORCID 与 ARR Sustainable Reviewing 审稿人绑定", "done": False},
+            ],
+        },
+        {
+            "week": "Week 5",
+            "dates": "12/29 – 01/04",
+            "days": "Day 28–33",
+            "status": "pending",
+            "title": "全稿精修、双盲匿名核查、缓冲预上传与正式提交",
+            "gate": "01/03 预上传缓冲 → 01/04 23:59 AoE 截稿（48h 内交 Checklist）",
+            "tasks": [
+                {"text": "补齐 ACL 必写 Limitations、Ethical Considerations 与 Appendix", "done": False},
+                {"text": "逐页排查双盲匿名（清除作者、机构、本地绝对路径与非匿名链接）", "done": False},
+                {"text": "01/03 提前 24 小时预上传稳定 PDF，01/04 完成最终提交并交 Checklist", "done": False},
+            ],
+        },
+    ]
+
+    # Issues, Pitfalls & Risk Register (real verified issues + open questions + PLAN risks)
+    issues = [
+        {
+            "id": "ISS-01",
+            "type": "verified_pitfall",
+            "typeZh": "已踩实数据坑",
+            "severity": "high",
+            "title": "ConStory-Bench 标称中英双语，实测 0 条纯中文故事",
+            "detail": "官网数据卡标注含 en/zh，但检查全部 2,000 行发现仅 12 条标为 zh，且抽查 id=1978/1981/1982 正文全是英文（只是借用了中文角色名）。",
+            "impact": "不能拿它当中文长故事基准；后续如需中文评测必须另接 LOT 或网文语料。",
+            "source": "constory_9models_audit.md §1",
+            "status": "mitigated",
+        },
+        {
+            "id": "ISS-02",
+            "type": "verified_pitfall",
+            "typeZh": "已踩实评测坑",
+            "severity": "high",
+            "title": "ConStory-Checker 误把生活背景当“废弃伏笔”且错类归因",
+            "detail": "人工抽查原文发现：Claude-4.5 (id=20) 描写维修工心里想着明天的日程被误判为废弃伏笔；抽查 4 条因果报错有 3 条其实是数字打架；NSTAgent 附录也实测无错段误报率高达 25%。",
+            "impact": "直接拿 ConStory 自动报错分数下结论会严重失真，必须做原子化去偏核查或人工抽检。",
+            "source": "constory_9models_audit.md §4 + P:narrative_state_tracking",
+            "status": "open",
+        },
+        {
+            "id": "ISS-03",
+            "type": "verified_pitfall",
+            "typeZh": "已踩实裁判偏差",
+            "severity": "high",
+            "title": "实验 A 便宜自动裁判在 7 类故事弧上显著偏向“正能量圆满”",
+            "detail": (
+                f"在 30 条平衡样本校准里，deepseek-v4-flash 把 {next((m['predDist'].get('Cinderella', 0) for m in exp_a['models'] if m['judgeModel']=='deepseek-v4-flash'), 19)}/30 篇判成了 Cinderella"
+                f"（精确匹配 {next((m['exactMatchPct'] for m in exp_a['models'] if m['judgeModel']=='deepseek-v4-flash'), 23.3)}%，容忍近邻软匹配 {next((m['softMatchPct'] for m in exp_a['models'] if m['judgeModel']=='deepseek-v4-flash'), 70.0)}%）；"
+                f"gpt-5-mini 把 {next((m['predDist'].get('Man in Hole', 0) for m in exp_a['models'] if m['judgeModel']=='gpt-5-mini'), 16)}/30 篇判成 Man in Hole"
+                f"（精确匹配 {next((m['exactMatchPct'] for m in exp_a['models'] if m['judgeModel']=='gpt-5-mini'), 23.3)}%，软匹配 {next((m['softMatchPct'] for m in exp_a['models'] if m['judgeModel']=='gpt-5-mini'), 60.0)}%），两者都容易漏判悲剧结局。"
+            ),
+            "impact": "直接用这两个单步零样本裁判跑实验 A 会系统性低估悲剧比例；需改进分解式评分 Prompt、换更强裁判或结合规则推导+人工抽检。",
+            "source": "resources/exp_a_runs/calib_*.jsonl",
+            "status": "open",
+        },
+        {
+            "id": "ISS-04",
+            "type": "verified_pitfall",
+            "typeZh": "已踩实污染风险",
+            "severity": "medium",
+            "title": "BookSum 表面按编号 0 泄露，模糊书名查出 3 部莎剧跨集重复",
+            "detail": "虽按 Gutenberg 编号检查 train/dev/test 交集为 0，但同一部莎士比亚戏剧有不同版本编号，导致跨集出现；另外 CMU 与 WikiPlots 高达 78.8% 重合。",
+            "impact": "所有训练数据正式切分前必须按“归一化书名 + 作者”做作品级合并去重。",
+            "source": "link.md §4",
+            "status": "mitigated",
+        },
+        {
+            "id": "ISS-05",
+            "type": "open_question",
+            "typeZh": "待实测疑问",
+            "severity": "medium",
+            "title": "GPT-5 等新模型表层硬伤极少，但情节本身“好不好看”还没测",
+            "detail": "ConStory-Bench 显示 GPT-5-Reasoning 写 9,272 词仅 0.11 错/万词，但它是否依然故事弧扎堆、高潮提前、人物动机单薄，目前尚无任何实测证据。",
+            "impact": "实验 A 与 DOC V2 口径的现代模型评测将直接回答这个问题。",
+            "source": "constory_9models_audit.md §5",
+            "status": "open",
+        },
+        {
+            "id": "ISS-06",
+            "type": "open_question",
+            "typeZh": "待实测疑问",
+            "severity": "medium",
+            "title": "“人物提前知道不该知道的秘密”在真实长文里为何 0 检出？",
+            "detail": "17,707 篇故事里 5 条知识报错全都是职业/年代穿帮，0 条是信息差穿帮。究竟是自由写故事少有秘密博弈，还是自动检查器根本看不懂？",
+            "impact": "需要人工抽读长故事正文或构造多方秘密冲突切片验证。",
+            "source": "constory_9models_audit.md §4–5",
+            "status": "open",
+        },
+        {
+            "id": "RSK-01",
+            "type": "risk_plan",
+            "typeZh": "投稿风险预案",
+            "severity": "medium",
+            "title": "33 天窗口下训练或人工评测时间吃紧",
+            "detail": "若 12/14 Gate 1B 发现重训练无法按时收敛，果断切 7B–14B 轻量微调、免训练框架或诊断评测路线；若放量不足则收缩为 ACL 4 页 Short Paper 或顺延 ARR 3 月周期。",
+            "impact": "守住发表质量底线，绝不强投半成品。",
+            "source": "PLAN.md §6",
+            "status": "watching",
+        },
+        {
+            "id": "RSK-02",
+            "type": "risk_plan",
+            "typeZh": "投稿合规红线",
+            "severity": "high",
+            "title": "ACL 2027 双盲匿名与 ARR 行政截止防 Desk Reject",
+            "detail": "12/28 核查全员 OpenReview/ORCID 与审稿人资格；公开网页与代码仓库在送审前须开启双盲脱敏，绝不暴露作者实名、本地绝对路径或受限原著文本。",
+            "impact": "防止因行政流程或双盲泄密导致直接拒稿。",
+            "source": "PLAN.md §5–6 + Agent.md §5",
+            "status": "watching",
+        },
+    ]
+
+    # Research Notes & Idea Cards (explicitly separating verified findings vs hypothesis ideas)
+    notes = [
+        {
+            "id": "NOTE-01",
+            "date": "2026-12-02",
+            "badge": "verified",
+            "badgeZh": "已实测发现",
+            "category": "评测与审美",
+            "title": "真实读者判好情节时，逻辑漏洞只占两成，人物牵挂才是六成大头",
+            "summary": "统计 DOC V2 的 7,000 条人类手写理由发现：60.8% 提到人物塑造、动机与情感共鸣，36.0% 看结局是否收住，30.7% 看悬念反转，29.1% 看冲突对抗，而提到逻辑漏洞的仅 19.9%。",
+            "body": "这个数字对选题方向非常关键：目前 2025–2026 很多长故事工作（包括 ConStory-Bench、NSTAgent）都在猛卷“数字别写错、人名别写串”，但真实读者打分时，只要基本自洽，决定故事好不好看的首要因素其实是人物动机立不立得住、有没有让人牵挂的冲突和像样的收尾。把“逻辑没漏洞”当成“情节写得好”，会严重跑偏。",
+            "tags": ["DOC V2", "读者偏好", "研究空白 1"],
+            "sensitive": False,
+        },
+        {
+            "id": "NOTE-02",
+            "date": "2026-12-02",
+            "badge": "verified",
+            "badgeZh": "已实测发现",
+            "category": "叙事节奏",
+            "title": "早期 GPT 的典型“拖尾巴”病：高潮提前 11.6%，最后四分之一在喊大团圆口号",
+            "summary": "在 Narrative-Discourse 439 篇专家标注里，人类把核心高潮压在全文 89.2%，GPT 在 77.6% 就演完了，而且 81.4% 都走向正向圆满。",
+            "body": "相比人类分散在 7 种走向里（悲剧占 28.2%，信息熵 2.541 bits），早期 GPT 有一半以上（51.1%）都钻进了“先掉坑里再爬出来（Man in Hole）”这一条安全模板里。下一步实验 A 最让人好奇的是：两年后的 2026 新一代推理模型（GPT-5、DeepSeek-V4、Qwen3.8）有没有治好这种后训练带来的“安全套路化”？",
+            "tags": ["Narrative-Discourse", "转折点", "实验 A"],
+            "sensitive": False,
+        },
+        {
+            "id": "NOTE-03",
+            "date": "2026-12-02",
+            "badge": "verified",
+            "badgeZh": "已实测线索",
+            "category": "实验方法",
+            "title": "实验 A 校准踩出来的宝贵教训：便宜裁判直接七分类不靠谱，但标转折点很准",
+            "summary": "刚跑完的 30 条校准里，deepseek-v4-flash 标 5 个转折点平均误差仅 7.71%（gpt-5-mini 为 10.95%），但两者的七类故事弧直接精确匹配都只有 23.3%（容忍近邻软匹配 70.0% vs 60.0%）。",
+            "body": "仔细翻看 60 条返回理由就能看出门道：两个便宜模型不是看不懂剧情，而是对“Man in Hole / Cinderella / Rags to Riches”的边界和悲剧门槛理解得太宽容，老把主角经历苦难或没彻底惨死的悲剧也归成正向恢复。好消息是它们的转折点定位（尤其 tp4/tp5）已经相当贴近专家标注；接下来可以通过“拆成客观二元特征 + 更强裁判 / 规则推导 + 人工抽验”来修准弧线评测器。",
+            "tags": ["实验 A", "裁判校准", "方法改进"],
+            "sensitive": True,
+        },
+        {
+            "id": "NOTE-04",
+            "date": "2026-12-02",
+            "badge": "verified",
+            "badgeZh": "文献定位",
+            "category": "防撞车策略",
+            "title": "避开 2026 年已挤满的 4 条旧道，瞄准 3 块真正还没人做透的空白",
+            "summary": "精读 10 篇 2023–2026 核心论文后，纯多裁判画图（PLOTTER）、电影梗概 DPO（PlotTwist）、长文状态表（NSTAgent）、付费短篇 GRPO（POLARIS）均已有人先发。",
+            "body": "结合我们的真实数据体检，目前最有差异化、也不容易撞车的三块空白是：① 现有自动裁判的维度盲区与 25% 高误报纠偏；② 后训练对“深层情节结构（而非表层词向量）”的压扁效应与公开合规数据解耦修复；③ 已有长剧情局部改稿时的全局冲突协调（但第三块必须先过 Week 2 真实语料普遍性检验）。",
+            "tags": ["文献综述", "防撞车", "ACL 2027"],
+            "sensitive": True,
+        },
+        {
+            "id": "NOTE-05",
+            "date": "2026-12-01",
+            "badge": "hypothesis",
+            "badgeZh": "单案例灵感 · 待检验",
+            "category": "叙事理论",
+            "title": "从《荒凉山庄》看“情节”与“梗概”的本质分界",
+            "summary": "情节回答的不是“发生了什么”，而是“这件事为什么引发那件事，以及作者为什么要按这个顺序讲给你听”。",
+            "body": "在先导 19 轮对话里，把《荒凉山庄》按时间线平铺成词条只是“故事梗概”；真正构成“情节”的是扫街童乔身上的瘟疫如何把贵族秘密和荒凉山庄咬合在一起、克鲁克自燃如何埋下遗嘱收尾、双重视角如何制造角色与读者之间的信息差。由此派生出的「世界前提 + 意图/认知账本 + 话语投影」三层形式化工具箱，将在 H4 和 H3 中接受真实跨体裁小说的严格检验。",
+            "tags": ["荒凉山庄", "情节定义", "先导理论"],
+            "sensitive": False,
+        },
+    ]
+
+    # Research gaps summary (from literature_matrix.md)
+    research_gaps = [
+        {
+            "id": "GAP-1",
+            "title": "自动评测的“维度盲区 + 高误报噪音”",
+            "evidence": "ConStory 79% 报错是表层事实且无错段误报达 25%；DOC V2 读者 60.8% 看人物动机情感，仅 19.9% 看逻辑漏洞。",
+            "linkedRoute": "路线 B",
+        },
+        {
+            "id": "GAP-2",
+            "title": "后训练对“深层情节结构”的压扁与合规解耦修复",
+            "evidence": "Narrative Flattening 只测了词向量和情感表面，没测故事弧与高潮结构也没给解法；现有训练工作多依赖合成数据或不可公开的付费短篇。",
+            "linkedRoute": "路线 A / B",
+        },
+        {
+            "id": "GAP-3",
+            "title": "已有长文“局部改稿”时的跨段级联冲突（待真实语料验真）",
+            "evidence": "PLOTTER 只做从零生成，NSTAgent 冻结大纲只顺着写，Narrix 承认局部重混缺全局协调；但真实小说里的发生频率尚未实测。",
+            "linkedRoute": "路线 C",
+        },
+    ]
+
+    data = {
+        "meta": {
+            "projectName": "Plot Intelligence",
+            "projectSubtitle": "面向大语言模型的情节数据、生成与评测研究",
+            "projectSubtitleEn": "Plot Data Mining, Generation & Evaluation for Large Language Models",
+            "syncedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            "planVersion": "v2.1 (2026-12-02)",
+            "currentPhase": "Phase 1–2 · 实证数据体检与多假说审计期",
+            "coreQuestion": "大语言模型能否通过学习大规模人类创作的情节数据，获得更强的情节理解、规划与生成能力？",
+            "deadlines": [
+                {
+                    "id": "acl2027_arr",
+                    "name": "ACL 2027 (ARR Jan 2027)",
+                    "role": "主目标截稿",
+                    "isoUtc": "2027-01-05T11:59:59Z",
+                    "displayAoE": "2027-01-04 23:59 AoE",
+                    "displayLocalHint": "北京时间 2027-01-05 19:59",
+                    "note": "Long (8p) / Short (4p) 最终截稿，48h 内提交 Responsible NLP Checklist",
+                    "url": "https://2027.aclweb.org/",
+                },
+                {
+                    "id": "gate_1b",
+                    "name": "Gate 1B · 主线锁定门",
+                    "role": "关键内部卡点",
+                    "isoUtc": "2026-12-15T11:59:59Z",
+                    "displayAoE": "2026-12-14 23:59 AoE",
+                    "displayLocalHint": "依据 H1–H4 实测结果锁定路线 A / B / C",
+                    "note": "绝对依据真实语料证据强度拍板，绝不预设结论",
+                    "url": "",
+                },
+                {
+                    "id": "arr_mar2027",
+                    "name": "ARR March 2027 (EMNLP 备选)",
+                    "role": "顺延止损窗口",
+                    "isoUtc": "2027-03-16T11:59:59Z",
+                    "displayAoE": "预计 2027-03-15 23:59 AoE",
+                    "displayLocalHint": "若重训练或人评周期偏紧则顺延至此周期",
+                    "note": "具体日期以 aclrollingreview.org 官宣为准",
+                    "url": "https://aclrollingreview.org/dates",
+                },
+                {
+                    "id": "acl2027_kyoto",
+                    "name": "ACL 2027 日本京都主会",
+                    "role": "会议日程",
+                    "isoUtc": "2027-08-17T00:00:00Z",
+                    "displayAoE": "2027-08-17 – 08-22",
+                    "displayLocalHint": "Tutorials 08/17 · Workshops 08/18–19 · Main 08/20–22",
+                    "note": "Kyoto, Japan",
+                    "url": "https://2027.aclweb.org/",
+                },
+            ],
+            "gates": [
+                {"id": "G1A", "label": "Gate 1A", "sub": "数据与表征就绪", "date": "2026-12-07", "day": 6, "status": "upcoming"},
+                {"id": "G1B", "label": "Gate 1B", "sub": "锁定 A/B/C 主线", "date": "2026-12-14", "day": 13, "status": "pending"},
+                {"id": "G2", "label": "Gate 2", "sub": "主结果冻结", "date": "2026-12-21", "day": 20, "status": "pending"},
+                {"id": "ARR", "label": "合规检查", "sub": "ORCID / 审稿人", "date": "2026-12-28", "day": 27, "status": "pending"},
+                {"id": "BUF", "label": "预上传", "sub": "匿名与页数核查", "date": "2027-01-03", "day": 32, "status": "pending"},
+                {"id": "DDL", "label": "ARR 截稿", "sub": "23:59 AoE", "date": "2027-01-04", "day": 33, "status": "pending"},
+            ],
+            "kpis": [
+                {"label": "已核查长故事", "value": "17,707", "unit": "篇", "sub": "ConStory-Bench 9 主流模型实测"},
+                {"label": "人类偏好对比", "value": "7,000", "unit": "对", "sub": "DOC V2 同前提打分与手写理由"},
+                {"label": "文献库 / 精读", "value": f"{len(papers)} / {sum(1 for p in papers if p['deepRead'])}", "unit": "篇", "sub": "Zotero 接入，4 条防撞车红线已标"},
+                {"label": "已落地语料 / 评测", "value": "3 / 4", "unit": "套", "sub": "142k+ 作品摘要与章节，439 篇专家弧线"},
+            ],
+        },
+        "sprintCalendar": sprint_calendar,
+        "hypotheses": hypotheses,
+        "candidateRoutes": candidate_routes,
+        "sprintWeeks": sprint_weeks,
+        "longTermPhases": [
+            {"id": "Phase 1", "name": "文献与评测调研", "status": "in_progress", "desc": "明确任务定义、防撞车矩阵与可复现评测基线"},
+            {"id": "Phase 2", "name": "数据体检与试抽样", "status": "in_progress", "desc": "真实语料落地、作品级防污染切分与多粒度表征试测"},
+            {"id": "Phase 3", "name": "情节学习探索", "status": "pending", "desc": "对照人类情节、合成情节与不同表示对模型能力的影响"},
+            {"id": "Phase 4", "name": "专用情节生成模型", "status": "pending", "desc": "探索 SFT / 偏好优化 / 结构规划，解耦 Plot 与 Writer"},
+            {"id": "Phase 5", "name": "系统评测与下游验证", "status": "pending", "desc": "多模型对比、消融、跨题材泛化与百例级双盲人评"},
+        ],
+        "initialAudit": initial_audit,
+        "constoryAudit": {
+            "modelsAnalyzed": constory_audit["models_analyzed"],
+            "totalValidStories": constory_audit["total_valid_stories_across_models"],
+            "totalBugs": constory_audit["total_bugs_across_models"],
+            "categoryBugs": constory_audit["aggregate_category_bugs"],
+            "subtypes": subtypes_enriched,
+            "models": models_enriched,
+            "sampleQuotes": quotes_out,
+        },
+        "expA": exp_a,
+        "overlapMatrix": overlap_matrix,
+        "datasets": datasets,
+        "papers": papers,
+        "researchGaps": research_gaps,
+        "issues": issues,
+        "notes": notes,
+    }
+
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[sync] Wrote {OUT_PATH.relative_to(ROOT_DIR)} ({OUT_PATH.stat().st_size:,} bytes)")
+    print(f"[sync] Models: {len(models_enriched)}, Quotes: {len(quotes_out)}, Papers: {len(papers)}, ExpA judges: {len(exp_a['models'])}")
+
+
+if __name__ == "__main__":
+    build_data()

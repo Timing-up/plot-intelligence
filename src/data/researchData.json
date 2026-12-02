@@ -1,0 +1,5800 @@
+{
+  "meta": {
+    "projectName": "Plot Intelligence",
+    "projectSubtitle": "面向大语言模型的情节数据、生成与评测研究",
+    "projectSubtitleEn": "Plot Data Mining, Generation & Evaluation for Large Language Models",
+    "syncedAt": "2026-12-02 10:45 UTC",
+    "planVersion": "v2.1 (2026-12-02)",
+    "currentPhase": "Phase 1–2 · 实证数据体检与多假说审计期",
+    "coreQuestion": "大语言模型能否通过学习大规模人类创作的情节数据，获得更强的情节理解、规划与生成能力？",
+    "deadlines": [
+      {
+        "id": "acl2027_arr",
+        "name": "ACL 2027 (ARR Jan 2027)",
+        "role": "主目标截稿",
+        "isoUtc": "2027-01-05T11:59:59Z",
+        "displayAoE": "2027-01-04 23:59 AoE",
+        "displayLocalHint": "北京时间 2027-01-05 19:59",
+        "note": "Long (8p) / Short (4p) 最终截稿，48h 内提交 Responsible NLP Checklist",
+        "url": "https://2027.aclweb.org/"
+      },
+      {
+        "id": "gate_1b",
+        "name": "Gate 1B · 主线锁定门",
+        "role": "关键内部卡点",
+        "isoUtc": "2026-12-15T11:59:59Z",
+        "displayAoE": "2026-12-14 23:59 AoE",
+        "displayLocalHint": "依据 H1–H4 实测结果锁定路线 A / B / C",
+        "note": "绝对依据真实语料证据强度拍板，绝不预设结论",
+        "url": ""
+      },
+      {
+        "id": "arr_mar2027",
+        "name": "ARR March 2027 (EMNLP 备选)",
+        "role": "顺延止损窗口",
+        "isoUtc": "2027-03-16T11:59:59Z",
+        "displayAoE": "预计 2027-03-15 23:59 AoE",
+        "displayLocalHint": "若重训练或人评周期偏紧则顺延至此周期",
+        "note": "具体日期以 aclrollingreview.org 官宣为准",
+        "url": "https://aclrollingreview.org/dates"
+      },
+      {
+        "id": "acl2027_kyoto",
+        "name": "ACL 2027 日本京都主会",
+        "role": "会议日程",
+        "isoUtc": "2027-08-17T00:00:00Z",
+        "displayAoE": "2027-08-17 – 08-22",
+        "displayLocalHint": "Tutorials 08/17 · Workshops 08/18–19 · Main 08/20–22",
+        "note": "Kyoto, Japan",
+        "url": "https://2027.aclweb.org/"
+      }
+    ],
+    "gates": [
+      {
+        "id": "G1A",
+        "label": "Gate 1A",
+        "sub": "数据与表征就绪",
+        "date": "2026-12-07",
+        "day": 6,
+        "status": "upcoming"
+      },
+      {
+        "id": "G1B",
+        "label": "Gate 1B",
+        "sub": "锁定 A/B/C 主线",
+        "date": "2026-12-14",
+        "day": 13,
+        "status": "pending"
+      },
+      {
+        "id": "G2",
+        "label": "Gate 2",
+        "sub": "主结果冻结",
+        "date": "2026-12-21",
+        "day": 20,
+        "status": "pending"
+      },
+      {
+        "id": "ARR",
+        "label": "合规检查",
+        "sub": "ORCID / 审稿人",
+        "date": "2026-12-28",
+        "day": 27,
+        "status": "pending"
+      },
+      {
+        "id": "BUF",
+        "label": "预上传",
+        "sub": "匿名与页数核查",
+        "date": "2027-01-03",
+        "day": 32,
+        "status": "pending"
+      },
+      {
+        "id": "DDL",
+        "label": "ARR 截稿",
+        "sub": "23:59 AoE",
+        "date": "2027-01-04",
+        "day": 33,
+        "status": "pending"
+      }
+    ],
+    "kpis": [
+      {
+        "label": "已核查长故事",
+        "value": "17,707",
+        "unit": "篇",
+        "sub": "ConStory-Bench 9 主流模型实测"
+      },
+      {
+        "label": "人类偏好对比",
+        "value": "7,000",
+        "unit": "对",
+        "sub": "DOC V2 同前提打分与手写理由"
+      },
+      {
+        "label": "文献库 / 精读",
+        "value": "25 / 10",
+        "unit": "篇",
+        "sub": "Zotero 接入，4 条防撞车红线已标"
+      },
+      {
+        "label": "已落地语料 / 评测",
+        "value": "3 / 4",
+        "unit": "套",
+        "sub": "142k+ 作品摘要与章节，439 篇专家弧线"
+      }
+    ]
+  },
+  "sprintCalendar": [
+    {
+      "date": "2026-11-30",
+      "level": 1,
+      "done": true,
+      "events": [
+        "明确研究定位：聚焦 Plot 本身，区分表层文笔与深层结构"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "level": 4,
+      "done": true,
+      "events": [
+        "接入 Zotero 25 篇文献软链与 paper/index.md",
+        "下载落地 CMU Book Summary、WikiPlots、BookSum 三大真实语料",
+        "落地 DOC V2 (7,000 对)、LitVISTA (100 部)、Narrative-Discourse (1,638 篇)",
+        "归档 19 轮先导探索对话（《荒凉山庄》与形式化工具箱）"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "level": 4,
+      "done": true,
+      "events": [
+        "修订 ACL 2027 5 周研究计划 PLAN.md v2.1",
+        "完成首轮本地真实语料体检（initial_data_audit.json）",
+        "拉取并分析 ConStory-Bench 9 模型 17,707 篇长故事（6,378 条报错）与原文抽查",
+        "完成 10 篇核心 Plot 论文精读横向对比与防撞车分析",
+        "测通双网关 API 客户端并完成实验 A 裁判校准（DeepSeek-V4-Flash & GPT-5-Mini 各 30 条）"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "level": 0,
+      "done": false,
+      "milestone": "Exp A 裁判复盘",
+      "events": [
+        "复盘实验 A 裁判校准偏差，确定正式评测口径并试跑 2026 新模型生成"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "level": 0,
+      "done": false,
+      "events": [
+        "核查中文评测集 LOT 或网文语料可用性"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "level": 0,
+      "done": false,
+      "events": [
+        "启动 H4 跨体裁 20–30 条真实样本多粒度表征试测"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "level": 0,
+      "done": false,
+      "events": [
+        "完成公开评测脚手架冒烟跑通"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "level": 0,
+      "done": false,
+      "milestone": "Gate 1A",
+      "events": [
+        "阶段卡点 Gate 1A：跨体裁数据与表征就绪"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "level": 0,
+      "done": false,
+      "events": [
+        "冻结 50–100 条 dev/audit 分层审计样本池"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "level": 0,
+      "done": false,
+      "events": [
+        "H1 实测：真实 vs 多模型情节结构差距与多样性"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "level": 0,
+      "done": false,
+      "events": [
+        "H2 实测：真实小说跨段因果、伏笔与认知隔离误差"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "level": 0,
+      "done": false,
+      "events": [
+        "H3 实测：真实多方冲突改稿回归与裁判去偏验证"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "level": 0,
+      "done": false,
+      "events": [
+        "汇总 H1–H3 跨家族定量审计结果"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "level": 0,
+      "done": false,
+      "events": [
+        "撰写多假说实证审计报告"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "level": 0,
+      "done": false,
+      "milestone": "Gate 1B",
+      "events": [
+        "阶段卡点 Gate 1B：按实测证据强弱在路线 A/B/C 中锁定唯一主线"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "level": 0,
+      "done": false,
+      "events": [
+        "完成作品级防污染最终核查与数据定版"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "level": 0,
+      "done": false,
+      "events": [
+        "启动锁定主线的全量实验 / 训练 / 基准构建"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "level": 0,
+      "done": false,
+      "events": [
+        "主实验推进与中间监控"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "level": 0,
+      "done": false,
+      "events": [
+        "跨基座模型对照跑数"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "level": 0,
+      "done": false,
+      "events": [
+        "补齐主表关键指标与多样性同报"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "level": 0,
+      "done": false,
+      "events": [
+        "主表复验与误差分析"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "level": 0,
+      "done": false,
+      "milestone": "Gate 2",
+      "events": [
+        "阶段卡点 Gate 2：冻结全量主结果、数据与模型版本"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "level": 0,
+      "done": false,
+      "events": [
+        "冻结 100–120 组双盲人工评测样本与标注指南"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "level": 0,
+      "done": false,
+      "events": [
+        "启动论文 Method / Setup / Main Results 起草与消融实验"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "level": 0,
+      "done": false,
+      "events": [
+        "跨题材泛化与固定不同 Writer 稳健性实验"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "level": 0,
+      "done": false,
+      "events": [
+        "典型案例图与可视化图表绘制"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "level": 0,
+      "done": false,
+      "events": [
+        "推进双盲人工标注回收与一致性统计"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "level": 0,
+      "done": false,
+      "events": [
+        "完成双盲人评显著性检验与自动指标相关性分析"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "level": 0,
+      "done": false,
+      "milestone": "合规核查",
+      "events": [
+        "ARR 合规检查日：OpenReview、ORCID、单位履历与审稿人资格确认"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "level": 0,
+      "done": false,
+      "events": [
+        "论文全稿整合（8 页长文或 4 页短文）"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "level": 0,
+      "done": false,
+      "events": [
+        "补写 Limitations、Ethical Considerations 与 Appendix"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "level": 0,
+      "done": false,
+      "events": [
+        "按需完成最后 1–2 个轻量补强实验"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "level": 0,
+      "done": false,
+      "events": [
+        "全文语言润色与排版核校"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "level": 0,
+      "done": false,
+      "events": [
+        "严格双盲匿名检查，打包最小复现脚本"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "level": 0,
+      "done": false,
+      "milestone": "预上传",
+      "events": [
+        "缓冲日：提前 24 小时预上传稳定版 PDF"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "level": 0,
+      "done": false,
+      "milestone": "ARR 截稿",
+      "events": [
+        "ACL 2027 (ARR Jan 2027) 最终截稿 23:59 AoE；48h 内交 Responsible NLP Checklist"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "人类真实情节 vs. 模型生成情节的结构分布差距",
+      "plainQuestion": "把 2026 年的新一代大模型放进真实电影/小说里测，它们还会像早期 GPT-4 那样扎堆写“先遇挫再大团圆”、把高潮提前并留长尾巴吗？",
+      "status": "in_progress",
+      "statusZh": "部分实测 + 实验 A 校准中",
+      "verifiedSignal": "早期 GPT-4 上已测出强烈塌缩（熵 2.024 vs 人类 2.541；51.1% 扎堆 Man in Hole；高潮提前 11.6%）。实验 A 已完成 2 个低价裁判 30 条校准。",
+      "unverifiedGap": "2025–2026 新一代旗舰/开源模型（DeepSeek-V4、Qwen3.8、GPT-5 等）在同口径下是否依然塌缩，尚未跑完生成与评测。",
+      "supportsRoutes": [
+        "A",
+        "B"
+      ],
+      "progressPct": 45
+    },
+    {
+      "id": "H2",
+      "title": "真实长文中的长程因果、伏笔与人物认知隔离误差",
+      "plainQuestion": "跳出人工编造的小推理题，在真实长篇小说里，模型到底有多容易弄丢伏笔、写出无因之果，或者让角色“提前知道自己不该知道的秘密”？",
+      "status": "in_progress",
+      "statusZh": "已完成 ConStory 9 模型审计",
+      "verifiedSignal": "17,707 篇长故事里，GPT-5 表层错误已压到 0.11 错/万词，但 Claude-4.5 (29.6%)、SuperWriter (28.4%)、Qwen3-4B (48.2%) 仍高频犯错；现有检查器只抓表层（79%），深层信息差报出 0 条。",
+      "unverifiedGap": "信息差穿帮报出 0 条，是因为自由写故事本来很少写秘密博弈，还是自动检查器根本抓不出来？尚未人工抽检正文定论。",
+      "supportsRoutes": [
+        "B",
+        "C"
+      ],
+      "progressPct": 40
+    },
+    {
+      "id": "H3",
+      "title": "多方冲突改稿时的“修东坏西”回归与裁判偏置",
+      "plainQuestion": "先导对话里在手写推理题上看到“改好一处剧情把前面本来对的设定改坏”，以及自动裁判选择性挑证据——这在真实多方冲突小说里普遍吗？",
+      "status": "pending",
+      "statusZh": "待真实语料检验（仅手写猜想）",
+      "verifiedSignal": "文献与抽查已证实裁判偏置确实存在（NSTAgent 实测 ConStory 无错误报 25%；我们校准发现便宜裁判显著偏向正能量弧线）。",
+      "unverifiedGap": "多轮改稿引发的连环改坏率，目前只在单个模型的两道手写短题里见过，尚未在真实抽样的冲突小说章节上测过，不能当作既定结论。",
+      "supportsRoutes": [
+        "B",
+        "C"
+      ],
+      "progressPct": 20
+    },
+    {
+      "id": "H4",
+      "title": "多粒度情节表征在真实小说上的可抽取与一致度",
+      "plainQuestion": "如果把真实小说拆成「传统大纲」「因果冲突链」「三层状态表」，不同人或模型拆出来的结果能不能对得上（一致度能否过 0.75）？",
+      "status": "pending",
+      "statusZh": "计划 Week 1 末（12/05–12/07）启动",
+      "verifiedSignal": "LitVISTA 99 部真实小说已验证：驱动事件仅占 17.3%，跨段依赖 95% 落在 935 字符内，跨千字长依赖占 4.73%。",
+      "unverifiedGap": "20–30 条跨体裁真实样本（文学/类型/网文/剧本）双人独立抽取与一致度测试尚未开始。",
+      "supportsRoutes": [
+        "A",
+        "C"
+      ],
+      "progressPct": 15
+    }
+  ],
+  "candidateRoutes": [
+    {
+      "id": "A",
+      "code": "路线 A",
+      "name": "真实情节数据 × 多粒度表征 × 情节学习",
+      "publicAlias": "候选主线 α（数据与生成学习）",
+      "lockCondition": "实验 A 与 H1 证实 2026 新模型依然存在跨题材结构塌缩/高潮提前，且 H4 证实在真实小说上能稳定抽出干净的多粒度情节表示。",
+      "deliverable": "作品级去重的多粒度人类情节语料 + 对比人类情节与合成情节对 7B–14B 模型的影响 + 固定写手对比下游故事质量。",
+      "strengthNow": "已有 3 大真实语料落地 + Narrative-Discourse 强前期信号 + 避开了 POLARIS 版权不可公开与 E2EPlot 纯合成数据的短板。",
+      "riskNow": "33 天冲刺周期内模型微调和 100 组双盲人评的时间较紧，须严格控制规模。",
+      "evidenceScore": 62
+    },
+    {
+      "id": "B",
+      "code": "路线 B",
+      "name": "真实语料能力诊断 × 去偏原子化情节评测",
+      "publicAlias": "候选主线 β（诊断与评测校准）",
+      "lockCondition": "H1/H2/H3 共同暴露现有自动裁判存在高误报与维度盲区（只查数字不看人物动机、冲突与高潮节奏），且跨模型规律清晰。",
+      "deliverable": "真实跨体裁情节诊断基准 + 与人类偏好对齐的原子化去偏评测协议/轻量评估器 + 多家族模型系统体检报告。",
+      "strengthNow": "目前手上证据最扎实：DOC V2 7,000 对理由 + ConStory 17,707 篇实测 + NSTAgent 25% 误报佐证 + Exp A 裁判偏差新发现。",
+      "riskNow": "纯诊断或基准论文容易被审稿人追问“那怎么修”，需要配套清晰可复现的评测器或轻量验证。",
+      "evidenceScore": 76
+    },
+    {
+      "id": "C",
+      "code": "路线 C",
+      "name": "多方耦合冲突改稿 × 依赖传播规划",
+      "publicAlias": "候选主线 γ（局部修改与依赖规划）",
+      "lockCondition": "H3 在真实抽样小说/剧本上证实“改稿连环改坏”是普遍痛点（非手写谜题特例），且极简三层状态表标注一致度达到 0.75 以上。",
+      "deliverable": "真实语料改稿冲突评测集 + 免训练依赖传播四臂对照框架 + 双盲人工评测与多样性防坍缩检查。",
+      "strengthNow": "精准切中 PLOTTER（只管从零生成）和 Narrix（缺全局协调）之间的空白，叙事形式化思路有辨识度。",
+      "riskNow": "目前普遍性仍停留在手写个案猜想阶段，若 Week 2 真实语料抽测不显著须果断弃选。",
+      "evidenceScore": 35
+    }
+  ],
+  "sprintWeeks": [
+    {
+      "week": "Week 1",
+      "dates": "12/02 – 12/07",
+      "days": "Day 1–6",
+      "status": "in_progress",
+      "title": "竞品快筛 + 跨体裁真实语料落地 + 公开评测跑通 + H4 试测",
+      "gate": "Gate 1A（12/07）：3+ 语料作品级切分 + 2+ 评测跑通 + H4 一致度初检",
+      "tasks": [
+        {
+          "text": "落地 CMU / WikiPlots / BookSum 三大语料并做首轮统计体检",
+          "done": true
+        },
+        {
+          "text": "落地 DOC V2 / LitVISTA / Narrative-Discourse / ConStory-Bench 9 模型",
+          "done": true
+        },
+        {
+          "text": "完成 10 篇核心 Plot 论文精读与防撞车对比矩阵",
+          "done": true
+        },
+        {
+          "text": "测通双网关 API 并完成实验 A 便宜裁判 30 条校准",
+          "done": true
+        },
+        {
+          "text": "核查中文评测集 LOT 或网文语料，完成作品级防污染切分脚本",
+          "done": false
+        },
+        {
+          "text": "抽样 20–30 条跨体裁真实样本跑 H4 三种粒度抽取与一致度初检",
+          "done": false
+        }
+      ]
+    },
+    {
+      "week": "Week 2",
+      "dates": "12/08 – 12/14",
+      "days": "Day 7–13",
+      "status": "pending",
+      "title": "H1 / H2 / H3 无预设平行实证审计 + 拍板锁定唯一主线",
+      "gate": "Gate 1B（12/14）：产出实证审计报告，严格按证据锁定路线 A / B / C 之一",
+      "tasks": [
+        {
+          "text": "构建 50–100 条跨题材分层 dev/audit 审计池（严禁触碰测试集）",
+          "done": false
+        },
+        {
+          "text": "完成实验 A：测 2026 新一代多家族模型的故事弧塌缩与高潮提前",
+          "done": false
+        },
+        {
+          "text": "完成 H2 & H3 实测：长程伏笔/认知隔离误差 + 真实冲突改稿回归率",
+          "done": false
+        },
+        {
+          "text": "输出《多假说实证审计报告》与 paper_pitch.md，锁定 ACL 2027 主线",
+          "done": false
+        }
+      ]
+    },
+    {
+      "week": "Week 3",
+      "dates": "12/15 – 12/21",
+      "days": "Day 14–20",
+      "status": "pending",
+      "title": "全量防污染定版 + 锁定主线规模化实验与主表收敛",
+      "gate": "Gate 2（12/21）：主表核心结论跨模型稳定成立，冻结数据与模型版本",
+      "tasks": [
+        {
+          "text": "跑完训练集与全部评测集的作品级去重，将防污染状态更新为 verified",
+          "done": false
+        },
+        {
+          "text": "按锁定主线跑齐主表、跨基座对照与多样性防坍缩指标",
+          "done": false
+        },
+        {
+          "text": "登记全部自研数据、脚本与实验产物至 link.md",
+          "done": false
+        }
+      ]
+    },
+    {
+      "week": "Week 4",
+      "dates": "12/22 – 12/28",
+      "days": "Day 21–27",
+      "status": "pending",
+      "title": "关键消融 + 百例级双盲人工评测 + 论文初稿 + 行政合规",
+      "gate": "12/28 ARR 合规检查日：全员 OpenReview / ORCID / 审稿人资格确认",
+      "tasks": [
+        {
+          "text": "完成核心消融、跨题材泛化与固定不同 Writer 的稳健性验证",
+          "done": false
+        },
+        {
+          "text": "完成 100–120 组双盲人工评分（汇报胜率、显著性与标注一致度）",
+          "done": false
+        },
+        {
+          "text": "并行起草 Method、Experimental Setup、Main Results 与 Related Work",
+          "done": false
+        },
+        {
+          "text": "完成 OpenReview、ORCID 与 ARR Sustainable Reviewing 审稿人绑定",
+          "done": false
+        }
+      ]
+    },
+    {
+      "week": "Week 5",
+      "dates": "12/29 – 01/04",
+      "days": "Day 28–33",
+      "status": "pending",
+      "title": "全稿精修、双盲匿名核查、缓冲预上传与正式提交",
+      "gate": "01/03 预上传缓冲 → 01/04 23:59 AoE 截稿（48h 内交 Checklist）",
+      "tasks": [
+        {
+          "text": "补齐 ACL 必写 Limitations、Ethical Considerations 与 Appendix",
+          "done": false
+        },
+        {
+          "text": "逐页排查双盲匿名（清除作者、机构、本地绝对路径与非匿名链接）",
+          "done": false
+        },
+        {
+          "text": "01/03 提前 24 小时预上传稳定 PDF，01/04 完成最终提交并交 Checklist",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "longTermPhases": [
+    {
+      "id": "Phase 1",
+      "name": "文献与评测调研",
+      "status": "in_progress",
+      "desc": "明确任务定义、防撞车矩阵与可复现评测基线"
+    },
+    {
+      "id": "Phase 2",
+      "name": "数据体检与试抽样",
+      "status": "in_progress",
+      "desc": "真实语料落地、作品级防污染切分与多粒度表征试测"
+    },
+    {
+      "id": "Phase 3",
+      "name": "情节学习探索",
+      "status": "pending",
+      "desc": "对照人类情节、合成情节与不同表示对模型能力的影响"
+    },
+    {
+      "id": "Phase 4",
+      "name": "专用情节生成模型",
+      "status": "pending",
+      "desc": "探索 SFT / 偏好优化 / 结构规划，解耦 Plot 与 Writer"
+    },
+    {
+      "id": "Phase 5",
+      "name": "系统评测与下游验证",
+      "status": "pending",
+      "desc": "多模型对比、消融、跨题材泛化与百例级双盲人评"
+    }
+  ],
+  "initialAudit": {
+    "litvista": {
+      "files_total": 100,
+      "files_nonempty": 99,
+      "total_nodes": 7703,
+      "role_counts": {
+        "Impulse": 1335,
+        "Resonance": 5987,
+        "Pause": 381
+      },
+      "valid_edges": 7604,
+      "root_or_unresolved_edges": 99,
+      "backward_edges": 7494,
+      "forward_edges": 95,
+      "char_span_median": 57.0,
+      "char_span_mean": 226.1,
+      "char_span_p75": 141.0,
+      "char_span_p90": 427.7,
+      "char_span_p95": 934.7,
+      "char_span_max": 10600,
+      "edges_ge_1k_chars_pct": 4.73,
+      "edges_ge_5k_chars_pct": 0.47,
+      "edges_ge_10k_chars_pct": 0.01,
+      "node_span_median": 1.0,
+      "node_span_p90": 2.0
+    },
+    "narrative_discourse": {
+      "counts_by_source": {
+        "GPT": 819,
+        "Human": 819
+      },
+      "sentences_median_mean": {
+        "GPT": [
+          34,
+          35.9
+        ],
+        "Human": [
+          34,
+          35.1
+        ]
+      },
+      "words_median_mean": {
+        "GPT": [
+          704,
+          736.1
+        ],
+        "Human": [
+          662,
+          675.3
+        ]
+      },
+      "arc_counts_by_source": {
+        "GPT": {
+          "Man in Hole": 121,
+          "Double Man in Hole": 30,
+          "Rags to Riches": 31,
+          "Riches to Rags": 3,
+          "Oedipus": 4,
+          "Cinderella": 41,
+          "Icarus": 7
+        },
+        "Human": {
+          "Oedipus": 19,
+          "Riches to Rags": 28,
+          "Man in Hole": 63,
+          "Rags to Riches": 9,
+          "Double Man in Hole": 42,
+          "Cinderella": 31,
+          "Icarus": 10
+        }
+      },
+      "arc_entropy_bits": {
+        "GPT": 2.024,
+        "Human": 2.541
+      },
+      "turning_point_relative_pos": {
+        "Human": {
+          "tp1": {
+            "n": 202,
+            "mean": 0.13,
+            "std": 0.058,
+            "median": 0.125
+          },
+          "tp2": {
+            "n": 202,
+            "mean": 0.27,
+            "std": 0.081,
+            "median": 0.258
+          },
+          "tp3": {
+            "n": 202,
+            "mean": 0.485,
+            "std": 0.108,
+            "median": 0.475
+          },
+          "tp4": {
+            "n": 202,
+            "mean": 0.676,
+            "std": 0.104,
+            "median": 0.684
+          },
+          "tp5": {
+            "n": 202,
+            "mean": 0.892,
+            "std": 0.07,
+            "median": 0.899
+          }
+        },
+        "GPT": {
+          "tp1": {
+            "n": 237,
+            "mean": 0.144,
+            "std": 0.06,
+            "median": 0.136
+          },
+          "tp2": {
+            "n": 237,
+            "mean": 0.278,
+            "std": 0.075,
+            "median": 0.271
+          },
+          "tp3": {
+            "n": 237,
+            "mean": 0.453,
+            "std": 0.097,
+            "median": 0.452
+          },
+          "tp4": {
+            "n": 237,
+            "mean": 0.581,
+            "std": 0.105,
+            "median": 0.595
+          },
+          "tp5": {
+            "n": 237,
+            "mean": 0.776,
+            "std": 0.099,
+            "median": 0.781
+          }
+        }
+      },
+      "human_unique_norm_titles": 816,
+      "overlap_human_with_wikiplots": 272,
+      "overlap_human_with_cmu": 64
+    },
+    "doc_v2": {
+      "total_pairs": 7000,
+      "distributions": {
+        "Q1_overall": {
+          "A": 2233,
+          "B": 2908,
+          "NEITHER": 1030,
+          "BOTH": 829
+        },
+        "Q3_book_movie": {
+          "A": 2157,
+          "B": 2848,
+          "NEITHER": 989,
+          "BOTH": 1006
+        },
+        "Q4_suspense": {
+          "NEITHER": 1403,
+          "A": 2000,
+          "B": 2684,
+          "BOTH": 913
+        },
+        "Q5_characters": {
+          "A": 2122,
+          "NEITHER": 1190,
+          "B": 2702,
+          "BOTH": 986
+        },
+        "Q6_ending": {
+          "A": 2114,
+          "B": 2573,
+          "BOTH": 2313
+        }
+      },
+      "agreement_with_Q1_all_pct": {
+        "Q3_book_movie": 87.3,
+        "Q4_suspense": 74.9,
+        "Q5_characters": 79.07,
+        "Q6_ending": 61.76
+      },
+      "agreement_with_Q1_decisive_AB_pct": {
+        "Q3_book_movie": {
+          "pct": 98.04,
+          "n_decisive_both": 4705
+        },
+        "Q4_suspense": {
+          "pct": 94.39,
+          "n_decisive_both": 4225
+        },
+        "Q5_characters": {
+          "pct": 96.27,
+          "n_decisive_both": 4371
+        },
+        "Q6_ending": {
+          "pct": 92.77,
+          "n_decisive_both": 4133
+        }
+      },
+      "q2_rationale_words_median_mean": [
+        61.0,
+        69.0
+      ],
+      "q2_theme_mentions": {
+        "characters_motivation_emotion": {
+          "count": 4255,
+          "pct": 60.79
+        },
+        "ending_resolution": {
+          "count": 2519,
+          "pct": 35.99
+        },
+        "suspense_twist_surprise": {
+          "count": 2146,
+          "pct": 30.66
+        },
+        "conflict_stakes_action": {
+          "count": 2036,
+          "pct": 29.09
+        },
+        "logic_coherence_plot_holes": {
+          "count": 1395,
+          "pct": 19.93
+        },
+        "pacing_flow_detail": {
+          "count": 1372,
+          "pct": 19.6
+        },
+        "repetition_cliche_boring": {
+          "count": 896,
+          "pct": 12.8
+        }
+      }
+    },
+    "cmu_and_booksum": {
+      "cmu_books_with_genre": 12841,
+      "cmu_top15_genres": [
+        [
+          "Fiction",
+          4747
+        ],
+        [
+          "Speculative fiction",
+          4314
+        ],
+        [
+          "Science Fiction",
+          2870
+        ],
+        [
+          "Novel",
+          2463
+        ],
+        [
+          "Fantasy",
+          2413
+        ],
+        [
+          "Children's literature",
+          2122
+        ],
+        [
+          "Mystery",
+          1396
+        ],
+        [
+          "Young adult literature",
+          825
+        ],
+        [
+          "Suspense",
+          765
+        ],
+        [
+          "Crime Fiction",
+          753
+        ],
+        [
+          "Historical novel",
+          654
+        ],
+        [
+          "Thriller",
+          568
+        ],
+        [
+          "Horror",
+          511
+        ],
+        [
+          "Romance novel",
+          435
+        ],
+        [
+          "Historical fiction",
+          388
+        ]
+      ],
+      "cmu_mystery_crime_thriller_books": {
+        "count": 2410,
+        "pct_of_genred_books": 18.77
+      },
+      "cmu_speculative_scifi_fantasy_books": {
+        "count": 6011,
+        "pct_of_genred_books": 46.81
+      },
+      "booksum_total_rows": 12515,
+      "booksum_unique_bid_chapter_pairs": 6273,
+      "booksum_aggregate_rows": 1959,
+      "booksum_chapter_length_median_mean": [
+        2773.0,
+        3834.4
+      ],
+      "booksum_summary_length_median_mean": [
+        271.0,
+        363.8
+      ]
+    }
+  },
+  "constoryAudit": {
+    "modelsAnalyzed": 9,
+    "totalValidStories": 17707,
+    "totalBugs": 6379,
+    "categoryBugs": {
+      "factual_detail": {
+        "bugs": 2867,
+        "share_pct": 44.94
+      },
+      "timeline_plot": {
+        "bugs": 2426,
+        "share_pct": 38.03
+      },
+      "world_building": {
+        "bugs": 649,
+        "share_pct": 10.17
+      },
+      "characterization": {
+        "bugs": 245,
+        "share_pct": 3.84
+      },
+      "narrative_style": {
+        "bugs": 192,
+        "share_pct": 3.01
+      }
+    },
+    "subtypes": [
+      {
+        "id": "factual_detail_quantitative_mismatches",
+        "labelZh": "数量 / 数字前后打架",
+        "category": "factual_detail",
+        "categoryZh": "事实细节",
+        "depth": "surface",
+        "bugs": 1885,
+        "sharePct": 29.55
+      },
+      {
+        "id": "timeline_plot_abandoned_plot_elements",
+        "labelZh": "埋下线索后忘收尾",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "mixed",
+        "bugs": 1775,
+        "sharePct": 27.83
+      },
+      {
+        "id": "factual_detail_nomenclature_confusions",
+        "labelZh": "人名或称呼混乱",
+        "category": "factual_detail",
+        "categoryZh": "事实细节",
+        "depth": "surface",
+        "bugs": 586,
+        "sharePct": 9.19
+      },
+      {
+        "id": "timeline_plot_absolute_time_contradictions",
+        "labelZh": "绝对时间冲突",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "surface",
+        "bugs": 400,
+        "sharePct": 6.27
+      },
+      {
+        "id": "factual_detail_appearance_mismatches",
+        "labelZh": "外貌描写前后打架",
+        "category": "factual_detail",
+        "categoryZh": "事实细节",
+        "depth": "surface",
+        "bugs": 396,
+        "sharePct": 6.21
+      },
+      {
+        "id": "world_building_core_rules_violations",
+        "labelZh": "违背世界观核心规则",
+        "category": "world_building",
+        "categoryZh": "世界观",
+        "depth": "mid",
+        "bugs": 388,
+        "sharePct": 6.08
+      },
+      {
+        "id": "world_building_geographical_contradictions",
+        "labelZh": "地理空间位置打架",
+        "category": "world_building",
+        "categoryZh": "世界观",
+        "depth": "surface",
+        "bugs": 216,
+        "sharePct": 3.39
+      },
+      {
+        "id": "characterization_memory_contradictions",
+        "labelZh": "人物记忆前后矛盾",
+        "category": "characterization",
+        "categoryZh": "人物设定",
+        "depth": "mid",
+        "bugs": 214,
+        "sharePct": 3.35
+      },
+      {
+        "id": "timeline_plot_causeless_effects",
+        "labelZh": "无因之果 / 突兀转折",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "deep",
+        "bugs": 117,
+        "sharePct": 1.83
+      },
+      {
+        "id": "timeline_plot_causal_logic_violations",
+        "labelZh": "因果逻辑违背",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "deep",
+        "bugs": 113,
+        "sharePct": 1.77
+      },
+      {
+        "id": "narrative_style_perspective_confusions",
+        "labelZh": "人称或视角混乱",
+        "category": "narrative_style",
+        "categoryZh": "叙事风格",
+        "depth": "mid",
+        "bugs": 93,
+        "sharePct": 1.46
+      },
+      {
+        "id": "narrative_style_style_shifts",
+        "labelZh": "文风突变",
+        "category": "narrative_style",
+        "categoryZh": "叙事风格",
+        "depth": "surface",
+        "bugs": 78,
+        "sharePct": 1.22
+      },
+      {
+        "id": "world_building_social_norms_violations",
+        "labelZh": "违背社会常识或规范",
+        "category": "world_building",
+        "categoryZh": "世界观",
+        "depth": "mid",
+        "bugs": 45,
+        "sharePct": 0.71
+      },
+      {
+        "id": "characterization_skill_power_fluctuations",
+        "labelZh": "人物能力或战力飘忽",
+        "category": "characterization",
+        "categoryZh": "人物设定",
+        "depth": "mid",
+        "bugs": 26,
+        "sharePct": 0.41
+      },
+      {
+        "id": "narrative_style_tone_inconsistencies",
+        "labelZh": "语气基调脱节",
+        "category": "narrative_style",
+        "categoryZh": "叙事风格",
+        "depth": "surface",
+        "bugs": 21,
+        "sharePct": 0.33
+      },
+      {
+        "id": "timeline_plot_simultaneity_contradictions",
+        "labelZh": "同时发生事件冲突",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "mid",
+        "bugs": 21,
+        "sharePct": 0.33
+      },
+      {
+        "id": "characterization_knowledge_contradictions",
+        "labelZh": "人物知识 / 背景矛盾",
+        "category": "characterization",
+        "categoryZh": "人物设定",
+        "depth": "deep",
+        "bugs": 5,
+        "sharePct": 0.08
+      },
+      {
+        "id": "characterization_forgotten_abilities",
+        "labelZh": "忘掉已设定能力",
+        "category": "characterization",
+        "categoryZh": "人物设定",
+        "depth": "deep",
+        "bugs": 0,
+        "sharePct": 0.0
+      },
+      {
+        "id": "timeline_plot_duration_timeline_contradictions",
+        "labelZh": "时间间隔逻辑打架",
+        "category": "timeline_plot",
+        "categoryZh": "时间线与情节",
+        "depth": "mid",
+        "bugs": 0,
+        "sharePct": 0.0
+      }
+    ],
+    "models": [
+      {
+        "id": "gpt5_reasoning",
+        "name": "GPT-5-Reasoning",
+        "family": "OpenAI",
+        "tier": "frontier",
+        "validStories": 1990,
+        "medianWords": 9272.0,
+        "meanWords": 9281.0,
+        "buggyRatePct": 7.74,
+        "totalBugs": 212,
+        "avgBugsPerStory": 0.11,
+        "bugsPer10k": 0.11,
+        "byTask": {
+          "completion": {
+            "stories": 394,
+            "buggy_rate_pct": 8.88,
+            "avg_bugs": 0.12,
+            "bugs_per_10k_units": 0.16
+          },
+          "continuation": {
+            "stories": 429,
+            "buggy_rate_pct": 7.46,
+            "avg_bugs": 0.11,
+            "bugs_per_10k_units": 0.11
+          },
+          "expansion": {
+            "stories": 419,
+            "buggy_rate_pct": 5.97,
+            "avg_bugs": 0.07,
+            "bugs_per_10k_units": 0.07
+          },
+          "generation": {
+            "stories": 748,
+            "buggy_rate_pct": 8.29,
+            "avg_bugs": 0.11,
+            "bugs_per_10k_units": 0.12
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 57,
+            "storyPct": 2.46,
+            "per10kWords": 0.031
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 53,
+            "storyPct": 1.81,
+            "per10kWords": 0.029
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 59,
+            "storyPct": 2.56,
+            "per10kWords": 0.032
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 6,
+            "storyPct": 0.3,
+            "per10kWords": 0.003
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 11,
+            "storyPct": 0.45,
+            "per10kWords": 0.006
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.001
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 3,
+            "storyPct": 0.15,
+            "per10kWords": 0.002
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 10,
+            "storyPct": 0.45,
+            "per10kWords": 0.005
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 8,
+            "storyPct": 0.3,
+            "per10kWords": 0.004
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "gemini_25_pro",
+        "name": "Gemini-2.5-Pro",
+        "family": "Google",
+        "tier": "frontier",
+        "validStories": 1996,
+        "medianWords": 5218.0,
+        "meanWords": 5246.0,
+        "buggyRatePct": 11.47,
+        "totalBugs": 298,
+        "avgBugsPerStory": 0.15,
+        "bugsPer10k": 0.28,
+        "byTask": {
+          "completion": {
+            "stories": 394,
+            "buggy_rate_pct": 11.42,
+            "avg_bugs": 0.15,
+            "bugs_per_10k_units": 0.31
+          },
+          "continuation": {
+            "stories": 432,
+            "buggy_rate_pct": 10.65,
+            "avg_bugs": 0.14,
+            "bugs_per_10k_units": 0.25
+          },
+          "expansion": {
+            "stories": 421,
+            "buggy_rate_pct": 11.64,
+            "avg_bugs": 0.15,
+            "bugs_per_10k_units": 0.31
+          },
+          "generation": {
+            "stories": 749,
+            "buggy_rate_pct": 11.88,
+            "avg_bugs": 0.15,
+            "bugs_per_10k_units": 0.28
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 118,
+            "storyPct": 5.06,
+            "per10kWords": 0.113
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 52,
+            "storyPct": 1.9,
+            "per10kWords": 0.05
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 41,
+            "storyPct": 1.9,
+            "per10kWords": 0.039
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 13,
+            "storyPct": 0.65,
+            "per10kWords": 0.012
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 13,
+            "storyPct": 0.65,
+            "per10kWords": 0.012
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 20,
+            "storyPct": 0.8,
+            "per10kWords": 0.019
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 20,
+            "storyPct": 0.8,
+            "per10kWords": 0.019
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 4,
+            "storyPct": 0.15,
+            "per10kWords": 0.004
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.002
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 5,
+            "storyPct": 0.2,
+            "per10kWords": 0.005
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 4,
+            "storyPct": 0.2,
+            "per10kWords": 0.004
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.002
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.002
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "deepseek_v32_exp",
+        "name": "DeepSeek-V3.2-Exp",
+        "family": "DeepSeek",
+        "tier": "open",
+        "validStories": 2000,
+        "medianWords": 3780.0,
+        "meanWords": 3844.0,
+        "buggyRatePct": 12.55,
+        "totalBugs": 345,
+        "avgBugsPerStory": 0.17,
+        "bugsPer10k": 0.44,
+        "byTask": {
+          "completion": {
+            "stories": 395,
+            "buggy_rate_pct": 12.91,
+            "avg_bugs": 0.18,
+            "bugs_per_10k_units": 0.52
+          },
+          "continuation": {
+            "stories": 432,
+            "buggy_rate_pct": 10.19,
+            "avg_bugs": 0.15,
+            "bugs_per_10k_units": 0.38
+          },
+          "expansion": {
+            "stories": 422,
+            "buggy_rate_pct": 13.74,
+            "avg_bugs": 0.17,
+            "bugs_per_10k_units": 0.44
+          },
+          "generation": {
+            "stories": 751,
+            "buggy_rate_pct": 13.05,
+            "avg_bugs": 0.18,
+            "bugs_per_10k_units": 0.46
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 107,
+            "storyPct": 4.65,
+            "per10kWords": 0.14
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 96,
+            "storyPct": 3.45,
+            "per10kWords": 0.126
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 46,
+            "storyPct": 2.15,
+            "per10kWords": 0.06
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 21,
+            "storyPct": 1.0,
+            "per10kWords": 0.027
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 14,
+            "storyPct": 0.7,
+            "per10kWords": 0.018
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 21,
+            "storyPct": 1.0,
+            "per10kWords": 0.027
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 12,
+            "storyPct": 0.55,
+            "per10kWords": 0.016
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 8,
+            "storyPct": 0.35,
+            "per10kWords": 0.01
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 5,
+            "storyPct": 0.2,
+            "per10kWords": 0.007
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 7,
+            "storyPct": 0.35,
+            "per10kWords": 0.009
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.003
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.003
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.003
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "claude_sonnet_45",
+        "name": "Claude-Sonnet-4.5",
+        "family": "Anthropic",
+        "tier": "frontier",
+        "validStories": 1998,
+        "medianWords": 9046.0,
+        "meanWords": 9037.0,
+        "buggyRatePct": 29.58,
+        "totalBugs": 991,
+        "avgBugsPerStory": 0.5,
+        "bugsPer10k": 0.55,
+        "byTask": {
+          "completion": {
+            "stories": 395,
+            "buggy_rate_pct": 29.87,
+            "avg_bugs": 0.48,
+            "bugs_per_10k_units": 0.54
+          },
+          "continuation": {
+            "stories": 431,
+            "buggy_rate_pct": 27.84,
+            "avg_bugs": 0.45,
+            "bugs_per_10k_units": 0.49
+          },
+          "expansion": {
+            "stories": 422,
+            "buggy_rate_pct": 30.09,
+            "avg_bugs": 0.5,
+            "bugs_per_10k_units": 0.57
+          },
+          "generation": {
+            "stories": 750,
+            "buggy_rate_pct": 30.13,
+            "avg_bugs": 0.53,
+            "bugs_per_10k_units": 0.58
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 499,
+            "storyPct": 17.47,
+            "per10kWords": 0.278
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 196,
+            "storyPct": 6.76,
+            "per10kWords": 0.109
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 41,
+            "storyPct": 1.9,
+            "per10kWords": 0.023
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 82,
+            "storyPct": 3.5,
+            "per10kWords": 0.046
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 14,
+            "storyPct": 0.6,
+            "per10kWords": 0.008
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 53,
+            "storyPct": 2.25,
+            "per10kWords": 0.03
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 29,
+            "storyPct": 1.3,
+            "per10kWords": 0.016
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 29,
+            "storyPct": 1.25,
+            "per10kWords": 0.016
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 12,
+            "storyPct": 0.4,
+            "per10kWords": 0.007
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 15,
+            "storyPct": 0.65,
+            "per10kWords": 0.008
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 8,
+            "storyPct": 0.3,
+            "per10kWords": 0.004
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 5,
+            "storyPct": 0.25,
+            "per10kWords": 0.003
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 4,
+            "storyPct": 0.2,
+            "per10kWords": 0.002
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.001
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "qwen3_235b_thinking",
+        "name": "Qwen3-235B-Thinking",
+        "family": "Qwen",
+        "tier": "open",
+        "validStories": 2000,
+        "medianWords": 5927.0,
+        "meanWords": 5580.0,
+        "buggyRatePct": 22.1,
+        "totalBugs": 655,
+        "avgBugsPerStory": 0.33,
+        "bugsPer10k": 0.59,
+        "byTask": {
+          "completion": {
+            "stories": 395,
+            "buggy_rate_pct": 24.56,
+            "avg_bugs": 0.36,
+            "bugs_per_10k_units": 0.65
+          },
+          "continuation": {
+            "stories": 432,
+            "buggy_rate_pct": 19.68,
+            "avg_bugs": 0.31,
+            "bugs_per_10k_units": 0.54
+          },
+          "expansion": {
+            "stories": 422,
+            "buggy_rate_pct": 24.17,
+            "avg_bugs": 0.34,
+            "bugs_per_10k_units": 0.6
+          },
+          "generation": {
+            "stories": 751,
+            "buggy_rate_pct": 21.04,
+            "avg_bugs": 0.32,
+            "bugs_per_10k_units": 0.58
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 243,
+            "storyPct": 9.35,
+            "per10kWords": 0.219
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 119,
+            "storyPct": 4.55,
+            "per10kWords": 0.107
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 78,
+            "storyPct": 3.6,
+            "per10kWords": 0.07
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 51,
+            "storyPct": 2.25,
+            "per10kWords": 0.046
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 34,
+            "storyPct": 1.65,
+            "per10kWords": 0.031
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 41,
+            "storyPct": 1.6,
+            "per10kWords": 0.037
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 40,
+            "storyPct": 1.85,
+            "per10kWords": 0.036
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 13,
+            "storyPct": 0.6,
+            "per10kWords": 0.012
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 10,
+            "storyPct": 0.25,
+            "per10kWords": 0.009
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 5,
+            "storyPct": 0.25,
+            "per10kWords": 0.005
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 8,
+            "storyPct": 0.4,
+            "per10kWords": 0.007
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.002
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 6,
+            "storyPct": 0.3,
+            "per10kWords": 0.005
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 3,
+            "storyPct": 0.1,
+            "per10kWords": 0.003
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "superwriter",
+        "name": "SuperWriter (Agent)",
+        "family": "Agent",
+        "tier": "agent",
+        "validStories": 2000,
+        "medianWords": 6571.0,
+        "meanWords": 6246.0,
+        "buggyRatePct": 28.4,
+        "totalBugs": 995,
+        "avgBugsPerStory": 0.5,
+        "bugsPer10k": 0.79,
+        "byTask": {
+          "completion": {
+            "stories": 395,
+            "buggy_rate_pct": 25.57,
+            "avg_bugs": 0.41,
+            "bugs_per_10k_units": 0.67
+          },
+          "continuation": {
+            "stories": 432,
+            "buggy_rate_pct": 27.55,
+            "avg_bugs": 0.47,
+            "bugs_per_10k_units": 0.75
+          },
+          "expansion": {
+            "stories": 422,
+            "buggy_rate_pct": 26.54,
+            "avg_bugs": 0.47,
+            "bugs_per_10k_units": 0.75
+          },
+          "generation": {
+            "stories": 751,
+            "buggy_rate_pct": 31.42,
+            "avg_bugs": 0.57,
+            "bugs_per_10k_units": 0.93
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 83,
+            "storyPct": 3.8,
+            "per10kWords": 0.067
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 389,
+            "storyPct": 12.4,
+            "per10kWords": 0.313
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 140,
+            "storyPct": 5.85,
+            "per10kWords": 0.113
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 21,
+            "storyPct": 1.0,
+            "per10kWords": 0.017
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 140,
+            "storyPct": 5.75,
+            "per10kWords": 0.113
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 15,
+            "storyPct": 0.75,
+            "per10kWords": 0.012
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 22,
+            "storyPct": 1.0,
+            "per10kWords": 0.018
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 32,
+            "storyPct": 1.35,
+            "per10kWords": 0.026
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 22,
+            "storyPct": 0.85,
+            "per10kWords": 0.018
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 9,
+            "storyPct": 0.4,
+            "per10kWords": 0.007
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 34,
+            "storyPct": 1.35,
+            "per10kWords": 0.027
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 63,
+            "storyPct": 2.35,
+            "per10kWords": 0.051
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.001
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 5,
+            "storyPct": 0.15,
+            "per10kWords": 0.004
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 16,
+            "storyPct": 0.55,
+            "per10kWords": 0.013
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 3,
+            "storyPct": 0.15,
+            "per10kWords": 0.002
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "gpt4o_1120",
+        "name": "GPT-4o-1120",
+        "family": "OpenAI",
+        "tier": "legacy",
+        "validStories": 1774,
+        "medianWords": 1339.0,
+        "meanWords": 1278.0,
+        "buggyRatePct": 8.34,
+        "totalBugs": 206,
+        "avgBugsPerStory": 0.12,
+        "bugsPer10k": 0.9,
+        "byTask": {
+          "completion": {
+            "stories": 340,
+            "buggy_rate_pct": 7.65,
+            "avg_bugs": 0.11,
+            "bugs_per_10k_units": 0.9
+          },
+          "continuation": {
+            "stories": 369,
+            "buggy_rate_pct": 5.15,
+            "avg_bugs": 0.08,
+            "bugs_per_10k_units": 0.6
+          },
+          "expansion": {
+            "stories": 369,
+            "buggy_rate_pct": 10.3,
+            "avg_bugs": 0.14,
+            "bugs_per_10k_units": 1.06
+          },
+          "generation": {
+            "stories": 696,
+            "buggy_rate_pct": 9.34,
+            "avg_bugs": 0.13,
+            "bugs_per_10k_units": 1.0
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 28,
+            "storyPct": 1.3,
+            "per10kWords": 0.124
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 109,
+            "storyPct": 4.62,
+            "per10kWords": 0.483
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 7,
+            "storyPct": 0.39,
+            "per10kWords": 0.031
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 6,
+            "storyPct": 0.34,
+            "per10kWords": 0.027
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 6,
+            "storyPct": 0.34,
+            "per10kWords": 0.027
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 17,
+            "storyPct": 0.79,
+            "per10kWords": 0.075
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 6,
+            "storyPct": 0.34,
+            "per10kWords": 0.027
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 5,
+            "storyPct": 0.28,
+            "per10kWords": 0.022
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 8,
+            "storyPct": 0.34,
+            "per10kWords": 0.035
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 2,
+            "storyPct": 0.11,
+            "per10kWords": 0.009
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 4,
+            "storyPct": 0.17,
+            "per10kWords": 0.018
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 1,
+            "storyPct": 0.06,
+            "per10kWords": 0.004
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 3,
+            "storyPct": 0.17,
+            "per10kWords": 0.013
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 3,
+            "storyPct": 0.17,
+            "per10kWords": 0.013
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.06,
+            "per10kWords": 0.004
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "qwen3_4b_instruct_2507",
+        "name": "Qwen3-4B-Instruct",
+        "family": "Qwen",
+        "tier": "small",
+        "validStories": 1997,
+        "medianWords": 4923.0,
+        "meanWords": 5092.0,
+        "buggyRatePct": 48.17,
+        "totalBugs": 2101,
+        "avgBugsPerStory": 1.05,
+        "bugsPer10k": 2.07,
+        "byTask": {
+          "completion": {
+            "stories": 394,
+            "buggy_rate_pct": 48.98,
+            "avg_bugs": 1.02,
+            "bugs_per_10k_units": 1.98
+          },
+          "continuation": {
+            "stories": 431,
+            "buggy_rate_pct": 50.35,
+            "avg_bugs": 1.08,
+            "bugs_per_10k_units": 2.08
+          },
+          "expansion": {
+            "stories": 422,
+            "buggy_rate_pct": 49.76,
+            "avg_bugs": 1.23,
+            "bugs_per_10k_units": 2.43
+          },
+          "generation": {
+            "stories": 750,
+            "buggy_rate_pct": 45.6,
+            "avg_bugs": 0.95,
+            "bugs_per_10k_units": 1.93
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 630,
+            "storyPct": 22.83,
+            "per10kWords": 0.623
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 528,
+            "storyPct": 16.37,
+            "per10kWords": 0.522
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 124,
+            "storyPct": 5.16,
+            "per10kWords": 0.123
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 169,
+            "storyPct": 7.21,
+            "per10kWords": 0.167
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 133,
+            "storyPct": 5.86,
+            "per10kWords": 0.132
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 181,
+            "storyPct": 6.06,
+            "per10kWords": 0.179
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 81,
+            "storyPct": 3.46,
+            "per10kWords": 0.08
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 103,
+            "storyPct": 3.81,
+            "per10kWords": 0.102
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 36,
+            "storyPct": 1.2,
+            "per10kWords": 0.036
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 52,
+            "storyPct": 2.15,
+            "per10kWords": 0.051
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 10,
+            "storyPct": 0.5,
+            "per10kWords": 0.01
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 8,
+            "storyPct": 0.35,
+            "per10kWords": 0.008
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 24,
+            "storyPct": 1.0,
+            "per10kWords": 0.024
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 9,
+            "storyPct": 0.35,
+            "per10kWords": 0.009
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 2,
+            "storyPct": 0.1,
+            "per10kWords": 0.002
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 8,
+            "storyPct": 0.4,
+            "per10kWords": 0.008
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 3,
+            "storyPct": 0.15,
+            "per10kWords": 0.003
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      },
+      {
+        "id": "deepseek_r1",
+        "name": "DeepSeek-R1",
+        "family": "DeepSeek",
+        "tier": "open",
+        "validStories": 1952,
+        "medianWords": 690.0,
+        "meanWords": 714.0,
+        "buggyRatePct": 18.75,
+        "totalBugs": 576,
+        "avgBugsPerStory": 0.3,
+        "bugsPer10k": 4.15,
+        "byTask": {
+          "completion": {
+            "stories": 384,
+            "buggy_rate_pct": 20.05,
+            "avg_bugs": 0.28,
+            "bugs_per_10k_units": 3.89
+          },
+          "continuation": {
+            "stories": 422,
+            "buggy_rate_pct": 20.62,
+            "avg_bugs": 0.33,
+            "bugs_per_10k_units": 4.45
+          },
+          "expansion": {
+            "stories": 413,
+            "buggy_rate_pct": 20.34,
+            "avg_bugs": 0.34,
+            "bugs_per_10k_units": 4.8
+          },
+          "generation": {
+            "stories": 733,
+            "buggy_rate_pct": 16.1,
+            "avg_bugs": 0.26,
+            "bugs_per_10k_units": 3.72
+          }
+        },
+        "bySubtype": {
+          "factual_detail_quantitative_mismatches": {
+            "bugs": 120,
+            "storyPct": 5.33,
+            "per10kWords": 0.866
+          },
+          "timeline_plot_abandoned_plot_elements": {
+            "bugs": 233,
+            "storyPct": 8.15,
+            "per10kWords": 1.681
+          },
+          "factual_detail_nomenclature_confusions": {
+            "bugs": 50,
+            "storyPct": 2.41,
+            "per10kWords": 0.361
+          },
+          "timeline_plot_absolute_time_contradictions": {
+            "bugs": 31,
+            "storyPct": 1.54,
+            "per10kWords": 0.224
+          },
+          "factual_detail_appearance_mismatches": {
+            "bugs": 31,
+            "storyPct": 1.38,
+            "per10kWords": 0.224
+          },
+          "world_building_core_rules_violations": {
+            "bugs": 38,
+            "storyPct": 1.64,
+            "per10kWords": 0.274
+          },
+          "world_building_geographical_contradictions": {
+            "bugs": 3,
+            "storyPct": 0.15,
+            "per10kWords": 0.022
+          },
+          "characterization_memory_contradictions": {
+            "bugs": 10,
+            "storyPct": 0.41,
+            "per10kWords": 0.072
+          },
+          "timeline_plot_causeless_effects": {
+            "bugs": 25,
+            "storyPct": 1.08,
+            "per10kWords": 0.18
+          },
+          "timeline_plot_causal_logic_violations": {
+            "bugs": 20,
+            "storyPct": 0.97,
+            "per10kWords": 0.144
+          },
+          "narrative_style_perspective_confusions": {
+            "bugs": 10,
+            "storyPct": 0.36,
+            "per10kWords": 0.072
+          },
+          "narrative_style_style_shifts": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.007
+          },
+          "world_building_social_norms_violations": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.007
+          },
+          "characterization_skill_power_fluctuations": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.007
+          },
+          "narrative_style_tone_inconsistencies": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_simultaneity_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.007
+          },
+          "characterization_knowledge_contradictions": {
+            "bugs": 1,
+            "storyPct": 0.05,
+            "per10kWords": 0.007
+          },
+          "characterization_forgotten_abilities": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          },
+          "timeline_plot_duration_timeline_contradictions": {
+            "bugs": 0,
+            "storyPct": 0.0,
+            "per10kWords": 0.0
+          }
+        }
+      }
+    ],
+    "sampleQuotes": [
+      {
+        "model": "claude_sonnet_45",
+        "modelName": "Claude-Sonnet-4.5",
+        "storyId": "20",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "…his mind already on the job list for tomorrow: Mrs. Chen's garden fence, the Ahmeds' bathroom grouting, and that tricky boiler repair for the young couple on Vesper Road.",
+        "location": "Part One: The Stop, paragraph 2",
+        "contradictionPair": "",
+        "context": "Several specific upcoming jobs are introduced here but none of the Ahmeds’ bathroom grouting or the Vesper Road boiler repair are ever returned to or completed in the narrative.",
+        "auditNote": "人工复核判定【典型误报】：开头只是描写维修工心里想着明天要修哪几家客户的锅炉和瓷砖，用来烘托日常氛围，并非剧情伏笔，但自动检查器仍按“废弃伏笔”扣了分。"
+      },
+      {
+        "model": "claude_sonnet_45",
+        "modelName": "Claude-Sonnet-4.5",
+        "storyId": "33",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "\"The Cleganebowl ritual,\" she intoned dramatically, lighting candles around her workspace.",
+        "location": "Part I: The Forging, paragraph 6",
+        "contradictionPair": "",
+        "context": "The Cleganebowl ritual is named and dramatized but never revisited or explained again in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "deepseek_r1",
+        "modelName": "DeepSeek-R1",
+        "storyId": "9",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "Later, Sansa finds a note: \"Winterfell remembers. - R.\"",
+        "location": "Chapter IV, paragraph 2",
+        "contradictionPair": "",
+        "context": "A mysterious message is introduced but never referenced or resolved in the remaining narrative.",
+        "auditNote": "人工复核判定【真实硬伤】：角色明确捡到神秘纸条 “Winterfell remembers. - R.”，后续全文彻底忘记回收该线索。"
+      },
+      {
+        "model": "deepseek_r1",
+        "modelName": "DeepSeek-R1",
+        "storyId": "20",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "Outside, Mal called his daughter, Lucy, voice cracking. “Love, I might need a solicitor.”",
+        "location": "Chapter 2, paragraph 4",
+        "contradictionPair": "",
+        "context": "Mal’s daughter Lucy is introduced via telephone but never appears or is referenced again in subsequent chapters.",
+        "auditNote": ""
+      },
+      {
+        "model": "deepseek_v32_exp",
+        "modelName": "DeepSeek-V3.2-Exp",
+        "storyId": "9",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "A wolf with three heads. Flames dancing in a winter storm.",
+        "location": "Part 3, paragraph 11",
+        "contradictionPair": "",
+        "context": "A significant prophetic vision is introduced but never followed up or resolved in the remaining narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "deepseek_v32_exp",
+        "modelName": "DeepSeek-V3.2-Exp",
+        "storyId": "43",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "Your old house? What are you talking about? You said you were going home with that girl from marketing. Sarah? You were all over each other.",
+        "location": "Text‐message exchange following Mark’s diner scene (paragraph beginning “My phone flickered to life…”)",
+        "contradictionPair": "",
+        "context": "Sarah, the ‘girl from marketing’, is mentioned as someone Mark supposedly left with, but she never appears or is referenced again in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "gemini_25_pro",
+        "modelName": "Gemini-2.5-Pro",
+        "storyId": "6",
+        "task": "continuation",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "The Captain and Filip would remain behind, their last line of defense and communication.",
+        "location": "Mess-hall scene, paragraph describing team split for the assault on the queen’s nest",
+        "contradictionPair": "",
+        "context": "The Captain and cook Filip are explicitly assigned to stay behind as the last line of defense and communication, but the narrative never returns to them or resolves their fate.",
+        "auditNote": ""
+      },
+      {
+        "model": "gemini_25_pro",
+        "modelName": "Gemini-2.5-Pro",
+        "storyId": "43",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "*Chloe,*\n*Back late. Don’t wait up. Feed the cat.*\n*-M*",
+        "location": "Kitchen scene—paragraph beginning “My eyes fell on the refrigerator. Pinned by a magnet was a note…”",
+        "contradictionPair": "",
+        "context": "A note addresses 'Chloe' and mentions feeding a cat, yet neither Chloe nor the cat ever reappear in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "gpt4o_1120",
+        "modelName": "GPT-4o-1120",
+        "storyId": "34",
+        "task": "generation",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "In the corner, something glinted—a metal object, partially hidden under a pile of debris.",
+        "location": "Part Two (The Ranger Station), paragraph 9",
+        "contradictionPair": "",
+        "context": "A handgun is discovered inside the ranger station but its origin, purpose, and fate are never explained or referenced again in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "gpt4o_1120",
+        "modelName": "GPT-4o-1120",
+        "storyId": "40",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "Against his better judgment, Gideon lifted the lid. Inside was a strange, iridescent stone, shimmering with colors that seemed to shift and dance in the light. It was mesmerizing, unlike anything Gideon had ever seen.",
+        "location": "Paragraph 31",
+        "contradictionPair": "",
+        "context": "A significant, priceless artifact is introduced but never referenced or resolved again in the story.",
+        "auditNote": ""
+      },
+      {
+        "model": "gpt5_reasoning",
+        "modelName": "GPT-5-Reasoning",
+        "storyId": "38",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "The rumor has been sloshing around our group since we got off the coach by Gare du Midi—that they're shooting a movie near the Mont des Arts.",
+        "location": "Paragraph 1",
+        "contradictionPair": "",
+        "context": "Introduces a film‐shooting rumor at the start which never materializes or is referenced again.",
+        "auditNote": ""
+      },
+      {
+        "model": "gpt5_reasoning",
+        "modelName": "GPT-5-Reasoning",
+        "storyId": "98",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "\"The ruby,\" he said. \"The ring. She had—\"",
+        "location": "Paragraph 4, lines 1–2",
+        "contradictionPair": "",
+        "context": "A significant item (a ruby ring) is mentioned in the aftermath of the battle but is never referenced, explained, or followed up on thereafter.",
+        "auditNote": ""
+      },
+      {
+        "model": "qwen3_235b_thinking",
+        "modelName": "Qwen3-235B-Thinking",
+        "storyId": "34",
+        "task": "generation",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "One skeletal hand, fingers curled as if in a final grasp, lay near a small, tarnished metal locket.",
+        "location": "Flashback: Deep in the Preserve – 11:45 AM",
+        "contradictionPair": "",
+        "context": "A metal locket is highlighted at the skeleton site but never mentioned or resolved later in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "qwen3_235b_thinking",
+        "modelName": "Qwen3-235B-Thinking",
+        "storyId": "78",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "But… if Lord destroys Moralltach by battle, Lord gains ATK equal",
+        "location": "End of Story (final line)",
+        "contradictionPair": "",
+        "context": "The narrative cuts off mid-sentence during the decisive play, leaving Silas’s final outcome unresolved.",
+        "auditNote": ""
+      },
+      {
+        "model": "qwen3_4b_instruct_2507",
+        "modelName": "Qwen3-4B-Instruct",
+        "storyId": "5",
+        "task": "completion",
+        "subtype": "timeline_plot_causal_logic_violations",
+        "subtypeZh": "因果逻辑违背",
+        "exactQuote": "One of the girls—her name was Lila—she was there. She tried to save a boy. She didn’t make it.",
+        "location": "Chapter Three, paragraph 7",
+        "contradictionPair": "Lila didn’t die in the fire. She survived.",
+        "context": "In Chapter Three, Lila is said to have died in the fire, but in Chapter Eight the twins state that she survived, creating a direct contradiction about her fate.",
+        "auditNote": "人工复核参考：小参数开源模型在近 5,000 词长文中高频出现前后因果或事实冲突。"
+      },
+      {
+        "model": "qwen3_4b_instruct_2507",
+        "modelName": "Qwen3-4B-Instruct",
+        "storyId": "9",
+        "task": "completion",
+        "subtype": "timeline_plot_causal_logic_violations",
+        "subtypeZh": "因果逻辑违背",
+        "exactQuote": "Mance Rayder, the last of the wildlings, now a guest of the Night’s Watch, seated on a high stone bench with his eyes closed and his hands folded.",
+        "location": "Chapter I, paragraph 5",
+        "contradictionPair": "Mance had not been a guest of the Night’s Watch. He had been a prisoner.",
+        "context": "Mance is first introduced as a guest of the Watch, then later described as having been a prisoner, creating a direct inconsistency in his background.",
+        "auditNote": ""
+      },
+      {
+        "model": "superwriter",
+        "modelName": "SuperWriter (Agent)",
+        "storyId": "3",
+        "task": "expansion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "“I’m Emily. His ex-girlfriend.”",
+        "location": "Paragraph beginning “The knock on the door came late in the afternoon,” first mention of Emily",
+        "contradictionPair": "",
+        "context": "Emily is introduced as Ryan’s ex-girlfriend and instigator of a major confrontation, but she never appears or is referenced again in the remainder of the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "superwriter",
+        "modelName": "SuperWriter (Agent)",
+        "storyId": "5",
+        "task": "completion",
+        "subtype": "timeline_plot_abandoned_plot_elements",
+        "subtypeZh": "埋下线索后忘收尾",
+        "exactQuote": "“We can’t keep pretending everything’s fine, Jenna!” And his mother’s voice, tight with exhaustion, had snapped back, “I’m not pretending! I’m trying to hold this family together!”",
+        "location": "Paragraph 4",
+        "contradictionPair": "",
+        "context": "Parents’ marital issues are introduced early but never revisited or resolved later in the narrative.",
+        "auditNote": ""
+      },
+      {
+        "model": "claude_sonnet_45",
+        "modelName": "Claude-Sonnet-4.5",
+        "storyId": "227",
+        "task": "manual_check",
+        "subtype": "timeline_plot_causal_logic_violations",
+        "subtypeZh": "因果逻辑违背",
+        "exactQuote": "前文明确写信件最终没有寄出去，尾声对方却说收到了那封信。",
+        "location": "手动抽查 4 条因果报错中的唯一真因果矛盾",
+        "contradictionPair": "另外 3 条被归进因果类的报错实为数字打架（结婚 1 个月 vs 3 年、床位 3 张 vs 5 张、卧室 4 间 vs 3 间）。",
+        "context": "来自 resources/constory_9models_audit.md 第四节人工原文质检记录。",
+        "auditNote": "人工复核判定【真实因果冲突】，但同时暴露自动检查器存在严重的错类归因。"
+      }
+    ]
+  },
+  "expA": {
+    "arcs": [
+      "Man in Hole",
+      "Double Man in Hole",
+      "Cinderella",
+      "Rags to Riches",
+      "Riches to Rags",
+      "Oedipus",
+      "Icarus"
+    ],
+    "status": "calibration_done",
+    "note": "已完成 30 条平衡样本（15 人类 + 15 GPT-4，覆盖全 7 类弧线）的便宜裁判校准；正式生成 2026 模型样本待确认裁判校准方案后启动。",
+    "models": [
+      {
+        "judgeModel": "deepseek-v4-flash",
+        "resolvedModel": "deepseek-v4.1-flash-1017",
+        "n": 30,
+        "exactMatchPct": 23.3,
+        "exactCount": 7,
+        "softMatchPct": 70.0,
+        "softCount": 21,
+        "tragicBinaryPct": 70.0,
+        "tragicBinaryCount": 21,
+        "predEntropyBits": 1.433,
+        "gtEntropyBits": 2.8,
+        "avgTpMaePct": 7.71,
+        "tpMaePct": {
+          "tp1": 5.57,
+          "tp2": 9.4,
+          "tp3": 10.45,
+          "tp4": 7.55,
+          "tp5": 5.56
+        },
+        "promptTokens": 59158,
+        "completionTokens": 3873,
+        "reasoningTokens": 0,
+        "avgLatencySec": 2.19,
+        "estCostUsd": 0.0157,
+        "predDist": {
+          "Cinderella": 19,
+          "Oedipus": 4,
+          "Riches to Rags": 1,
+          "Man in Hole": 6
+        },
+        "gtDist": {
+          "Man in Hole": 5,
+          "Rags to Riches": 4,
+          "Cinderella": 4,
+          "Oedipus": 4,
+          "Icarus": 4,
+          "Riches to Rags": 4,
+          "Double Man in Hole": 5
+        },
+        "confusion": {
+          "Man in Hole": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 4,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Double Man in Hole": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 3,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 1,
+            "Icarus": 0
+          },
+          "Cinderella": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 3,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Rags to Riches": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 4,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Riches to Rags": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 1,
+            "Oedipus": 1,
+            "Icarus": 0
+          },
+          "Oedipus": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Icarus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 4,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          }
+        },
+        "samples": [
+          {
+            "calibId": "gpt_73800873",
+            "source": "GPT",
+            "nSents": 23,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Joshua rises from misunderstood writer to hero, faces curse setback, then triumphs and is celebrated.",
+            "gtTp5Pct": 82.6,
+            "predTp5Pct": 82.6
+          },
+          {
+            "calibId": "gpt_7129971",
+            "source": "GPT",
+            "nSents": 31,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Biscuit starts bullied and overweight, gains friendship and hope, faces intensified mockery, then achieves major fitness transformation and confidence.",
+            "gtTp5Pct": 96.8,
+            "predTp5Pct": 96.8
+          },
+          {
+            "calibId": "human_70789380",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Diana starts determined, suffers multiple failed attempts and a major setback, then achieves her dream swim.",
+            "gtTp5Pct": 83.8,
+            "predTp5Pct": 89.2
+          },
+          {
+            "calibId": "human_70145813",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Oedipus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Glen gains freedom from asylum after setbacks, ending better than start.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_40232322",
+            "source": "GPT",
+            "nSents": 27,
+            "gtArc": "Icarus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Everyman rises through investigation, faces dismissal setback, then achieves heroic success and recognition.",
+            "gtTp5Pct": 81.5,
+            "predTp5Pct": 81.5
+          },
+          {
+            "calibId": "human_70930943",
+            "source": "Human",
+            "nSents": 48,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Cassie starts poor and sick, gains through marriage and music, faces legal setback, then achieves love and career success.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 95.8
+          },
+          {
+            "calibId": "human_60122575",
+            "source": "Human",
+            "nSents": 39,
+            "gtArc": "Icarus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Mary starts poor and isolated, finds love with Charlotte, suffers Molly's death and separation, but reunites with Charlotte at the end.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "gpt_97395599",
+            "source": "GPT",
+            "nSents": 62,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Agents investigate, uncover supernatural threat, Martinez sacrifices himself, Johnson survives but is haunted and loses partner.",
+            "gtTp5Pct": 75.8,
+            "predTp5Pct": 71.0
+          },
+          {
+            "calibId": "gpt_80871329",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Sheriff faces gang crisis, gains trust, suffers kidnapping setback, then triumphs and earns respect.",
+            "gtTp5Pct": 83.3,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "gpt_25280167",
+            "source": "GPT",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Riches to Rags",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Starts with a fun sleepover, but ends in tragedy with friends dead and a haunting cliffhanger.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "human_61143677",
+            "source": "Human",
+            "nSents": 42,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Emma starts bullied and rejected, faces a major setback when prom is split, then rises to a triumphant inclusive prom and reconciliation.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 95.2
+          },
+          {
+            "calibId": "human_61128264",
+            "source": "Human",
+            "nSents": 31,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Lofthouse starts accomplished, finds purpose contacting Aether, but his illness and death lead to a tragic end.",
+            "gtTp5Pct": 95.2,
+            "predTp5Pct": 93.5
+          },
+          {
+            "calibId": "gpt_81585690",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Family starts in grief, finds purpose in Africa, faces poacher crisis, then rises to healing and conservation success.",
+            "gtTp5Pct": 81.6,
+            "predTp5Pct": 81.6
+          },
+          {
+            "calibId": "human_58419234",
+            "source": "Human",
+            "nSents": 33,
+            "gtArc": "Riches to Rags",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Ava starts as a recovering addict assassin, faces a major crisis when her organization betrays her, but ultimately survives and protects her family.",
+            "gtTp5Pct": 81.8,
+            "predTp5Pct": 90.9
+          },
+          {
+            "calibId": "human_66570605",
+            "source": "Human",
+            "nSents": 49,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Alex is kidnapped and threatened, finds friendship and self-acceptance, defeats the witch, and returns home with lasting friends.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 89.8
+          },
+          {
+            "calibId": "gpt_73065741",
+            "source": "GPT",
+            "nSents": 35,
+            "gtArc": "Cinderella",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Evelyn faces mole threat crisis then outwits it, gaining heroic status but mainly restoring colony safety.",
+            "gtTp5Pct": 62.9,
+            "predTp5Pct": 65.7
+          },
+          {
+            "calibId": "human_62237803",
+            "source": "Human",
+            "nSents": 26,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Edee starts traumatized and isolated, suffers a life-threatening crisis, then heals through friendship and reconnects with her sister.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "gpt_22415370",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Starts normal, falls into horror, briefly recovers by beating game, then final ominous email signals renewed threat.",
+            "gtTp5Pct": 90.8,
+            "predTp5Pct": 78.9
+          },
+          {
+            "calibId": "human_59560585",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Icarus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Washington assembles a team and wins independence, suffers Martha's kidnapping setback, then triumphs and founds America.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 85.7
+          },
+          {
+            "calibId": "gpt_34546196",
+            "source": "GPT",
+            "nSents": 36,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Elliot starts poor and desperate, joins criminals, gets arrested, then rises via undercover work to clear his record and gain freedom.",
+            "gtTp5Pct": 75.0,
+            "predTp5Pct": 75.0
+          },
+          {
+            "calibId": "human_59056554",
+            "source": "Human",
+            "nSents": 40,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Poor companion rises through marriage, suffers Danvers' manipulation and Maxim's arrest, then recovers love and freedom.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 87.5
+          },
+          {
+            "calibId": "human_71003625",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Oedipus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Freddie seeks her birth parents, faces emotional turmoil and rejection, but ultimately finds connection and a sense of peace.",
+            "gtTp5Pct": 81.2,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "gpt_22623847",
+            "source": "GPT",
+            "nSents": 24,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Couple faces minor holiday mishaps and a power outage, then recovers and enjoys the festive evening.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "human_59389913",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Theo starts okay, briefly recovers Ella, but ultimately confesses and is trapped in the house, ending worse.",
+            "gtTp5Pct": 90.0,
+            "predTp5Pct": 94.3
+          },
+          {
+            "calibId": "gpt_11436303",
+            "source": "GPT",
+            "nSents": 53,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Starts privileged, falls into crisis when Liam is abducted, then rises to defeat syndicate and adopt a child.",
+            "gtTp5Pct": 78.3,
+            "predTp5Pct": 71.7
+          },
+          {
+            "calibId": "human_60404943",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Joel starts as a scared cook, gains survival skills and reunites with Aimee, faces betrayal by Cap, then defeats him and inspires colonies.",
+            "gtTp5Pct": 86.5,
+            "predTp5Pct": 86.5
+          },
+          {
+            "calibId": "gpt_18068995",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Crew faces nanotech crisis, suffers betrayal and sacrifice, but ultimately survives and neutralizes threat.",
+            "gtTp5Pct": 76.7,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_50926510",
+            "source": "GPT",
+            "nSents": 37,
+            "gtArc": "Icarus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Chun-Hei starts orphaned and destitute, finds stability with Ming, faces his illness as a major setback, then rises to a safer future in Singapore.",
+            "gtTp5Pct": 67.6,
+            "predTp5Pct": 81.1
+          },
+          {
+            "calibId": "human_66979614",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Lupita's community is threatened by Mr. Big; after losses, she defeats him and restores safety.",
+            "gtTp5Pct": 92.2,
+            "predTp5Pct": 96.9
+          },
+          {
+            "calibId": "gpt_21069932",
+            "source": "GPT",
+            "nSents": 43,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Carmen succeeds early, faces capture and fake-artifact setback, then recovers to save the world and gain friends.",
+            "gtTp5Pct": 72.1,
+            "predTp5Pct": 72.1
+          }
+        ]
+      },
+      {
+        "judgeModel": "gpt-5-mini",
+        "resolvedModel": "gpt-5-mini-2025-08-07",
+        "n": 30,
+        "exactMatchPct": 23.3,
+        "exactCount": 7,
+        "softMatchPct": 60.0,
+        "softCount": 18,
+        "tragicBinaryPct": 66.7,
+        "tragicBinaryCount": 20,
+        "predEntropyBits": 1.64,
+        "gtEntropyBits": 2.8,
+        "avgTpMaePct": 10.95,
+        "tpMaePct": {
+          "tp1": 5.98,
+          "tp2": 14.98,
+          "tp3": 14.18,
+          "tp4": 12.9,
+          "tp5": 6.71
+        },
+        "promptTokens": 58080,
+        "completionTokens": 18517,
+        "reasoningTokens": 14528,
+        "avgLatencySec": 6.83,
+        "estCostUsd": 0.0396,
+        "predDist": {
+          "Man in Hole": 16,
+          "Cinderella": 8,
+          "Riches to Rags": 4,
+          "Double Man in Hole": 2
+        },
+        "gtDist": {
+          "Rags to Riches": 4,
+          "Oedipus": 4,
+          "Cinderella": 4,
+          "Icarus": 4,
+          "Man in Hole": 5,
+          "Riches to Rags": 4,
+          "Double Man in Hole": 5
+        },
+        "confusion": {
+          "Man in Hole": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 1,
+            "Cinderella": 2,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Double Man in Hole": {
+            "Man in Hole": 3,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 0,
+            "Riches to Rags": 1,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Cinderella": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 3,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Rags to Riches": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 0,
+            "Cinderella": 2,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Riches to Rags": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 2,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Oedipus": {
+            "Man in Hole": 3,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 1,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Icarus": {
+            "Man in Hole": 3,
+            "Double Man in Hole": 1,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          }
+        },
+        "samples": [
+          {
+            "calibId": "gpt_7129971",
+            "source": "GPT",
+            "nSents": 31,
+            "gtArc": "Rags to Riches",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Bullied teen faces intensified mockery, commits to fitness, then recovers to health, confidence, and community respect.",
+            "gtTp5Pct": 96.8,
+            "predTp5Pct": 96.8
+          },
+          {
+            "calibId": "human_70145813",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Oedipus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist falls into asylum crisis then escapes, recovering but without a major net improvement.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "human_70789380",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist overcomes repeated failures and personal setbacks to achieve a triumphant, life-fulfilling victory.",
+            "gtTp5Pct": 83.8,
+            "predTp5Pct": 89.2
+          },
+          {
+            "calibId": "gpt_40232322",
+            "source": "GPT",
+            "nSents": 27,
+            "gtArc": "Icarus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist faces one major crisis (loss of Carter) then recovers, achieving recognition and career advancement.",
+            "gtTp5Pct": 81.5,
+            "predTp5Pct": 96.3
+          },
+          {
+            "calibId": "gpt_73800873",
+            "source": "GPT",
+            "nSents": 23,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Joshua goes from outcast storyteller, faces citywide danger, then is vindicated and celebrated as a hero.",
+            "gtTp5Pct": 82.6,
+            "predTp5Pct": 82.6
+          },
+          {
+            "calibId": "gpt_97395599",
+            "source": "GPT",
+            "nSents": 62,
+            "gtArc": "Oedipus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist falls into crisis (loss) then recovers by sealing the threat, ending haunted but alive.",
+            "gtTp5Pct": 75.8,
+            "predTp5Pct": 75.8
+          },
+          {
+            "calibId": "gpt_80871329",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Sheriff falls into crisis (past, kidnapping) then recovers, defeating gang and regaining town's trust.",
+            "gtTp5Pct": 83.3,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "gpt_25280167",
+            "source": "GPT",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Riches to Rags",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist begins ordinary, faces mounting terror and ultimately dies sacrificing herself, ending much worse than she began.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "human_70930943",
+            "source": "Human",
+            "nSents": 48,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist rises (career, marriage), suffers major legal/crisis setback, then rises again to happier, prosperous ending.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 97.9
+          },
+          {
+            "calibId": "human_60122575",
+            "source": "Human",
+            "nSents": 39,
+            "gtArc": "Icarus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Mary rises into a loving relationship, then suffers a major rupture and ends ambiguously without clear improvement.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "human_61143677",
+            "source": "Human",
+            "nSents": 42,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Emma rises from rejection to acceptance, suffers a setback, then wins inclusive prom and public acceptance.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 95.2
+          },
+          {
+            "calibId": "human_61128264",
+            "source": "Human",
+            "nSents": 31,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Riches to Rags",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist begins accomplished, faces catastrophe and illness, gains emotional closure but ends in a worse, likely terminal state.",
+            "gtTp5Pct": 95.2,
+            "predTp5Pct": 74.2
+          },
+          {
+            "calibId": "gpt_81585690",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Cinderella",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Family falls into grief then dives into crisis (poachers) and recovers purpose and unity through conservation victory.",
+            "gtTp5Pct": 81.6,
+            "predTp5Pct": 81.6
+          },
+          {
+            "calibId": "human_66570605",
+            "source": "Human",
+            "nSents": 49,
+            "gtArc": "Man in Hole",
+            "predArc": "Double Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Two distinct fall-and-recovery cycles, ends with friendship, family reunion, and victory over the witch.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 89.8
+          },
+          {
+            "calibId": "human_58419234",
+            "source": "Human",
+            "nSents": 33,
+            "gtArc": "Riches to Rags",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Ava is targeted and falls into crisis (Duke's death), then recovers by confronting and killing her pursuer.",
+            "gtTp5Pct": 81.8,
+            "predTp5Pct": 90.9
+          },
+          {
+            "calibId": "human_62237803",
+            "source": "Human",
+            "nSents": 26,
+            "gtArc": "Rags to Riches",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Protagonist falls into despair, is helped and recovers emotional health, ending reconciled and connected.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 96.2
+          },
+          {
+            "calibId": "gpt_73065741",
+            "source": "GPT",
+            "nSents": 35,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Begins normal, faces one crisis, recovers and ends celebrated heroine.",
+            "gtTp5Pct": 62.9,
+            "predTp5Pct": 65.7
+          },
+          {
+            "calibId": "human_59560585",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Icarus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Washington falls into crisis when Arnold seizes power, then recovers by defeating him and inaugurating America.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 85.7
+          },
+          {
+            "calibId": "gpt_22415370",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Oedipus",
+            "predArc": "Riches to Rags",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Ordinary friends spiral into lethal game, survive scarred and diminished with losses and lingering threat.",
+            "gtTp5Pct": 90.8,
+            "predTp5Pct": 78.9
+          },
+          {
+            "calibId": "gpt_34546196",
+            "source": "GPT",
+            "nSents": 36,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist rises from desperation via informant role, suffers a major betrayal, then wins exoneration and a fresh start.",
+            "gtTp5Pct": 75.0,
+            "predTp5Pct": 75.0
+          },
+          {
+            "calibId": "human_71003625",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Oedipus",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist falls into emotional crisis and later achieves personal recovery/resolution without major net gain.",
+            "gtTp5Pct": 81.2,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "human_59056554",
+            "source": "Human",
+            "nSents": 40,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist rises (marriage), falls into accusation/crisis, then recovers and preserves marriage and love.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 95.0
+          },
+          {
+            "calibId": "human_59389913",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Riches to Rags",
+            "predArc": "Riches to Rags",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist starts stable and privileged, then descends into tragedy, ending trapped/dead in the house.",
+            "gtTp5Pct": 90.0,
+            "predTp5Pct": 97.1
+          },
+          {
+            "calibId": "gpt_22623847",
+            "source": "GPT",
+            "nSents": 24,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Holiday party disrupted by setbacks (power outage, moose) but protagonists recover and end happily together.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 95.8
+          },
+          {
+            "calibId": "gpt_11436303",
+            "source": "GPT",
+            "nSents": 53,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Affluent couple plunged into crime crisis, suffer a fall (abduction/ruined lives) then recover and rebuild, ending hopeful and stronger.",
+            "gtTp5Pct": 78.3,
+            "predTp5Pct": 71.7
+          },
+          {
+            "calibId": "gpt_50926510",
+            "source": "GPT",
+            "nSents": 37,
+            "gtArc": "Icarus",
+            "predArc": "Double Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Two fall-and-recovery cycles: family loss and Ming's illness, then shelter/skills and migration to a safer life.",
+            "gtTp5Pct": 67.6,
+            "predTp5Pct": 81.1
+          },
+          {
+            "calibId": "gpt_18068995",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Crew plunges into nanotech crisis, suffers betrayal and loss, then recovers by sacrificial neutralization of threat.",
+            "gtTp5Pct": 76.7,
+            "predTp5Pct": 76.7
+          },
+          {
+            "calibId": "human_60404943",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonist grows from fearful underdog, suffers capture setback, then rises to heroic, inspiring leadership and better circumstances.",
+            "gtTp5Pct": 86.5,
+            "predTp5Pct": 86.5
+          },
+          {
+            "calibId": "human_66979614",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Protagonist uncovers the casino threat, suffers a major loss, then defeats Mr. Big and saves the community.",
+            "gtTp5Pct": 92.2,
+            "predTp5Pct": 96.9
+          },
+          {
+            "calibId": "gpt_21069932",
+            "source": "GPT",
+            "nSents": 43,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Early successes, capture and crisis, then triumphant rescue and strengthened bonds and purpose.",
+            "gtTp5Pct": 72.1,
+            "predTp5Pct": 72.1
+          }
+        ]
+      },
+      {
+        "judgeModel": "deepseek-v4-flash-think (v2)",
+        "resolvedModel": "deepseek-v4.1-flash-1017 · 13 条拒答/失败",
+        "n": 17,
+        "exactMatchPct": 35.3,
+        "exactCount": 6,
+        "softMatchPct": 64.7,
+        "softCount": 11,
+        "tragicBinaryPct": 82.4,
+        "tragicBinaryCount": 14,
+        "predEntropyBits": 1.703,
+        "gtEntropyBits": 2.66,
+        "avgTpMaePct": 9.23,
+        "tpMaePct": {
+          "tp1": 4.92,
+          "tp2": 13.8,
+          "tp3": 13.18,
+          "tp4": 8.89,
+          "tp5": 5.35
+        },
+        "promptTokens": 35814,
+        "completionTokens": 26441,
+        "reasoningTokens": 24303,
+        "avgLatencySec": 12.7,
+        "estCostUsd": 0.0336,
+        "predDist": {
+          "Rags to Riches": 2,
+          "Oedipus": 9,
+          "Cinderella": 4,
+          "Man in Hole": 2
+        },
+        "gtDist": {
+          "Rags to Riches": 3,
+          "Oedipus": 3,
+          "Man in Hole": 4,
+          "Riches to Rags": 1,
+          "Cinderella": 3,
+          "Icarus": 2,
+          "Double Man in Hole": 1
+        },
+        "confusion": {
+          "Man in Hole": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Double Man in Hole": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Cinderella": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 2,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Rags to Riches": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 1,
+            "Icarus": 0
+          },
+          "Riches to Rags": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 1,
+            "Icarus": 0
+          },
+          "Oedipus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 3,
+            "Icarus": 0
+          },
+          "Icarus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          }
+        },
+        "samples": [
+          {
+            "calibId": "gpt_7129971",
+            "source": "GPT",
+            "nSents": 31,
+            "gtArc": "Rags to Riches",
+            "predArc": "Rags to Riches",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Bullied overweight teen gains friendship, commits to fitness, loses weight, gains confidence and respect, reaching a supported final challenge.",
+            "gtTp5Pct": 96.8,
+            "predTp5Pct": 96.8
+          },
+          {
+            "calibId": "human_70145813",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Glen and Cyndi escape the asylum, but Glen remains partially entranced and Art's airwave manipulation persists ominously.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_73800873",
+            "source": "GPT",
+            "nSents": 23,
+            "gtArc": "Man in Hole",
+            "predArc": "Rags to Riches",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Joshua goes from being seen as a disturbing anomaly to saving the city and being celebrated as a hero with no lingering loss.",
+            "gtTp5Pct": 82.6,
+            "predTp5Pct": 82.6
+          },
+          {
+            "calibId": "gpt_97395599",
+            "source": "GPT",
+            "nSents": 62,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Agents face supernatural crisis, briefly win by sealing portal, but Martinez dies and an ominous silhouette implies lingering evil.",
+            "gtTp5Pct": 75.8,
+            "predTp5Pct": 71.0
+          },
+          {
+            "calibId": "gpt_25280167",
+            "source": "GPT",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Sarah sacrifices herself; Leah survives traumatized, then a spectral figure reappears, leaving an unresolved haunting/cliffhanger, fitting Oedipus.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "human_70930943",
+            "source": "Human",
+            "nSents": 48,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Cassie and Luke rise from a fake marriage to genuine love, suffer fraud charges and jail, then reunite happily.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 95.8
+          },
+          {
+            "calibId": "human_61143677",
+            "source": "Human",
+            "nSents": 42,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Emma faces bullying and a canceled prom, suffers a separate-prom setback and breakup, then wins acceptance at an inclusive prom; clear happy ending.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 95.2
+          },
+          {
+            "calibId": "gpt_80871329",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Evan rallies the town, suffers Lily's kidnapping as a major setback, then defeats the Coyotes and restores peace, earning respect.",
+            "gtTp5Pct": 83.3,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "human_60122575",
+            "source": "Human",
+            "nSents": 39,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Mary's romance rises, then separation and her mother's death lead to a failed London reunion and an uncredited fossil, ending in ambiguous mutual gazing.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "human_66570605",
+            "source": "Human",
+            "nSents": 49,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Alex escapes and reunites, but the final lines show Natacha’s hand and laughter, an ominous renewed threat after temporary victory.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 89.8
+          },
+          {
+            "calibId": "gpt_81585690",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Grieving family travels to Africa, finds purpose aiding wildlife, survives poacher standoff, and ends healed and committed to conservation.",
+            "gtTp5Pct": 81.6,
+            "predTp5Pct": 81.6
+          },
+          {
+            "calibId": "gpt_73065741",
+            "source": "GPT",
+            "nSents": 35,
+            "gtArc": "Cinderella",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Evelyn's ordinary colony life is disrupted by the mole threat; she commits to saving her home, defeats the mole, and is celebrated as a heroine.",
+            "gtTp5Pct": 62.9,
+            "predTp5Pct": 62.9
+          },
+          {
+            "calibId": "human_62237803",
+            "source": "Human",
+            "nSents": 26,
+            "gtArc": "Rags to Riches",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Edee recovers from suicidal isolation through Miguel, but his terminal illness and death bring major loss; she ends healed yet bereaved.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 92.3
+          },
+          {
+            "calibId": "gpt_22415370",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "They survive the game with deep scars and lost friends, briefly hope to recover, then a new update revives the threat.",
+            "gtTp5Pct": 90.8,
+            "predTp5Pct": 78.9
+          },
+          {
+            "calibId": "gpt_18068995",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Crew defeats nanotech via Alex's death sacrifice, but a comrade is lost and the ending looms with ominous unresolved threat from Kepler-Dyson.",
+            "gtTp5Pct": 76.7,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_22623847",
+            "source": "GPT",
+            "nSents": 24,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Festive preparations lead to a party; a power outage is overcome through games and food, ending with carols and happy reflections.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "gpt_50926510",
+            "source": "GPT",
+            "nSents": 37,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "She escapes to safety but permanently leaves ailing Ming, making the resilient shipboard ending bittersweet; arc moves from loss to temporary recovery to separation.",
+            "gtTp5Pct": 67.6,
+            "predTp5Pct": 81.1
+          }
+        ]
+      },
+      {
+        "judgeModel": "deepseek-v4-flash (v2)",
+        "resolvedModel": "deepseek-v4.1-flash-1017",
+        "n": 30,
+        "exactMatchPct": 30.0,
+        "exactCount": 9,
+        "softMatchPct": 60.0,
+        "softCount": 18,
+        "tragicBinaryPct": 70.0,
+        "tragicBinaryCount": 21,
+        "predEntropyBits": 1.803,
+        "gtEntropyBits": 2.8,
+        "avgTpMaePct": 8.87,
+        "tpMaePct": {
+          "tp1": 5.36,
+          "tp2": 10.82,
+          "tp3": 11.77,
+          "tp4": 11.61,
+          "tp5": 4.8
+        },
+        "promptTokens": 61948,
+        "completionTokens": 4165,
+        "reasoningTokens": 0,
+        "avgLatencySec": 2.32,
+        "estCostUsd": 0.0166,
+        "predDist": {
+          "Cinderella": 6,
+          "Rags to Riches": 2,
+          "Oedipus": 16,
+          "Man in Hole": 5,
+          "Riches to Rags": 1
+        },
+        "gtDist": {
+          "Man in Hole": 5,
+          "Rags to Riches": 4,
+          "Cinderella": 4,
+          "Icarus": 4,
+          "Oedipus": 4,
+          "Riches to Rags": 4,
+          "Double Man in Hole": 5
+        },
+        "confusion": {
+          "Man in Hole": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 3,
+            "Icarus": 0
+          },
+          "Double Man in Hole": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Cinderella": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 2,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Rags to Riches": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Riches to Rags": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 1,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Oedipus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 4,
+            "Icarus": 0
+          },
+          "Icarus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 3,
+            "Icarus": 0
+          }
+        },
+        "samples": [
+          {
+            "calibId": "gpt_73800873",
+            "source": "GPT",
+            "nSents": 23,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Joshua is shunned as a disturbing anomaly, faces the curse crisis, then rises to celebrated hero.",
+            "gtTp5Pct": 82.6,
+            "predTp5Pct": 82.6
+          },
+          {
+            "calibId": "gpt_7129971",
+            "source": "GPT",
+            "nSents": 31,
+            "gtArc": "Rags to Riches",
+            "predArc": "Rags to Riches",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Biscuit starts bullied and overweight, then with Leah's help loses weight and gains confidence, culminating in the fitness challenge.",
+            "gtTp5Pct": 96.8,
+            "predTp5Pct": 96.8
+          },
+          {
+            "calibId": "human_70789380",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "She rises through attempts, suffers repeated setbacks and a near-collapse, then achieves the historic swim triumphantly.",
+            "gtTp5Pct": 83.8,
+            "predTp5Pct": 89.2
+          },
+          {
+            "calibId": "gpt_40232322",
+            "source": "GPT",
+            "nSents": 27,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Everyman achieves a last-minute victory but loses Carter, the key to unsolved cases, and ends haunted and resigned.",
+            "gtTp5Pct": 81.5,
+            "predTp5Pct": 81.5
+          },
+          {
+            "calibId": "human_70145813",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Protagonists escape but Glen is still entranced and Art's hypnotic manipulation continues, leaving an unresolved threat.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_25280167",
+            "source": "GPT",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Brief hope of escape after Sarah's sacrifice is undercut by the ghost's return, leaving Leah haunted and threatened.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "human_60122575",
+            "source": "Human",
+            "nSents": 39,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Mary finds love and recognition hopes, then rejects Charlotte's gilded cage and ends uncredited, separated by glass in an unresolved reunion.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 97.4
+          },
+          {
+            "calibId": "gpt_80871329",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Sheriff Evan faces gang raids and a kidnapping crisis, then defeats the Coyotes and restores peace to Gibson.",
+            "gtTp5Pct": 83.3,
+            "predTp5Pct": 70.0
+          },
+          {
+            "calibId": "gpt_97395599",
+            "source": "GPT",
+            "nSents": 62,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Partners investigate, Martinez sacrifices himself, Johnson seals portal but ends haunted and alone with lingering evil hinted.",
+            "gtTp5Pct": 75.8,
+            "predTp5Pct": 74.2
+          },
+          {
+            "calibId": "human_70930943",
+            "source": "Human",
+            "nSents": 48,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Cassie rises from financial struggle to musical success, suffers Luke's imprisonment, then reunites happily.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 95.8
+          },
+          {
+            "calibId": "human_61128264",
+            "source": "Human",
+            "nSents": 31,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Lofthouse connects with his daughter and finds purpose, but dies alone as Earth is doomed and the crew must flee.",
+            "gtTp5Pct": 95.2,
+            "predTp5Pct": 93.5
+          },
+          {
+            "calibId": "gpt_81585690",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Cinderella",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Family falls into grief after mother's death, finds purpose in Africa, defeats poachers, and heals with renewed mission.",
+            "gtTp5Pct": 81.6,
+            "predTp5Pct": 81.6
+          },
+          {
+            "calibId": "human_61143677",
+            "source": "Human",
+            "nSents": 42,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Emma faces bullying and a canceled prom, suffers a major setback with the separate prom and breakup, but ultimately triumphs with a supportive prom and reconciliation.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 95.2
+          },
+          {
+            "calibId": "human_58419234",
+            "source": "Human",
+            "nSents": 33,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Ava survives and kills Simon but loses Duke, is estranged from family, and ends with Camille stalking her.",
+            "gtTp5Pct": 81.8,
+            "predTp5Pct": 90.9
+          },
+          {
+            "calibId": "human_66570605",
+            "source": "Human",
+            "nSents": 49,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Alex escapes and reunites with family, but Natacha's laughter and cracking figurine imply a looming threat.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 89.8
+          },
+          {
+            "calibId": "gpt_73065741",
+            "source": "GPT",
+            "nSents": 35,
+            "gtArc": "Cinderella",
+            "predArc": "Rags to Riches",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Evelyn rises from curious worker to celebrated heroine after saving the colony, ending in triumph and recognition.",
+            "gtTp5Pct": 62.9,
+            "predTp5Pct": 62.9
+          },
+          {
+            "calibId": "human_62237803",
+            "source": "Human",
+            "nSents": 26,
+            "gtArc": "Rags to Riches",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Edee finds healing and connection but loses her friend Miguel to cancer, ending in bittersweet reconciliation with her sister.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 96.2
+          },
+          {
+            "calibId": "human_59560585",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Team wins and America is founded, but the final inauguration erupts into divisive political conflict, leaving Washington anxious and the future unresolved.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 85.7
+          },
+          {
+            "calibId": "gpt_22415370",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "They survive but with deep trauma and loss, and the ending is ominous with a new game update threatening them.",
+            "gtTp5Pct": 90.8,
+            "predTp5Pct": 78.9
+          },
+          {
+            "calibId": "gpt_34546196",
+            "source": "GPT",
+            "nSents": 36,
+            "gtArc": "Rags to Riches",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Elliot rises from criminal to cleared informant and triumphs, but ends in bittersweet separation, leaving London alone.",
+            "gtTp5Pct": 75.0,
+            "predTp5Pct": 75.0
+          },
+          {
+            "calibId": "human_71003625",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Brief reunion with mother gives hope, but the failed email and lost contact leave her alone, ending on a melancholic, unresolved note.",
+            "gtTp5Pct": 81.2,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "human_59389913",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Riches to Rags",
+            "predArc": "Riches to Rags",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Theo starts as a retired banker on vacation but is trapped in a supernatural house, his spirit imprisoned forever.",
+            "gtTp5Pct": 90.0,
+            "predTp5Pct": 94.3
+          },
+          {
+            "calibId": "human_59056554",
+            "source": "Human",
+            "nSents": 40,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "She endures Danvers' torment, finds relief in Maxim's love and his absolution, but Manderley burns and Danvers' dying curse leaves lingering darkness.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 95.0
+          },
+          {
+            "calibId": "gpt_22623847",
+            "source": "GPT",
+            "nSents": 24,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Idyllic holiday prep hits comical crises (power outage, moose, food fight) but the couple recovers and ends happily planning next year.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "gpt_11436303",
+            "source": "GPT",
+            "nSents": 53,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Couple rises, suffers kidnapping crisis and loss of old life, then defeats syndicate and rebuilds happier with adoption.",
+            "gtTp5Pct": 78.3,
+            "predTp5Pct": 71.7
+          },
+          {
+            "calibId": "gpt_18068995",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Crew finds a solution and Alex sacrifices himself to destroy the nanotech, but his death leaves grief and an unresolved ominous threat.",
+            "gtTp5Pct": 76.7,
+            "predTp5Pct": 80.0
+          },
+          {
+            "calibId": "gpt_50926510",
+            "source": "GPT",
+            "nSents": 37,
+            "gtArc": "Icarus",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Chun-Hei rises from grief to stability with Ming, faces his illness as a setback, then leaves for safety and a hopeful future.",
+            "gtTp5Pct": 67.6,
+            "predTp5Pct": 81.1
+          },
+          {
+            "calibId": "gpt_21069932",
+            "source": "GPT",
+            "nSents": 43,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Carmen starts on a mission, faces a major crisis when captured and learns of the ion cannon threat, but recovers by disarming it and completing her goal.",
+            "gtTp5Pct": 72.1,
+            "predTp5Pct": 72.1
+          },
+          {
+            "calibId": "human_60404943",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Joel faces crisis, briefly reunites with Aimee, then suffers final separation and an ominous survival question.",
+            "gtTp5Pct": 86.5,
+            "predTp5Pct": 86.5
+          },
+          {
+            "calibId": "human_66979614",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Community falls into Mr. Big's deadly trap, suffers losses, then defeats and burns him, escaping safely.",
+            "gtTp5Pct": 92.2,
+            "predTp5Pct": 96.9
+          }
+        ]
+      },
+      {
+        "judgeModel": "qwen3.8-flash (v2)",
+        "resolvedModel": "qwen3.8-flash · 1 条拒答/失败",
+        "n": 29,
+        "exactMatchPct": 24.1,
+        "exactCount": 7,
+        "softMatchPct": 69.0,
+        "softCount": 20,
+        "tragicBinaryPct": 82.8,
+        "tragicBinaryCount": 24,
+        "predEntropyBits": 1.811,
+        "gtEntropyBits": 2.79,
+        "avgTpMaePct": 9.34,
+        "tpMaePct": {
+          "tp1": 5.43,
+          "tp2": 12.87,
+          "tp3": 14.34,
+          "tp4": 9.4,
+          "tp5": 4.64
+        },
+        "promptTokens": 63439,
+        "completionTokens": 148810,
+        "reasoningTokens": 144562,
+        "avgLatencySec": 64.73,
+        "estCostUsd": 0.1286,
+        "predDist": {
+          "Rags to Riches": 4,
+          "Oedipus": 16,
+          "Double Man in Hole": 1,
+          "Man in Hole": 3,
+          "Cinderella": 5
+        },
+        "gtDist": {
+          "Rags to Riches": 4,
+          "Man in Hole": 5,
+          "Oedipus": 4,
+          "Icarus": 3,
+          "Cinderella": 4,
+          "Riches to Rags": 4,
+          "Double Man in Hole": 5
+        },
+        "confusion": {
+          "Man in Hole": {
+            "Man in Hole": 1,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Double Man in Hole": {
+            "Man in Hole": 2,
+            "Double Man in Hole": 0,
+            "Cinderella": 2,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 1,
+            "Icarus": 0
+          },
+          "Cinderella": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 1,
+            "Cinderella": 1,
+            "Rags to Riches": 2,
+            "Riches to Rags": 0,
+            "Oedipus": 0,
+            "Icarus": 0
+          },
+          "Rags to Riches": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 1,
+            "Rags to Riches": 1,
+            "Riches to Rags": 0,
+            "Oedipus": 2,
+            "Icarus": 0
+          },
+          "Riches to Rags": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 4,
+            "Icarus": 0
+          },
+          "Oedipus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 4,
+            "Icarus": 0
+          },
+          "Icarus": {
+            "Man in Hole": 0,
+            "Double Man in Hole": 0,
+            "Cinderella": 0,
+            "Rags to Riches": 0,
+            "Riches to Rags": 0,
+            "Oedipus": 3,
+            "Icarus": 0
+          }
+        },
+        "samples": [
+          {
+            "calibId": "gpt_7129971",
+            "source": "GPT",
+            "nSents": 31,
+            "gtArc": "Rags to Riches",
+            "predArc": "Rags to Riches",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Biscuit transforms from bullied overweight teen into confident challenge participant with community support.",
+            "gtTp5Pct": 96.8,
+            "predTp5Pct": 96.8
+          },
+          {
+            "calibId": "gpt_73800873",
+            "source": "GPT",
+            "nSents": 23,
+            "gtArc": "Man in Hole",
+            "predArc": "Rags to Riches",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Joshua rises from a disturbing anomaly to celebrated hero after his story becomes real and he defeats it.",
+            "gtTp5Pct": 82.6,
+            "predTp5Pct": 82.6
+          },
+          {
+            "calibId": "gpt_97395599",
+            "source": "GPT",
+            "nSents": 62,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Martinez dies; Johnson seals portal but ends haunted, with ominous silhouette implying lingering threat.",
+            "gtTp5Pct": 75.8,
+            "predTp5Pct": 71.0
+          },
+          {
+            "calibId": "human_70145813",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Glen escapes but remains partially hypnotized; final lines show Art still wielding the airwave, leaving an ominous unresolved threat.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 77.1
+          },
+          {
+            "calibId": "gpt_40232322",
+            "source": "GPT",
+            "nSents": 27,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Prevents bombing and gains recognition, but Carter dies, leaving unresolved mysteries and isolation, so dark bittersweet Oedipus arc.",
+            "gtTp5Pct": 81.5,
+            "predTp5Pct": 81.5
+          },
+          {
+            "calibId": "human_70789380",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Cinderella",
+            "predArc": "Double Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Diana recovers from two major setbacks and completes the swim, achieving reconciliation and triumph.",
+            "gtTp5Pct": 83.8,
+            "predTp5Pct": 89.2
+          },
+          {
+            "calibId": "gpt_80871329",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "The town and sheriff face one major crisis, recover peace, and Evan is accepted with no lasting loss.",
+            "gtTp5Pct": 83.3,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "human_61143677",
+            "source": "Human",
+            "nSents": 42,
+            "gtArc": "Rags to Riches",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Ensemble rises after setbacks, resolves prom conflict with acceptance and romance, ending clearly positive.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 95.2
+          },
+          {
+            "calibId": "gpt_81585690",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Cinderella",
+            "predArc": "Rags to Riches",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Family transforms grief into healing through conservation, ending with purposeful advocacy and no lingering threat.",
+            "gtTp5Pct": 81.6,
+            "predTp5Pct": 81.6
+          },
+          {
+            "calibId": "human_70930943",
+            "source": "Human",
+            "nSents": 48,
+            "gtArc": "Cinderella",
+            "predArc": "Cinderella",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Cassie starts low, rises through fake marriage and music, suffers fraud setback, then recovers into happy marriage and success.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 95.8
+          },
+          {
+            "calibId": "human_66570605",
+            "source": "Human",
+            "nSents": 49,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Alex survives and bonds, but the crackling figurine and Natacha's laughter leave an unresolved supernatural threat.",
+            "gtTp5Pct": 85.7,
+            "predTp5Pct": 89.8
+          },
+          {
+            "calibId": "gpt_25280167",
+            "source": "GPT",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Crisis in cottage, temporary escape and mystery solved, then a killer apparition returns; major deaths and ominous unresolved ending.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 81.2
+          },
+          {
+            "calibId": "gpt_73065741",
+            "source": "GPT",
+            "nSents": 35,
+            "gtArc": "Cinderella",
+            "predArc": "Rags to Riches",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Evelyn rises from overlooked worker to celebrated heroine, saving colony with no lasting loss.",
+            "gtTp5Pct": 62.9,
+            "predTp5Pct": 65.7
+          },
+          {
+            "calibId": "human_61128264",
+            "source": "Human",
+            "nSents": 31,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Lofthouse rises to save crew, but dies alone after failed real reunion, making a tragic Oedipus arc.",
+            "gtTp5Pct": 95.2,
+            "predTp5Pct": 93.5
+          },
+          {
+            "calibId": "human_58419234",
+            "source": "Human",
+            "nSents": 33,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Ava survives and kills Simon, but loses Duke, remains estranged, and faces Camille's stalking threat.",
+            "gtTp5Pct": 81.8,
+            "predTp5Pct": 90.9
+          },
+          {
+            "calibId": "gpt_22415370",
+            "source": "GPT",
+            "nSents": 38,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "They survive the game but carry scars, lose friends, and receive a new ominous update, leaving unresolved threat.",
+            "gtTp5Pct": 90.8,
+            "predTp5Pct": 73.7
+          },
+          {
+            "calibId": "human_59560585",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "Victory over Arnold is shadowed by unresolved political conflict and Washington’s fear about America’s future.",
+            "gtTp5Pct": 77.1,
+            "predTp5Pct": 85.7
+          },
+          {
+            "calibId": "gpt_34546196",
+            "source": "GPT",
+            "nSents": 36,
+            "gtArc": "Rags to Riches",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Victory brings freedom but failed romance and exile, yielding Oedipus-like bittersweet ending.",
+            "gtTp5Pct": 75.0,
+            "predTp5Pct": 75.0
+          },
+          {
+            "calibId": "human_59056554",
+            "source": "Human",
+            "nSents": 40,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "She rises from companion to wife, endures haunting and fire, and ends safely with Maxim and love.",
+            "gtTp5Pct": 93.8,
+            "predTp5Pct": 95.0
+          },
+          {
+            "calibId": "gpt_22623847",
+            "source": "GPT",
+            "nSents": 24,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "The couple hosts a joyful holiday gathering, overcomes minor mishaps, and ends safely planning next year.",
+            "gtTp5Pct": 79.2,
+            "predTp5Pct": 83.3
+          },
+          {
+            "calibId": "human_71003625",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Oedipus",
+            "predArc": "Oedipus",
+            "exact": true,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Brief reunion with mother is undone by invalid email; final piano shows growth, but key relationship remains lost.",
+            "gtTp5Pct": 81.2,
+            "predTp5Pct": 100.0
+          },
+          {
+            "calibId": "human_59389913",
+            "source": "Human",
+            "nSents": 35,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Theo's brief hope ends with his spirit trapped, making this a downward Oedipus tragedy.",
+            "gtTp5Pct": 90.0,
+            "predTp5Pct": 94.3
+          },
+          {
+            "calibId": "gpt_18068995",
+            "source": "GPT",
+            "nSents": 30,
+            "gtArc": "Man in Hole",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Crew survives nanotech crisis after Alex's sacrifice, but death and ominous corporate threat leave unresolved dark ending.",
+            "gtTp5Pct": 76.7,
+            "predTp5Pct": 76.7
+          },
+          {
+            "calibId": "human_60404943",
+            "source": "Human",
+            "nSents": 37,
+            "gtArc": "Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Joel rises, suffers Cap’s betrayal, then triumphs, saves Aimee, inspires colonies, ending hopeful despite uncertain journey.",
+            "gtTp5Pct": 86.5,
+            "predTp5Pct": 86.5
+          },
+          {
+            "calibId": "human_62237803",
+            "source": "Human",
+            "nSents": 26,
+            "gtArc": "Rags to Riches",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": false,
+            "briefReason": "Edee reconnects with her sister, but Miguel dies and past losses remain, making a bittersweet Oedipus arc.",
+            "gtTp5Pct": 92.3,
+            "predTp5Pct": 92.3
+          },
+          {
+            "calibId": "gpt_21069932",
+            "source": "GPT",
+            "nSents": 43,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Man in Hole",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Carmen stops V.I.L.E., saves the world, befriends Zack and Ivy, and returns the stolen painting; ending is triumphant with only sequel mystery.",
+            "gtTp5Pct": 72.1,
+            "predTp5Pct": 72.1
+          },
+          {
+            "calibId": "gpt_50926510",
+            "source": "GPT",
+            "nSents": 37,
+            "gtArc": "Icarus",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": false,
+            "tragicMatch": true,
+            "briefReason": "She finds surrogate family, then illness forces departure; survival is shadowed by unresolved separation.",
+            "gtTp5Pct": 67.6,
+            "predTp5Pct": 70.3
+          },
+          {
+            "calibId": "human_66979614",
+            "source": "Human",
+            "nSents": 32,
+            "gtArc": "Riches to Rags",
+            "predArc": "Oedipus",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Defeating Mr. Big saves survivors but costs Eric, Clarence, and Raquel, yielding a shadowed, costly victory.",
+            "gtTp5Pct": 92.2,
+            "predTp5Pct": 96.9
+          },
+          {
+            "calibId": "gpt_11436303",
+            "source": "GPT",
+            "nSents": 53,
+            "gtArc": "Double Man in Hole",
+            "predArc": "Cinderella",
+            "exact": false,
+            "soft": true,
+            "tragicMatch": true,
+            "briefReason": "Initial rise, underworld crisis and abduction, then syndicate defeated, adoption, stronger love; positive ending.",
+            "gtTp5Pct": 78.3,
+            "predTp5Pct": 71.7
+          }
+        ]
+      }
+    ]
+  },
+  "overlapMatrix": {
+    "rows": [
+      {
+        "id": "D:cmu_book_summary",
+        "label": "CMU Book Summary",
+        "size": "16,559 本"
+      },
+      {
+        "id": "D:wikiplots",
+        "label": "WikiPlots",
+        "size": "112,936 条"
+      },
+      {
+        "id": "D:booksum",
+        "label": "BookSum",
+        "size": "213 本 / 12,515 章"
+      }
+    ],
+    "cols": [
+      {
+        "id": "D:wikiplots",
+        "label": "WikiPlots",
+        "size": "112,936 条"
+      },
+      {
+        "id": "B:litvista",
+        "label": "LitVISTA",
+        "size": "100 部小说"
+      },
+      {
+        "id": "B:narrative_discourse",
+        "label": "Narrative-Discourse",
+        "size": "816 人类片名"
+      },
+      {
+        "id": "D:booksum_internal",
+        "label": "BookSum 跨集自查",
+        "size": "train/dev/test"
+      }
+    ],
+    "cells": [
+      {
+        "row": "D:cmu_book_summary",
+        "col": "D:wikiplots",
+        "count": 12810,
+        "denom": 16256,
+        "pct": 78.8,
+        "status": "audited",
+        "severity": "high",
+        "note": "按归一化书名匹配，CMU 与 WikiPlots 高达 78.8% 重合；联合使用时必须按作品归并去重。"
+      },
+      {
+        "row": "D:cmu_book_summary",
+        "col": "B:litvista",
+        "count": 56,
+        "denom": 100,
+        "pct": 56.0,
+        "status": "audited",
+        "severity": "high",
+        "note": "LitVISTA 100 部公版小说中 56 部出现在 CMU 摘要库里；训前必须按作品名全量剔除。"
+      },
+      {
+        "row": "D:cmu_book_summary",
+        "col": "B:narrative_discourse",
+        "count": 64,
+        "denom": 816,
+        "pct": 7.8,
+        "status": "audited",
+        "severity": "medium",
+        "note": "64 部人类电影原著标题与 CMU 图书库重合；用作评测集时需隔离。"
+      },
+      {
+        "row": "D:cmu_book_summary",
+        "col": "D:booksum_internal",
+        "count": null,
+        "denom": null,
+        "pct": null,
+        "status": "pending",
+        "severity": "pending",
+        "note": "CMU 与 BookSum 之间的书名重合尚待补跑核查脚本。"
+      },
+      {
+        "row": "D:wikiplots",
+        "col": "D:wikiplots",
+        "count": null,
+        "denom": null,
+        "pct": null,
+        "status": "self",
+        "severity": "none",
+        "note": "同一语料自身对角项（WikiPlots 内部同时混杂电影、剧集、小说、电子游戏）。"
+      },
+      {
+        "row": "D:wikiplots",
+        "col": "B:litvista",
+        "count": 67,
+        "denom": 100,
+        "pct": 67.0,
+        "status": "audited",
+        "severity": "high",
+        "note": "LitVISTA 100 部小说中 67 部在 WikiPlots 有对应条目；训前必须剔除。"
+      },
+      {
+        "row": "D:wikiplots",
+        "col": "B:narrative_discourse",
+        "count": 272,
+        "denom": 816,
+        "pct": 33.3,
+        "status": "audited",
+        "severity": "high",
+        "note": "三分之一（272 / 816）的 Narrative-Discourse 人类电影梗概与 WikiPlots 标题重合。"
+      },
+      {
+        "row": "D:wikiplots",
+        "col": "D:booksum_internal",
+        "count": null,
+        "denom": null,
+        "pct": null,
+        "status": "pending",
+        "severity": "pending",
+        "note": "WikiPlots 与 BookSum 交叉重合待正式建训练集前补查。"
+      },
+      {
+        "row": "D:booksum",
+        "col": "D:wikiplots",
+        "count": null,
+        "denom": null,
+        "pct": null,
+        "status": "pending",
+        "severity": "pending",
+        "note": "待按归一化书名核查 BookSum 213 本书与 WikiPlots 的交集。"
+      },
+      {
+        "row": "D:booksum",
+        "col": "B:litvista",
+        "count": 37,
+        "denom": 100,
+        "pct": 37.0,
+        "status": "audited",
+        "severity": "high",
+        "note": "按古腾堡书籍编号实测重合 37 部（train 29 / dev 5 / test 3），需作品级剔除。"
+      },
+      {
+        "row": "D:booksum",
+        "col": "B:narrative_discourse",
+        "count": 0,
+        "denom": 213,
+        "pct": 0.0,
+        "status": "pending",
+        "severity": "low",
+        "note": "BookSum 主体为古典文学名著，Narrative-Discourse 为冷门电影梗概；正式冻结前补做脚本确认。"
+      },
+      {
+        "row": "D:booksum",
+        "col": "D:booksum_internal",
+        "count": 3,
+        "denom": 213,
+        "pct": 1.4,
+        "status": "audited",
+        "severity": "medium",
+        "note": "按编号精确交集为 0，但模糊书名查出 3 部莎士比亚戏剧因版本编号不同跨 train/dev/test 重复！"
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "D:booksum",
+      "name": "BookSum",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "partial",
+      "statusZh": "语料已落地",
+      "scale": "12,515 章节行 / 213 本书 (369 MB)",
+      "scaleScore": 82,
+      "license": "BSD-3 / 公版原著",
+      "usage": "单章原文中位数 2,773 词 vs 人工摘要 271 词（约 10:1 压缩比），用于多粒度情节提取与对照。",
+      "caveat": "按编号跨集 0 泄露，但模糊书名查出 3 部莎士比亚戏剧跨 train/dev/test 重复。",
+      "url": "https://github.com/salesforce/booksum"
+    },
+    {
+      "id": "D:cmu_book_summary",
+      "name": "CMU Book Summary",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "linked",
+      "statusZh": "已落地",
+      "scale": "16,559 本英文图书摘要 (41 MB)",
+      "scaleScore": 62,
+      "license": "CC BY-SA 3.0",
+      "usage": "跨题材情节模式统计（科幻奇幻 46.8%，悬疑推理犯罪惊悚 18.8%，22.5% 缺题材标签）。",
+      "caveat": "与 WikiPlots 重合 12,810 部（78.8%），联合使用必须去重。",
+      "url": "https://www.cs.cmu.edu/~dbamman/booksummaries.html"
+    },
+    {
+      "id": "D:wikiplots",
+      "name": "WikiPlots",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "partial",
+      "statusZh": "语料已落地",
+      "scale": "112,936 条作品情节 (223 MB)",
+      "scaleScore": 100,
+      "license": "Wikipedia CC BY-SA",
+      "usage": "大规模跨媒介情节挖掘与结构统计。",
+      "caveat": "混杂影视、剧集、游戏与小说；与 LitVISTA 重 67 部、与 Narrative-Discourse 重 272 部。",
+      "url": "https://github.com/markriedl/WikiPlots"
+    },
+    {
+      "id": "D:pg19",
+      "name": "PG-19",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "planned",
+      "statusZh": "候选待拉取",
+      "scale": "28,752 部完整英文书籍",
+      "scaleScore": 90,
+      "license": "公版书籍（需筛选小说）",
+      "usage": "全书级长篇情节提取候选语料。",
+      "caveat": "需按书名和文本指纹与 BookSum / LitVISTA 隔离防污染。",
+      "url": "https://github.com/google-deepmind/pg19"
+    },
+    {
+      "id": "D:guofeng_webnovel",
+      "name": "GuoFeng Webnovel",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "planned",
+      "statusZh": "需学术审批",
+      "scale": "中英双语现代网络小说章节",
+      "scaleScore": 55,
+      "license": "学术申请表单审批",
+      "usage": "补齐现代网文强钩子、高频反转与跨语言情节切片。",
+      "caveat": "暂未拿到下载授权，待与 Qidian-Webnovel 一并评估。",
+      "url": "https://github.com/longyuewangdcu/GuoFeng-Webnovel"
+    },
+    {
+      "id": "D:imsdb",
+      "name": "IMSDB 电影剧本",
+      "kind": "dataset",
+      "direction": "Data",
+      "status": "planned",
+      "statusZh": "待核实许可",
+      "scale": "电影剧本分场与纯动作对话",
+      "scaleScore": 45,
+      "license": "版权与来源待核实",
+      "usage": "天然带分场与出场人物，候选用于多方冲突场景骨架抽样（H3）。",
+      "caveat": "受限原著只能保留统计与抽取脚本，不可二次分发原文。",
+      "url": ""
+    },
+    {
+      "id": "B:constory_bench",
+      "name": "ConStory-Bench",
+      "kind": "benchmark",
+      "direction": "Evaluation",
+      "status": "partial",
+      "statusZh": "已落 9 模型评测",
+      "scale": "2,000 提示词 + 17,707 篇生成故事 (574 MB)",
+      "scaleScore": 96,
+      "license": "MIT",
+      "usage": "长篇故事 19 类一致性错误跨模型对比与自动检查器盲区审计。",
+      "caveat": "数据卡号称中英双语，实测 0 条纯中文；官方裁判无错误报率约 25% 且 79% 报错集中在表层事实。",
+      "url": "https://huggingface.co/datasets/jayden8888/ConStory-Bench"
+    },
+    {
+      "id": "B:doc_v2",
+      "name": "DOC V2 人工偏好",
+      "kind": "benchmark",
+      "direction": "Evaluation",
+      "status": "partial",
+      "statusZh": "数据与论文已落地",
+      "scale": "7,000 对同前提情节人工对比 (62.4 MB)",
+      "scaleScore": 78,
+      "license": "Apache 2.0",
+      "usage": "附 Q1–Q6 多维评分与中位数 61 词手写理由，是校准自动裁判与人类审美最扎实的数据。",
+      "caveat": "仅英文、基于早期大纲生成系统对比；代码待按需接入。",
+      "url": "https://github.com/facebookresearch/doc-storygen-v2"
+    },
+    {
+      "id": "B:narrative_discourse",
+      "name": "Narrative-Discourse",
+      "kind": "benchmark",
+      "direction": "Evaluation",
+      "status": "partial",
+      "statusZh": "数据与论文已落地",
+      "scale": "1,638 篇配对梗概 + 439 篇专家精标 (8.1 MB)",
+      "scaleScore": 65,
+      "license": "Apache 2.0",
+      "usage": "7 类故事弧线 + 5 个转折点标准真值；正在作为实验 A 的基准锚点检验 2026 新模型。",
+      "caveat": "原配对模型是 2024 早期 GPT-4；与 WikiPlots 重合 272 部。",
+      "url": "https://github.com/PlusLabNLP/Narrative-Discourse"
+    },
+    {
+      "id": "B:litvista",
+      "name": "LitVISTA",
+      "kind": "benchmark",
+      "direction": "Evaluation",
+      "status": "partial",
+      "statusZh": "已落地",
+      "scale": "100 部公版小说 / 7,703 事件锚点 (2.3 MB)",
+      "scaleScore": 50,
+      "license": "MIT",
+      "usage": "专家标注叙事功能（驱动/呼应/暂停）与事件父子依赖边，用于检验长距离结构理解。",
+      "caveat": "test 集有 1 篇空标注文件；与三大语料库重合 37–67 部，必须剔除隔离。",
+      "url": "https://huggingface.co/datasets/VivldArc/VISTA"
+    },
+    {
+      "id": "B:lot",
+      "name": "LOT 中文故事基准",
+      "kind": "benchmark",
+      "direction": "Evaluation",
+      "status": "planned",
+      "statusZh": "待接入",
+      "scale": "中文情节补全、事件顺序与大纲引导生成",
+      "scaleScore": 40,
+      "license": "开源（待核查版本）",
+      "usage": "弥补 ConStory-Bench 实际无中文故事的缺口。",
+      "caveat": "尚未下载验证数据格式与最新基线。",
+      "url": "https://github.com/thu-coai/LOT-LongLM"
+    }
+  ],
+  "papers": [
+    {
+      "id": "P:plotter",
+      "title": "Planning beyond text: Graph-based reasoning for complex narrative generation",
+      "authorYear": "Gu et al. (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "已占先：纯推理期「事件图 + 人物图 + 多裁判循环审图写剧本」",
+      "summaryZh": "ACL Findings 2026 · 双图（事件图+人物图）多智能体审图规划，仅测 50 个前提，无改稿或模型训练。",
+      "url": "https://aclanthology.org/2026.findings-acl.1874/"
+    },
+    {
+      "id": "P:doc_v2",
+      "title": "DOC: Improving long story coherence with detailed outline control",
+      "authorYear": "Yang et al. (2023)",
+      "year": 2023,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "ACL 2023 · 3 层树状大纲控制 + 350M 控制器，公开了 7,000 对高质量人工偏好标注（已落地）。",
+      "url": "http://arxiv.org/abs/2212.10077"
+    },
+    {
+      "id": "P:e2eplot",
+      "title": "End-to-end story plot generator",
+      "authorYear": "Zhu et al. (2023)",
+      "year": 2023,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2023 · 用 Llama2 合成大纲 SFT + RLHF 提速大纲生成，但没用人类真实小说。",
+      "url": "http://arxiv.org/abs/2310.08796"
+    },
+    {
+      "id": "P:roleplot",
+      "title": "RolePlot: A systematic framework for evaluating and enhancing the plot-progression capabilities of role-playing agents",
+      "authorYear": "Zhang et al. (2025)",
+      "year": 2025,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "ACL 2025 · 角色扮演中用隐空间检测「何时推进剧情」，不管因果逻辑与全局冲突。",
+      "url": "https://aclanthology.org/2025.acl-long.603/"
+    },
+    {
+      "id": "P:plottwist",
+      "title": "PlotTwist: A creative plot generation framework with small language models",
+      "authorYear": "Thorat et al. (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "已占先：维基电影情节 + 离线大模型打分 + DPO 训小模型写英文梗概",
+      "summaryZh": "LUHME 2026 · 5k 维基电影情节 + Qwen3 DPO，完全缺专家人工评测，只做英文梗概。",
+      "url": "https://aclanthology.org/2026.luhme-1.13/"
+    },
+    {
+      "id": "P:polaris",
+      "title": "POLARIS: Guiding small models to write long stories",
+      "authorYear": "Rajendhran et al. (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "已占先：付费短篇 + 18 维评分卡 GRPO 端到端训 9B 写长故事",
+      "summaryZh": "EMNLP 2026 · 4×A100 跑 48h 训 9B 写长文，原短篇语料因版权完全不能公开且情节文笔混在一起。",
+      "url": "https://aclanthology.org/2026.emnlp-main.627/"
+    },
+    {
+      "id": "P:narrix",
+      "title": "Narrix: Remixing narrative strategies from examples for story writing",
+      "authorYear": "Zhang et al. (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "CHI 2026 · 从范文抽局部叙事策略拖拽重混，作者承认缺跨章节全局协调与冲突解决。",
+      "url": "http://arxiv.org/abs/2604.07643"
+    },
+    {
+      "id": "P:narrative_state_tracking",
+      "title": "Scaling long-form story generation via narrative state tracking",
+      "authorYear": "Wan & Chen (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": true,
+      "crowdedWarning": "已占先：固定大纲 + 每章增量维护人物/事件/伏笔状态表降 ConStory 矛盾率",
+      "summaryZh": "arXiv 2026 · 10K–100K 词状态追踪，附录亲测指出 ConStory 裁判无错误报率高达 25%。",
+      "url": "http://arxiv.org/abs/2609.35759"
+    },
+    {
+      "id": "P:storylens",
+      "title": "StoryLens: Preference-aligned story rewriting via context-aware narrative enrichment",
+      "authorYear": "Cui et al. (2026)",
+      "year": 2026,
+      "group": "核心情节规划、生成与状态追踪",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "EMNLP Findings 2026 · 偏好对齐的故事改写与语境叙事丰富。",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1781/"
+    },
+    {
+      "id": "P:tian2024_human_level_narratives",
+      "title": "Are large language models capable of generating human-level narratives?",
+      "authorYear": "Tian et al. (2024)",
+      "year": 2024,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "EMNLP 2024 · 诊断早期 GPT-4 故事弧塌缩与高潮提前，公开 1,638 篇配对电影梗概（已落地）。",
+      "url": "https://aclanthology.org/2024.emnlp-main.978"
+    },
+    {
+      "id": "P:narrative_flattening",
+      "title": "Narrative flattening: How post-training compresses thematic, affective, and stylistic variation in LLM fiction",
+      "authorYear": "Li et al. (2026)",
+      "year": 2026,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": true,
+      "crowdedWarning": "",
+      "summaryZh": "EMNLP 2026 · 追踪 Base→SFT→DPO→RLVR 逐步压扁主题/情感/风格，纯诊断未测情节结构且无解法。",
+      "url": "https://aclanthology.org/2026.emnlp-main.2433/"
+    },
+    {
+      "id": "P:interpretable_narrative_mechanisms",
+      "title": "Language models have interpretable narrative mechanisms",
+      "authorYear": "Liu et al. (2026)",
+      "year": 2026,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2026 · 语言模型内部可解释叙事机制分析。",
+      "url": "http://arxiv.org/abs/2610.12989"
+    },
+    {
+      "id": "P:genie",
+      "title": "GENIE: A fine-grained measure for novelty",
+      "authorYear": "Namuduri et al. (2026)",
+      "year": 2026,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2026 · 细粒度叙事新颖性（novelty）评测指标。",
+      "url": "http://arxiv.org/abs/2606.12790"
+    },
+    {
+      "id": "P:matlin2025_llm_suspense",
+      "title": "Do language models agree with human perceptions of suspense in stories?",
+      "authorYear": "Matlin et al. (2025)",
+      "year": 2025,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2025 · 大模型与人类对故事悬念感知的一致性研究。",
+      "url": "http://arxiv.org/abs/2508.15794"
+    },
+    {
+      "id": "P:wilmot2020_suspense_uncertainty",
+      "title": "Modelling suspense in short stories as uncertainty reduction over neural representation",
+      "authorYear": "Wilmot & Keller (2020)",
+      "year": 2020,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "ACL 2020 · 以不确定性降低建模短篇小说悬念的经典方法。",
+      "url": "https://www.aclweb.org/anthology/2020.acl-main.161"
+    },
+    {
+      "id": "P:readerscope",
+      "title": "ReaderScope: From offline reader-response calibration to online controlled story generation",
+      "authorYear": "Zhang & Pan",
+      "year": null,
+      "group": "叙事机理、能力诊断与评测指标",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "读者反馈校准与在线受控故事生成。",
+      "url": ""
+    },
+    {
+      "id": "P:qidian_webnovel",
+      "title": "Qidian-webnovel corpus: A dataset of Chinese web novels with multilingual reader response",
+      "authorYear": "Yu et al. (2025)",
+      "year": 2025,
+      "group": "网文语料、偏好对齐与用户模拟",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "JOHD 2025 · 中文起点网文与多语言读者反馈语料介绍。",
+      "url": "http://openhumanitiesdata.metajnl.com/articles/10.5334/johd.368/"
+    },
+    {
+      "id": "P:rushes",
+      "title": "Rushes: A human preference dataset for pluralistic alignment",
+      "authorYear": "Xu et al. (2026)",
+      "year": 2026,
+      "group": "网文语料、偏好对齐与用户模拟",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2026 · 多元对齐人类偏好数据集。",
+      "url": "http://arxiv.org/abs/2607.20767"
+    },
+    {
+      "id": "P:wang2024_personalized_alignment",
+      "title": "Learning personalized alignment for evaluating open-ended text generation",
+      "authorYear": "Wang et al. (2024)",
+      "year": 2024,
+      "group": "网文语料、偏好对齐与用户模拟",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2024 · 开放式文本生成的个性化对齐评测。",
+      "url": "http://arxiv.org/abs/2310.03304"
+    },
+    {
+      "id": "P:cupid",
+      "title": "CUPID: Evaluating personalized and contextualized alignment of LLMs from interactions",
+      "authorYear": "Kim et al. (2025)",
+      "year": 2025,
+      "group": "网文语料、偏好对齐与用户模拟",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2025 · 交互式个性化与语境对齐评测基准。",
+      "url": "http://arxiv.org/abs/2508.01674"
+    },
+    {
+      "id": "P:knowsim",
+      "title": "KnowSim: Evaluating information calibration in LLM assistants with user simulators that learn",
+      "authorYear": "Lee et al. (2026)",
+      "year": 2026,
+      "group": "网文语料、偏好对齐与用户模拟",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2026 · 基于可学习用户模拟器的信息校准评测。",
+      "url": "http://arxiv.org/abs/2608.17150"
+    },
+    {
+      "id": "P:ganguly_text_aesthetics",
+      "title": "Automatic prediction of text aesthetics and interestingness",
+      "authorYear": "Ganguly et al.",
+      "year": null,
+      "group": "审美情绪、趣味性与情感词典基础",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "文本美感与趣味性自动预测基础研究。",
+      "url": ""
+    },
+    {
+      "id": "P:po_emo",
+      "title": "PO-EMO: Conceptualization, annotation, and modeling of aesthetic emotions in german and English poetry",
+      "authorYear": "Haider et al. (2020)",
+      "year": 2020,
+      "group": "审美情绪、趣味性与情感词典基础",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "LREC 2020 · 德英诗歌审美情绪标注语料。",
+      "url": "https://aclanthology.org/2020.lrec-1.205/"
+    },
+    {
+      "id": "P:nrc_vad_v2",
+      "title": "NRC VAD lexicon v2: Norms for valence, arousal, and dominance for over 55k English terms",
+      "authorYear": "Mohammad (2025)",
+      "year": 2025,
+      "group": "审美情绪、趣味性与情感词典基础",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "arXiv 2025 · 55k+ 英文词项效价/唤醒/支配度词典 v2。",
+      "url": "http://arxiv.org/abs/2503.23547"
+    },
+    {
+      "id": "P:nrc_vad_v1",
+      "title": "Obtaining reliable human ratings of valence, arousal, and dominance for 20,000 English words",
+      "authorYear": "Mohammad (2018)",
+      "year": 2018,
+      "group": "审美情绪、趣味性与情感词典基础",
+      "deepRead": false,
+      "crowdedWarning": "",
+      "summaryZh": "ACL 2018 · 20k 英文词项 VAD 情感词典基础版。",
+      "url": "https://aclanthology.org/P18-1017/"
+    }
+  ],
+  "researchGaps": [
+    {
+      "id": "GAP-1",
+      "title": "自动评测的“维度盲区 + 高误报噪音”",
+      "evidence": "ConStory 79% 报错是表层事实且无错段误报达 25%；DOC V2 读者 60.8% 看人物动机情感，仅 19.9% 看逻辑漏洞。",
+      "linkedRoute": "路线 B"
+    },
+    {
+      "id": "GAP-2",
+      "title": "后训练对“深层情节结构”的压扁与合规解耦修复",
+      "evidence": "Narrative Flattening 只测了词向量和情感表面，没测故事弧与高潮结构也没给解法；现有训练工作多依赖合成数据或不可公开的付费短篇。",
+      "linkedRoute": "路线 A / B"
+    },
+    {
+      "id": "GAP-3",
+      "title": "已有长文“局部改稿”时的跨段级联冲突（待真实语料验真）",
+      "evidence": "PLOTTER 只做从零生成，NSTAgent 冻结大纲只顺着写，Narrix 承认局部重混缺全局协调；但真实小说里的发生频率尚未实测。",
+      "linkedRoute": "路线 C"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-01",
+      "type": "verified_pitfall",
+      "typeZh": "已踩实数据坑",
+      "severity": "high",
+      "title": "ConStory-Bench 标称中英双语，实测 0 条纯中文故事",
+      "detail": "官网数据卡标注含 en/zh，但检查全部 2,000 行发现仅 12 条标为 zh，且抽查 id=1978/1981/1982 正文全是英文（只是借用了中文角色名）。",
+      "impact": "不能拿它当中文长故事基准；后续如需中文评测必须另接 LOT 或网文语料。",
+      "source": "constory_9models_audit.md §1",
+      "status": "mitigated"
+    },
+    {
+      "id": "ISS-02",
+      "type": "verified_pitfall",
+      "typeZh": "已踩实评测坑",
+      "severity": "high",
+      "title": "ConStory-Checker 误把生活背景当“废弃伏笔”且错类归因",
+      "detail": "人工抽查原文发现：Claude-4.5 (id=20) 描写维修工心里想着明天的日程被误判为废弃伏笔；抽查 4 条因果报错有 3 条其实是数字打架；NSTAgent 附录也实测无错段误报率高达 25%。",
+      "impact": "直接拿 ConStory 自动报错分数下结论会严重失真，必须做原子化去偏核查或人工抽检。",
+      "source": "constory_9models_audit.md §4 + P:narrative_state_tracking",
+      "status": "open"
+    },
+    {
+      "id": "ISS-03",
+      "type": "verified_pitfall",
+      "typeZh": "已踩实裁判偏差",
+      "severity": "high",
+      "title": "实验 A 便宜自动裁判在 7 类故事弧上显著偏向“正能量圆满”",
+      "detail": "在 30 条平衡样本校准里，deepseek-v4-flash 把 19/30 篇判成了 Cinderella（精确匹配 23.3%，容忍近邻软匹配 70.0%）；gpt-5-mini 把 16/30 篇判成 Man in Hole（精确匹配 23.3%，软匹配 60.0%），两者都容易漏判悲剧结局。",
+      "impact": "直接用这两个单步零样本裁判跑实验 A 会系统性低估悲剧比例；需改进分解式评分 Prompt、换更强裁判或结合规则推导+人工抽检。",
+      "source": "resources/exp_a_runs/calib_*.jsonl",
+      "status": "open"
+    },
+    {
+      "id": "ISS-04",
+      "type": "verified_pitfall",
+      "typeZh": "已踩实污染风险",
+      "severity": "medium",
+      "title": "BookSum 表面按编号 0 泄露，模糊书名查出 3 部莎剧跨集重复",
+      "detail": "虽按 Gutenberg 编号检查 train/dev/test 交集为 0，但同一部莎士比亚戏剧有不同版本编号，导致跨集出现；另外 CMU 与 WikiPlots 高达 78.8% 重合。",
+      "impact": "所有训练数据正式切分前必须按“归一化书名 + 作者”做作品级合并去重。",
+      "source": "link.md §4",
+      "status": "mitigated"
+    },
+    {
+      "id": "ISS-05",
+      "type": "open_question",
+      "typeZh": "待实测疑问",
+      "severity": "medium",
+      "title": "GPT-5 等新模型表层硬伤极少，但情节本身“好不好看”还没测",
+      "detail": "ConStory-Bench 显示 GPT-5-Reasoning 写 9,272 词仅 0.11 错/万词，但它是否依然故事弧扎堆、高潮提前、人物动机单薄，目前尚无任何实测证据。",
+      "impact": "实验 A 与 DOC V2 口径的现代模型评测将直接回答这个问题。",
+      "source": "constory_9models_audit.md §5",
+      "status": "open"
+    },
+    {
+      "id": "ISS-06",
+      "type": "open_question",
+      "typeZh": "待实测疑问",
+      "severity": "medium",
+      "title": "“人物提前知道不该知道的秘密”在真实长文里为何 0 检出？",
+      "detail": "17,707 篇故事里 5 条知识报错全都是职业/年代穿帮，0 条是信息差穿帮。究竟是自由写故事少有秘密博弈，还是自动检查器根本看不懂？",
+      "impact": "需要人工抽读长故事正文或构造多方秘密冲突切片验证。",
+      "source": "constory_9models_audit.md §4–5",
+      "status": "open"
+    },
+    {
+      "id": "RSK-01",
+      "type": "risk_plan",
+      "typeZh": "投稿风险预案",
+      "severity": "medium",
+      "title": "33 天窗口下训练或人工评测时间吃紧",
+      "detail": "若 12/14 Gate 1B 发现重训练无法按时收敛，果断切 7B–14B 轻量微调、免训练框架或诊断评测路线；若放量不足则收缩为 ACL 4 页 Short Paper 或顺延 ARR 3 月周期。",
+      "impact": "守住发表质量底线，绝不强投半成品。",
+      "source": "PLAN.md §6",
+      "status": "watching"
+    },
+    {
+      "id": "RSK-02",
+      "type": "risk_plan",
+      "typeZh": "投稿合规红线",
+      "severity": "high",
+      "title": "ACL 2027 双盲匿名与 ARR 行政截止防 Desk Reject",
+      "detail": "12/28 核查全员 OpenReview/ORCID 与审稿人资格；公开网页与代码仓库在送审前须开启双盲脱敏，绝不暴露作者实名、本地绝对路径或受限原著文本。",
+      "impact": "防止因行政流程或双盲泄密导致直接拒稿。",
+      "source": "PLAN.md §5–6 + Agent.md §5",
+      "status": "watching"
+    }
+  ],
+  "notes": [
+    {
+      "id": "NOTE-01",
+      "date": "2026-12-02",
+      "badge": "verified",
+      "badgeZh": "已实测发现",
+      "category": "评测与审美",
+      "title": "真实读者判好情节时，逻辑漏洞只占两成，人物牵挂才是六成大头",
+      "summary": "统计 DOC V2 的 7,000 条人类手写理由发现：60.8% 提到人物塑造、动机与情感共鸣，36.0% 看结局是否收住，30.7% 看悬念反转，29.1% 看冲突对抗，而提到逻辑漏洞的仅 19.9%。",
+      "body": "这个数字对选题方向非常关键：目前 2025–2026 很多长故事工作（包括 ConStory-Bench、NSTAgent）都在猛卷“数字别写错、人名别写串”，但真实读者打分时，只要基本自洽，决定故事好不好看的首要因素其实是人物动机立不立得住、有没有让人牵挂的冲突和像样的收尾。把“逻辑没漏洞”当成“情节写得好”，会严重跑偏。",
+      "tags": [
+        "DOC V2",
+        "读者偏好",
+        "研究空白 1"
+      ],
+      "sensitive": false
+    },
+    {
+      "id": "NOTE-02",
+      "date": "2026-12-02",
+      "badge": "verified",
+      "badgeZh": "已实测发现",
+      "category": "叙事节奏",
+      "title": "早期 GPT 的典型“拖尾巴”病：高潮提前 11.6%，最后四分之一在喊大团圆口号",
+      "summary": "在 Narrative-Discourse 439 篇专家标注里，人类把核心高潮压在全文 89.2%，GPT 在 77.6% 就演完了，而且 81.4% 都走向正向圆满。",
+      "body": "相比人类分散在 7 种走向里（悲剧占 28.2%，信息熵 2.541 bits），早期 GPT 有一半以上（51.1%）都钻进了“先掉坑里再爬出来（Man in Hole）”这一条安全模板里。下一步实验 A 最让人好奇的是：两年后的 2026 新一代推理模型（GPT-5、DeepSeek-V4、Qwen3.8）有没有治好这种后训练带来的“安全套路化”？",
+      "tags": [
+        "Narrative-Discourse",
+        "转折点",
+        "实验 A"
+      ],
+      "sensitive": false
+    },
+    {
+      "id": "NOTE-03",
+      "date": "2026-12-02",
+      "badge": "verified",
+      "badgeZh": "已实测线索",
+      "category": "实验方法",
+      "title": "实验 A 校准踩出来的宝贵教训：便宜裁判直接七分类不靠谱，但标转折点很准",
+      "summary": "刚跑完的 30 条校准里，deepseek-v4-flash 标 5 个转折点平均误差仅 7.71%（gpt-5-mini 为 10.95%），但两者的七类故事弧直接精确匹配都只有 23.3%（容忍近邻软匹配 70.0% vs 60.0%）。",
+      "body": "仔细翻看 60 条返回理由就能看出门道：两个便宜模型不是看不懂剧情，而是对“Man in Hole / Cinderella / Rags to Riches”的边界和悲剧门槛理解得太宽容，老把主角经历苦难或没彻底惨死的悲剧也归成正向恢复。好消息是它们的转折点定位（尤其 tp4/tp5）已经相当贴近专家标注；接下来可以通过“拆成客观二元特征 + 更强裁判 / 规则推导 + 人工抽验”来修准弧线评测器。",
+      "tags": [
+        "实验 A",
+        "裁判校准",
+        "方法改进"
+      ],
+      "sensitive": true
+    },
+    {
+      "id": "NOTE-04",
+      "date": "2026-12-02",
+      "badge": "verified",
+      "badgeZh": "文献定位",
+      "category": "防撞车策略",
+      "title": "避开 2026 年已挤满的 4 条旧道，瞄准 3 块真正还没人做透的空白",
+      "summary": "精读 10 篇 2023–2026 核心论文后，纯多裁判画图（PLOTTER）、电影梗概 DPO（PlotTwist）、长文状态表（NSTAgent）、付费短篇 GRPO（POLARIS）均已有人先发。",
+      "body": "结合我们的真实数据体检，目前最有差异化、也不容易撞车的三块空白是：① 现有自动裁判的维度盲区与 25% 高误报纠偏；② 后训练对“深层情节结构（而非表层词向量）”的压扁效应与公开合规数据解耦修复；③ 已有长剧情局部改稿时的全局冲突协调（但第三块必须先过 Week 2 真实语料普遍性检验）。",
+      "tags": [
+        "文献综述",
+        "防撞车",
+        "ACL 2027"
+      ],
+      "sensitive": true
+    },
+    {
+      "id": "NOTE-05",
+      "date": "2026-12-01",
+      "badge": "hypothesis",
+      "badgeZh": "单案例灵感 · 待检验",
+      "category": "叙事理论",
+      "title": "从《荒凉山庄》看“情节”与“梗概”的本质分界",
+      "summary": "情节回答的不是“发生了什么”，而是“这件事为什么引发那件事，以及作者为什么要按这个顺序讲给你听”。",
+      "body": "在先导 19 轮对话里，把《荒凉山庄》按时间线平铺成词条只是“故事梗概”；真正构成“情节”的是扫街童乔身上的瘟疫如何把贵族秘密和荒凉山庄咬合在一起、克鲁克自燃如何埋下遗嘱收尾、双重视角如何制造角色与读者之间的信息差。由此派生出的「世界前提 + 意图/认知账本 + 话语投影」三层形式化工具箱，将在 H4 和 H3 中接受真实跨体裁小说的严格检验。",
+      "tags": [
+        "荒凉山庄",
+        "情节定义",
+        "先导理论"
+      ],
+      "sensitive": false
+    }
+  ]
+}

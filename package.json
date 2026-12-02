@@ -1,0 +1,28 @@
+{
+  "name": "plot-intelligence-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "python3 scripts/sync_research_data.py",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:pages": "python3 scripts/sync_research_data.py && tsc -b && vite build",
+    "deploy": "bash scripts/deploy_gh_pages.sh",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
