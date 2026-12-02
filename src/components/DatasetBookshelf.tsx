@@ -69,26 +69,30 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
     return () => window.removeEventListener('keydown', onKey);
   }, [openBook, openIndex, shelfBooks]);
 
-  // Spine styling inspired directly by the wooden-frame Worldbook Observatory shelf
+  // 3D Liquid-Glass & Lacquered Hardcover Spine Styling
   const getSpineStyle = (book: DatasetItem, idx: number) => {
     const isPlanned = book.status === 'planned';
     const isBench = book.kind === 'benchmark';
 
-    // Green for landed corpora, warm ochre/terracotta for landed benchmarks, calm steel blue for pending
-    let fill = '#58935d';
-    let band = 'rgba(255,255,255,0.45)';
+    // Jewel-toned translucent lacquer for landed corpora/benchmarks, frosted crystal sapphire for planned
+    let fill = '#3e7f5a';
+    let glow = 'rgba(62, 127, 90, 0.34)';
+    let band = 'rgba(255, 255, 255, 0.52)';
     if (!isPlanned && isBench) {
-      fill = idx % 2 === 0 ? '#bd7c24' : '#c0533c';
+      fill = idx % 2 === 0 ? '#b87620' : '#be4d3a';
+      glow = idx % 2 === 0 ? 'rgba(184, 118, 32, 0.34)' : 'rgba(190, 77, 58, 0.34)';
     } else if (isPlanned) {
-      fill = '#4f8bb8';
+      fill = 'rgba(66, 130, 180, 0.44)';
+      glow = 'rgba(79, 148, 198, 0.28)';
+      band = 'rgba(255, 255, 255, 0.62)';
     } else if (idx % 2 === 1) {
-      fill = '#4c8451';
+      fill = '#2e6f56';
+      glow = 'rgba(46, 111, 86, 0.34)';
     }
 
     const width = Math.round(52 + (book.scaleScore / 100) * 32); // 52px..84px crisp hardcover widths
-    const heights = [142, 132, 148, 136, 146, 132, 140, 136, 128, 140, 134];
+    const heights = [146, 134, 152, 138, 148, 134, 142, 138, 130, 142, 136];
     const height = heights[idx % heights.length];
-    // Give the last landed book a subtle natural lean just like the reference shelf!
     const leanDeg = idx === landedCorpora.length + landedBenchmarks.length - 1 ? 5.2 : 0;
 
     // Clean single-line vertical spine title so no CJK character wraps into a 2nd column
@@ -106,7 +110,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
       'B:lot': 'LOT 中文',
     };
 
-    return { fill, band, width, height, leanDeg, isPlanned, spineTitle: spineTitles[book.id] || book.name };
+    return { fill, glow, band, width, height, leanDeg, isPlanned, spineTitle: spineTitles[book.id] || book.name };
   };
 
   // Top 7 books for the Stacked Book-Pile Bar Chart
@@ -200,23 +204,23 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         )}
       </div>
 
-      {/* 1. Warm Oak-Framed Wooden Bookshelf Cabinet */}
-      <div className="space-y-2.5">
-        <div
-          className="rounded-xl p-1.5 sm:p-2 overflow-x-auto editorial-scroll"
-          style={{
-            background: 'linear-gradient(180deg, #c69a6b 0%, #a97c4e 100%)',
-            boxShadow: 'inset 0 1px 0 rgba(255,245,230,0.45), 0 8px 24px -10px rgba(40, 28, 16, 0.28)',
-          }}
-        >
+      {/* 1. 3D Translucent Liquid-Glass Architectural Showcase Bookshelf */}
+      <div className="space-y-3">
+        <div className="glass-shelf-vitrine overflow-x-auto editorial-scroll px-3 sm:px-5 pt-7 pb-5">
+          {/* Overhead Subtle Studio Gallery Cove-Light Highlight */}
           <div
-            className="rounded-[7px] pt-5 pb-0 px-4 sm:px-6 min-w-full w-max relative"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[72%] h-[2px] rounded-full"
             style={{
-              backgroundColor: 'var(--surface)',
-              boxShadow: 'inset 0 4px 12px rgba(45, 32, 18, 0.08), inset 0 -6px 10px rgba(45, 32, 18, 0.08)',
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.95) 35%, rgba(255,255,255,0.95) 65%, transparent 100%)',
+              boxShadow: '0 2px 18px 4px rgba(255, 255, 255, 0.52)',
             }}
-          >
-            <div className="flex items-end justify-center gap-1.5 sm:gap-2 pb-0.5">
+          />
+
+          <div className="min-w-full w-max mx-auto relative">
+            {/* Standing 3D Cylindrical Volumes Row */}
+            <div className="relative z-10 flex items-end justify-center gap-2 sm:gap-2.5 px-4 sm:px-8">
               {shelfBooks.map((book, idx) => {
                 const st = getSpineStyle(book, idx);
                 const isHover = hoveredId === book.id;
@@ -231,82 +235,131 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                 return (
                   <React.Fragment key={book.id}>
                     {showGroupDivider && (
-                      <div
-                        aria-hidden="true"
-                        className="w-[4px] h-[112px] mx-2 sm:mx-3 rounded-t-sm shrink-0 opacity-75"
-                        style={{
-                          background: 'linear-gradient(180deg, #cda377 0%, #a5774b 100%)',
-                          boxShadow: 'inset 1px 0 0 rgba(255,245,230,0.4), 1px 0 3px rgba(45,32,18,0.16)',
-                        }}
-                      />
+                      <div className="relative mx-2 sm:mx-3.5 shrink-0 flex flex-col items-center">
+                        <div aria-hidden="true" className="glass-bookend" />
+                        {/* Subtle crystal base reflection */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -bottom-2.5 w-4 h-2 rounded-full blur-[2px] opacity-40"
+                          style={{ background: 'rgba(180, 220, 232, 0.7)' }}
+                        />
+                      </div>
                     )}
-                    <button
-                      type="button"
-                      onClick={() => setOpenBookId(book.id)}
-                      onMouseEnter={() => setHoveredId(book.id)}
-                      onMouseLeave={() => setHoveredId((prev) => (prev === book.id ? null : prev))}
-                      className="relative flex flex-col justify-between items-center rounded-t-[4px] rounded-b-[1px] cursor-pointer select-none shrink-0"
-                      style={{
-                        width: `${st.width}px`,
-                        height: `${st.height}px`,
-                        marginRight: st.leanDeg ? '14px' : undefined,
-                        backgroundColor: st.fill,
-                        backgroundImage:
-                          'linear-gradient(90deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.05) 14%, rgba(0,0,0,0) 82%, rgba(0,0,0,0.22) 100%)',
-                        border: '1px solid rgba(20, 16, 12, 0.16)',
-                        borderBottom: 'none',
-                        opacity: dimmed ? 0.28 : 1,
-                        color: '#FFFDF8',
-                        transform: isHover
-                          ? `translateY(-10px) rotate(${st.leanDeg ? st.leanDeg - 2 : -1.5}deg)`
-                          : `rotate(${st.leanDeg}deg)`,
-                        transformOrigin: 'bottom center',
-                        boxShadow: isHover
-                          ? '0 12px 22px -6px rgba(24, 30, 38, 0.36)'
-                          : '1px 0 2px rgba(24, 20, 14, 0.16)',
-                        transition: 'transform 180ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms, box-shadow 180ms',
-                        padding: '8px 4px 7px',
-                      }}
-                      aria-label={`翻开 ${book.name}（${book.statusZh}）`}
+
+                    <div
+                      className="relative shrink-0 flex flex-col items-center"
+                      style={{ marginRight: st.leanDeg ? '16px' : undefined }}
                     >
-                      {/* Top paper edge reveal on hover */}
+                      <button
+                        type="button"
+                        onClick={() => setOpenBookId(book.id)}
+                        onMouseEnter={() => setHoveredId(book.id)}
+                        onMouseLeave={() => setHoveredId((prev) => (prev === book.id ? null : prev))}
+                        className="relative flex flex-col justify-between items-center rounded-t-[6px] rounded-b-[2px] cursor-pointer select-none"
+                        style={{
+                          width: `${st.width}px`,
+                          height: `${st.height}px`,
+                          backgroundColor: st.fill,
+                          backdropFilter: st.isPlanned ? 'blur(12px) saturate(165%)' : undefined,
+                          WebkitBackdropFilter: st.isPlanned ? 'blur(12px) saturate(165%)' : undefined,
+                          // Multi-stop cylindrical spine curvature + vertical hinge grooves + diagonal liquid-glass sheen
+                          backgroundImage: st.isPlanned
+                            ? 'linear-gradient(90deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.16) 13%, rgba(16,42,64,0.10) 16%, rgba(255,255,255,0.08) 46%, rgba(12,32,52,0.18) 88%, rgba(12,28,44,0.34) 100%), linear-gradient(150deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.04) 44%, transparent 62%)'
+                            : 'linear-gradient(90deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.10) 11%, rgba(0,0,0,0.22) 14%, rgba(255,255,255,0.14) 17%, rgba(255,255,255,0.04) 50%, rgba(0,0,0,0.16) 84%, rgba(0,0,0,0.34) 100%), linear-gradient(148deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 42%, transparent 60%)',
+                          border: st.isPlanned
+                            ? '1px solid rgba(255, 255, 255, 0.72)'
+                            : '1px solid rgba(255, 255, 255, 0.28)',
+                          borderBottom: 'none',
+                          opacity: dimmed ? 0.24 : 1,
+                          color: '#FFFDF8',
+                          transform: isHover
+                            ? `translateY(-14px) scale(1.035) rotate(${st.leanDeg ? st.leanDeg - 2 : -1.4}deg)`
+                            : `translateY(0) scale(1) rotate(${st.leanDeg}deg)`,
+                          transformOrigin: 'bottom center',
+                          boxShadow: isHover
+                            ? `inset 0 1.5px 1px rgba(255,255,255,0.68), 8px 18px 28px -8px rgba(14, 28, 40, 0.42), 0 0 0 1px rgba(255,255,255,0.42)`
+                            : st.isPlanned
+                              ? 'inset 0 1px 1px rgba(255,255,255,0.72), 4px 6px 14px -4px rgba(16, 36, 52, 0.22)'
+                              : 'inset 0 1px 1px rgba(255,255,255,0.42), 5px 7px 14px -4px rgba(14, 24, 34, 0.30)',
+                          transition:
+                            'transform 240ms cubic-bezier(0.22, 1.18, 0.36, 1), opacity 180ms ease, box-shadow 220ms ease',
+                          padding: '10px 4px 8px',
+                        }}
+                        aria-label={`查看 ${book.name}（${book.statusZh}）`}
+                      >
+                        {/* Permanent 3D Top Paper-Block / Crystal Bevel Cap */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-[6px] left-[2px] right-[2px] h-[6px] rounded-t-[4px] transition-all duration-200"
+                          style={{
+                            background: st.isPlanned
+                              ? 'linear-gradient(180deg, rgba(232,248,255,0.88) 0%, rgba(168,214,238,0.58) 100%)'
+                              : 'linear-gradient(180deg, #faf5ea 0%, #e7decb 65%, #d6cab4 100%)',
+                            border: st.isPlanned
+                              ? '1px solid rgba(255,255,255,0.82)'
+                              : '1px solid rgba(120, 102, 78, 0.24)',
+                            borderBottom: 'none',
+                            transform: isHover ? 'scaleY(1.25) translateY(-1px)' : 'scaleY(1)',
+                            transformOrigin: 'bottom center',
+                          }}
+                        />
+
+                        {/* Top embossed foil / etched glass double bands */}
+                        <div className="w-[74%] space-y-[2.5px]">
+                          <div className="h-[1.5px] rounded-full" style={{ backgroundColor: st.band }} />
+                          <div className="h-[1px] rounded-full opacity-70" style={{ backgroundColor: st.band }} />
+                        </div>
+
+                        {/* Vertical Spine Title (single crisp line) */}
+                        <div className="flex-1 flex items-center justify-center overflow-hidden py-1">
+                          <span
+                            className="text-[10.5px] font-semibold tracking-wide leading-none whitespace-nowrap"
+                            style={{
+                              writingMode: 'vertical-rl',
+                              textOrientation: 'mixed',
+                              textShadow: st.isPlanned
+                                ? '0 1px 3px rgba(12, 34, 54, 0.45)'
+                                : '0 1px 2px rgba(0, 0, 0, 0.30)',
+                            }}
+                          >
+                            {st.spineTitle}
+                          </span>
+                        </div>
+
+                        {/* Bottom foil band */}
+                        <div className="w-[74%] h-[1.5px] rounded-full" style={{ backgroundColor: st.band }} />
+                      </button>
+
+                      {/* Grounded Contact Shadow + Soft Colored Gloss Reflection on the Frosted Glass Deck */}
                       <span
                         aria-hidden="true"
-                        className="absolute -top-[4px] left-[2px] right-[2px] h-[4px] rounded-t-[2px] transition-opacity"
-                        style={{ backgroundColor: '#f8f4ea', opacity: isHover ? 1 : 0 }}
+                        className="pointer-events-none absolute -bottom-[15px] left-[2px] right-[2px] h-[14px] rounded-b-md transition-all duration-200"
+                        style={{
+                          background: `linear-gradient(180deg, ${st.glow} 0%, transparent 100%)`,
+                          filter: isHover ? 'blur(5px)' : 'blur(2.5px)',
+                          opacity: dimmed ? 0.08 : isHover ? 0.28 : 0.68,
+                          transform: isHover ? 'scaleX(0.86)' : 'scaleX(1)',
+                        }}
                       />
-
-                      {/* Authentic top double foil stripes */}
-                      <div className="w-[78%] space-y-[2.5px]">
-                        <div className="h-[1.5px] rounded-full" style={{ backgroundColor: st.band }} />
-                        <div className="h-[1px] rounded-full opacity-75" style={{ backgroundColor: st.band }} />
-                      </div>
-
-                      {/* Vertical Spine Title (single crisp line) */}
-                      <div className="flex-1 flex items-center justify-center overflow-hidden py-1">
-                        <span
-                          className="text-[10.5px] font-semibold tracking-wide leading-none whitespace-nowrap"
-                          style={{
-                            writingMode: 'vertical-rl',
-                            textOrientation: 'mixed',
-                            textShadow: '0 1px 2px rgba(0,0,0,0.24)',
-                          }}
-                        >
-                          {st.spineTitle}
-                        </span>
-                      </div>
-
-                      {/* Bottom foil stripe */}
-                      <div className="w-[78%] h-[1.5px] rounded-full" style={{ backgroundColor: st.band }} />
-                    </button>
+                    </div>
                   </React.Fragment>
                 );
               })}
             </div>
+
+            {/* 3D Perspective Translucent Frosted-Glass Shelf Plank */}
+            <div aria-hidden="true" className="relative z-0 pointer-events-none">
+              <div className="glass-shelf-deck" />
+              <div className="glass-shelf-lip" />
+              <div className="flex items-start justify-between px-[12%] sm:px-[16%]">
+                <div className="glass-shelf-bracket" />
+                <div className="glass-shelf-bracket" />
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Clean Single-Line Status Legend under the Wooden Shelf */}
+        {/* Clean Single-Line Status Legend under the Glass Shelf */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1" style={{ color: 'var(--ink-3)' }}>
           <div className="flex flex-wrap items-center gap-4">
             <button
@@ -314,7 +367,13 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
               onClick={() => setStatusFilter(statusFilter === 'landed' ? 'all' : 'landed')}
               className="inline-flex items-center gap-1.5 cursor-pointer hover:opacity-80"
             >
-              <span className="w-2.5 h-2.5 rounded-[2px] inline-block" style={{ backgroundColor: '#58935d' }} />
+              <span
+                className="w-2.5 h-2.5 rounded-[3px] inline-block"
+                style={{
+                  background: 'linear-gradient(135deg, #4b946a, #2e6f56)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45)',
+                }}
+              />
               <span>已落地语料</span>
               <strong className="font-mono-num" style={{ color: 'var(--ink)' }}>{landedCorpora.length}</strong>
             </button>
@@ -323,7 +382,13 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
               onClick={() => setStatusFilter(statusFilter === 'benchmark' ? 'all' : 'benchmark')}
               className="inline-flex items-center gap-1.5 cursor-pointer hover:opacity-80"
             >
-              <span className="w-2.5 h-2.5 rounded-[2px] inline-block" style={{ backgroundColor: '#c0533c' }} />
+              <span
+                className="w-2.5 h-2.5 rounded-[3px] inline-block"
+                style={{
+                  background: 'linear-gradient(135deg, #cf5d47, #b87620)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45)',
+                }}
+              />
               <span>已落地评测集</span>
               <strong className="font-mono-num" style={{ color: 'var(--ink)' }}>{landedBenchmarks.length}</strong>
             </button>
@@ -332,7 +397,13 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
               onClick={() => setStatusFilter(statusFilter === 'planned' ? 'all' : 'planned')}
               className="inline-flex items-center gap-1.5 cursor-pointer hover:opacity-80"
             >
-              <span className="w-2.5 h-2.5 rounded-[2px] inline-block" style={{ backgroundColor: '#4f8bb8' }} />
+              <span
+                className="w-2.5 h-2.5 rounded-[3px] inline-block border"
+                style={{
+                  backgroundColor: 'rgba(66, 130, 180, 0.42)',
+                  borderColor: 'rgba(79, 148, 198, 0.7)',
+                }}
+              />
               <span>候选待拉取</span>
               <strong className="font-mono-num" style={{ color: 'var(--ink)' }}>{plannedAll.length}</strong>
             </button>
@@ -353,11 +424,11 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
             {stackChartBooks.map((b) => {
               const stackCount = Math.max(3, Math.round((b.scaleScore / 100) * 9));
               const isPlanned = b.status === 'planned';
-              const barFill = isPlanned
-                ? 'transparent'
+              const barBg = isPlanned
+                ? 'linear-gradient(180deg, rgba(130, 186, 224, 0.34) 0%, rgba(66, 130, 180, 0.24) 100%)'
                 : b.kind === 'benchmark'
-                  ? '#c0533c'
-                  : '#4f8bb8';
+                  ? 'linear-gradient(180deg, #d1624c 0%, #a8422f 100%)'
+                  : 'linear-gradient(180deg, #4b946a 0%, #2f6c50 100%)';
 
               return (
                 <button
@@ -370,15 +441,18 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                   <span className="font-mono-num text-[10px] font-semibold" style={{ color: isPlanned ? 'var(--ink-3)' : 'var(--ink)' }}>
                     {b.scaleScore}
                   </span>
-                  <div className="flex flex-col-reverse gap-[2px] w-full items-center min-h-[78px]">
+                  <div className="flex flex-col-reverse gap-[2.5px] w-full items-center min-h-[78px]">
                     {Array.from({ length: stackCount }).map((_, si) => (
                       <span
                         key={si}
-                        className="h-[6.5px] rounded-[2px] block transition-transform group-hover:scale-x-105"
+                        className="h-[6.5px] rounded-[3px] block transition-transform group-hover:scale-x-105"
                         style={{
                           width: `${80 + ((si * 13) % 18)}%`,
-                          backgroundColor: barFill,
-                          border: isPlanned ? '1.2px solid #4f8bb8' : '0.5px solid rgba(255,255,255,0.35)',
+                          background: barBg,
+                          border: isPlanned ? '1px solid rgba(79, 148, 198, 0.65)' : '0.5px solid rgba(255,255,255,0.38)',
+                          boxShadow: isPlanned
+                            ? 'inset 0 1px 0 rgba(255,255,255,0.65)'
+                            : 'inset 0 1px 0 rgba(255,255,255,0.38), 0 1px 2px rgba(18, 36, 48, 0.14)',
                         }}
                       />
                     ))}

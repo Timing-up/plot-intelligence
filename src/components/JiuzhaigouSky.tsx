@@ -1,5 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Flower2, Leaf, Pause, Play, Snowflake, Sun } from 'lucide-react';
+import springScene from '../assets/scenes/scene-spring.webp';
+import summerScene from '../assets/scenes/scene-summer.webp';
+import autumnScene from '../assets/scenes/scene-autumn.webp';
+import winterScene from '../assets/scenes/scene-winter.webp';
 
 export type SeasonId = 'spring' | 'summer' | 'autumn' | 'winter';
 
@@ -24,7 +28,7 @@ const SEASONS: {
     id: 'spring',
     label: '春',
     tag: '山花初融',
-    src: './scenes/jiuzhaigou-spring.webp',
+    src: springScene,
     objectPosition: '50% 82%',
     icon: Flower2,
   },
@@ -32,15 +36,15 @@ const SEASONS: {
     id: 'summer',
     label: '夏',
     tag: '苍翠五色',
-    src: './scenes/jiuzhaigou-summer.webp',
+    src: summerScene,
     objectPosition: '50% 82%',
     icon: Sun,
   },
   {
     id: 'autumn',
     label: '秋',
-    tag: '九寨彩林',
-    src: './scenes/jiuzhaigou-autumn.webp',
+    tag: '秋林湖色',
+    src: autumnScene,
     objectPosition: '50% 82%',
     icon: Leaf,
   },
@@ -48,7 +52,7 @@ const SEASONS: {
     id: 'winter',
     label: '冬',
     tag: '蓝冰飞雪',
-    src: './scenes/jiuzhaigou-winter.webp',
+    src: winterScene,
     objectPosition: '50% 82%',
     icon: Snowflake,
   },
