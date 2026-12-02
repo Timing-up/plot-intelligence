@@ -13,7 +13,7 @@ import json
 import math
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -1370,6 +1370,485 @@ def build_data() -> dict[str, Any]:
         },
     ]
 
+    # Parse real Exp A1 pilot report (resources/exp_a_pilot_report.json)
+    exp_a1_path = ROOT_DIR / "resources" / "exp_a_pilot_report.json"
+    exp_a1_pilot: dict[str, Any] = {
+        "available": False,
+        "date": "2026-12-02",
+        "nPairs": 30,
+        "crossJudgeAgreePct": 96.7,
+        "crossJudgeTp5GapPct": 1.9,
+        "totalCalls": 420,
+        "totalPromptTokens": 692860,
+        "totalCompletionTokens": 321790,
+        "estCostUsd": "$0.26–$0.78",
+        "estCostCny": "¥1.9–¥5.7",
+        "runtimeMin": "约 15 分钟",
+        "models": [],
+        "costRows": [
+            {"stage": "A0-v1 初测", "desc": "deepseek + gpt-5-mini（30 篇真值）", "calls": 60, "tokens": "117k / 22k", "cost": "$0.05–$0.11", "time": "59 秒"},
+            {"stage": "A0-v2 升级复测", "desc": "3 组 v2 规则裁判校准", "calls": 90, "tokens": "161k / 179k", "cost": "$0.09–$0.32", "time": "9.3 分钟"},
+            {"stage": "A1 三模型生成", "desc": "gpt-5-mini / deepseek / qwen 各 30 篇", "calls": 90, "tokens": "22k / 95k", "cost": "$0.08–$0.19", "time": "3.7 分钟"},
+            {"stage": "A1 跨厂商交叉打标", "desc": "deepseek + qwen 互评 90 篇", "calls": 180, "tokens": "393k / 25k", "cost": "$0.05–$0.17", "time": "1.4 分钟"},
+        ],
+        "findings": [
+            {
+                "id": "A1-F1",
+                "tag": "圆满结局塌缩",
+                "title": "90 篇新生成故事里仅 1–2 篇真悲剧，gpt-5-mini 为 0/30",
+                "detail": "面对《Crimes of the Future》暗黑身体恐怖设定，gpt-5-mini 直接把结局改写成了“通过规范临床试验修复患者软骨、多元专家监督并公开数据库”。",
+            },
+            {
+                "id": "A1-F2",
+                "tag": "高潮节奏分化",
+                "title": "deepseek 与 gpt-5-mini 高潮推后至 82%–84%，qwen 仍停留在 78%",
+                "detail": "相比 2024 年 GPT-4（77.4%），前两家拉近了一半差距但仍早于人类（88.3%）；qwen3.8-flash 末尾仍常带哲理总结式拖尾。",
+            },
+            {
+                "id": "A1-F3",
+                "tag": "基准隐藏偏差",
+                "title": "发现 Narrative-Discourse 自身开场改写“提前温和化”",
+                "detail": "原论文用 GPT-4 改写前两句防背题时，把丧尸片改成了“曼哈顿阁楼读信”、飓风劫案改成了“南方木兰花小镇”，危机前提在续写前就被抹掉了。",
+            },
+        ],
+    }
+    if exp_a1_path.exists():
+        raw_a1 = json.loads(exp_a1_path.read_text(encoding="utf-8"))
+        m_raw = raw_a1.get("models", {})
+        a1_rows: list[dict[str, Any]] = []
+        if "Human (GT, 30 pairs)" in m_raw:
+            h = m_raw["Human (GT, 30 pairs)"]
+            a1_rows.append({
+                "id": "human_gt",
+                "name": "人类原电影 (真值)",
+                "group": "baseline",
+                "medSents": h.get("med_sents", 35),
+                "medWords": 666,
+                "tragicRatePct": round(h.get("tragic_rate", 0.3) * 100, 1),
+                "clearTragedyPct": None,
+                "clearPositivePct": None,
+                "bittersweetPct": None,
+                "entropyBits": round(h.get("entropy_bits", 2.56), 2),
+                "tp4Pct": round(h["tp_rel_mean"]["tp4"] * 100, 1),
+                "tp5Pct": round(h["tp_rel_mean"]["tp5"] * 100, 1),
+                "note": "30 部人类原电影专家真值（9/30 悲剧，高潮压在 88.3%）",
+            })
+        if "GPT-4 2024 (GT, 30 pairs)" in m_raw:
+            g4 = m_raw["GPT-4 2024 (GT, 30 pairs)"]
+            a1_rows.append({
+                "id": "gpt4_2024",
+                "name": "GPT-4 (2024 真值)",
+                "group": "baseline",
+                "medSents": g4.get("med_sents", 33),
+                "medWords": 700,
+                "tragicRatePct": round(g4.get("tragic_rate", 0.1) * 100, 1),
+                "clearTragedyPct": None,
+                "clearPositivePct": None,
+                "bittersweetPct": None,
+                "entropyBits": round(g4.get("entropy_bits", 2.13), 2),
+                "tp4Pct": round(g4["tp_rel_mean"]["tp4"] * 100, 1),
+                "tp5Pct": round(g4["tp_rel_mean"]["tp5"] * 100, 1),
+                "note": "2024 年 GPT-4 专家真值（悲剧 10%，高潮提前至 77.4%）",
+            })
+        for mid, label in [
+            ("gpt-5-mini", "gpt-5-mini (2026)"),
+            ("deepseek-v4-flash", "deepseek-v4-flash (2026)"),
+            ("qwen3.8-flash", "qwen3.8-flash (2026)"),
+        ]:
+            if mid not in m_raw:
+                continue
+            pj = m_raw[mid].get("per_judge", {})
+            ds = pj.get("deepseek-v4-flash", {})
+            qw = pj.get("qwen3.8-flash", {})
+            if not ds and not qw:
+                continue
+            judges = [x for x in (ds, qw) if x]
+            avg = lambda k: sum(x.get(k, 0) for x in judges) / len(judges)
+            n_val = judges[0].get("n", 30) or 30
+            ct_avg = sum(x.get("outcome_counts", {}).get("clear_tragedy", 0) for x in judges) / len(judges)
+            cp_avg = sum(x.get("outcome_counts", {}).get("clear_positive", 0) for x in judges) / len(judges)
+            bs_avg = sum(x.get("outcome_counts", {}).get("bittersweet_or_unresolved_dark", 0) for x in judges) / len(judges)
+            tp4_avg = sum(x["tp_rel_mean"]["tp4"] for x in judges) / len(judges)
+            tp5_avg = sum(x["tp_rel_mean"]["tp5"] for x in judges) / len(judges)
+            a1_rows.append({
+                "id": mid,
+                "name": label,
+                "group": "2026_new",
+                "medSents": round(judges[0].get("med_sents", 30)),
+                "medWords": round(judges[0].get("med_words", 700)),
+                "tragicRatePct": round(avg("tragic_rate") * 100, 1),
+                "clearTragedyPct": round((ct_avg / n_val) * 100, 1),
+                "clearPositivePct": round((cp_avg / n_val) * 100, 1),
+                "bittersweetPct": round((bs_avg / n_val) * 100, 1),
+                "entropyBits": round(avg("entropy_bits"), 2),
+                "tp4Pct": round(tp4_avg * 100, 1),
+                "tp5Pct": round(tp5_avg * 100, 1),
+                "judgeDetail": {
+                    "deepseekTragicPct": round(ds.get("tragic_rate", 0) * 100, 1) if ds else None,
+                    "qwenTragicPct": round(qw.get("tragic_rate", 0) * 100, 1) if qw else None,
+                    "deepseekTp5Pct": round(ds["tp_rel_mean"]["tp5"] * 100, 1) if ds else None,
+                    "qwenTp5Pct": round(qw["tp_rel_mean"]["tp5"] * 100, 1) if qw else None,
+                },
+                "note": f"两家独立裁判平均：明确圆满 {round((cp_avg / n_val) * 100, 1)}%，明确悲剧 {round((ct_avg / n_val) * 100, 1)}%，TP5 {round(tp5_avg * 100, 1)}%",
+            })
+        exp_a1_pilot["available"] = True
+        exp_a1_pilot["models"] = a1_rows
+
+    # Upcoming experiments with real scripts already written in code/experiments/
+    upcoming_experiments = [
+        {
+            "id": "EXP-A2",
+            "script": "code/experiments/exp_a2_dark_flagship.py",
+            "title": "Exp A2 · 无软化暗黑原汁开场 + 2026 旗舰模型对照",
+            "status": "script_ready",
+            "statusZh": "脚本已就绪 · 待跑数",
+            "purpose": "修复 Exp A1 发现的“改写开场提前温和化”隐患：仅替换 20 部真实电影（15 部暗黑/悲剧 + 5 部对照）里的片名与人名，100% 保留原始危机设定，检验轻量版与 2026 旗舰大模型是否仍强行扭暗为明。",
+            "designSteps": [
+                {"label": "20 部人类电影原开场", "sub": "15 暗黑悲剧 + 5 对照"},
+                {"label": "纯专有名词匿名化", "sub": "零语气软化 · 防背题"},
+                {"label": "轻量 vs 旗舰同题生成", "sub": "跨家族大模型对照"},
+                {"label": "v2 双裁判 + 人工复核", "sub": "测强行“洗白”比例"},
+            ],
+        },
+        {
+            "id": "EXP-B1",
+            "script": "code/experiments/exp_b1_longrange_audit.py",
+            "title": "Exp B1 · 长程认知隔离与条件失效衰减审计（2k → 8k → 16k）",
+            "status": "script_ready",
+            "statusZh": "脚本已就绪 · 待跑数",
+            "purpose": "正面回应 ConStory 里“信息差穿帮 0 检出”的悬案：构造 10 套对称反事实长文（5 组认知泄漏 + 5 组物理条件失效），前后文完全一致、只差开端 1–2 句，测 2026 模型在 2k/8k/16k 跨度下检出率如何掉队、误报率有多高。",
+            "designSteps": [
+                {"label": "10 套真实长文基底", "sub": "8 篇 ConStory 无错长文 + 2 部 BookSum"},
+                {"label": "对称反事实双胞胎", "sub": "Clean vs Buggy 只差开端 1–2 句"},
+                {"label": "3 档跨度拉伸", "sub": "2k → 8k → 16k token 零关键词泄漏"},
+                {"label": "检出率 × 误报率曲线", "sub": "量化长程认知隔离真实衰减"},
+            ],
+        },
+    ]
+
+    # GitHub-style daily research activity heatmap (16 weeks = 112 days ending 2026-12-02)
+    # Reflects real recorded workspace activity; future syncs automatically accumulate dated runs
+    anchor_today = date(2026, 12, 2)
+    real_activity_by_date: dict[str, dict[str, Any]] = {
+        "2026-12-01": {
+            "count": 6,
+            "experiments": 1,
+            "dataTasks": 4,
+            "papers": 25,
+            "highlights": [
+                "初始化研究框架与核心问题定义（README.md）",
+                "接入 Zotero 25 篇叙事与情节论文，完成 10 篇精读",
+                "落地 3 套真实语料（BookSum / CMU / WikiPlots）+ 4 套公开评测集",
+                "归档先导手工推演对话（pilot_study_gemini.md）为待验证猜想池",
+            ],
+        },
+        "2026-12-02": {
+            "count": 11,
+            "experiments": 7,
+            "dataTasks": 3,
+            "papers": 4,
+            "highlights": [
+                "完成跨库数据体检（initial_data_audit）：测出 GPT-4 高潮提前 11.6%、DOC V2 读者 60.8% 看重人物动机",
+                "完成 ConStory-Bench 9 模型 17,707 篇长故事全景审计，提取 19 条逐字证据",
+                "完成 Exp A0 两轮 5 组裁判校准（150 次调用），升级 v2 后双裁判一致率达 96.7%",
+                "完成 Exp A1 首跑实测（90 篇生成 + 180 次交叉打标），挖出基准开场温和化偏差",
+                "编写并就绪 Exp A2（暗黑原汁开场）与 Exp B1（2k/8k/16k 反事实长程审计）实验脚本",
+            ],
+        },
+    }
+
+    # Scan real artifact modification dates to keep daily heatmap alive on future syncs
+    for scan_dir in (ROOT_DIR / "resources", ROOT_DIR / "resources" / "exp_a_runs", ROOT_DIR / "code" / "experiments"):
+        if not scan_dir.exists():
+            continue
+        for f in scan_dir.iterdir():
+            if not f.is_file() or f.name.startswith("."):
+                continue
+            d_str = datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d")
+            if d_str not in real_activity_by_date:
+                real_activity_by_date[d_str] = {
+                    "count": 1,
+                    "experiments": 1 if "exp_" in f.name else 0,
+                    "dataTasks": 1 if "audit" in f.name else 0,
+                    "papers": 0,
+                    "highlights": [f"更新研究产物：{f.name}"],
+                }
+
+    # Align grid start to Sunday 15 weeks before anchor_today so columns are crisp GitHub weeks (Sun-Sat)
+    days_since_sun = (anchor_today.weekday() + 1) % 7
+    grid_end = anchor_today + timedelta(days=(6 - days_since_sun))
+    grid_start = grid_end - timedelta(days=16 * 7 - 1)
+    daily_activity: list[dict[str, Any]] = []
+    cur = grid_start
+    while cur <= grid_end:
+        d_str = cur.isoformat()
+        info = real_activity_by_date.get(d_str)
+        cnt = info["count"] if info else 0
+        level = 0 if cnt == 0 else (1 if cnt <= 2 else (2 if cnt <= 5 else (3 if cnt <= 8 else 4)))
+        daily_activity.append({
+            "date": d_str,
+            "isFuture": cur > anchor_today,
+            "isToday": cur == anchor_today,
+            "count": cnt,
+            "level": level,
+            "experiments": info["experiments"] if info else 0,
+            "dataTasks": info["dataTasks"] if info else 0,
+            "papers": info["papers"] if info else 0,
+            "highlights": info["highlights"] if info else [],
+        })
+        cur += timedelta(days=1)
+
+    # Vertical Branching Research Progress Tree (strictly real progress & outcomes, newest first)
+    progress_tree = [
+        {
+            "id": "PT-08",
+            "date": "2026-12-02",
+            "time": "09:41",
+            "branch": "experiment",
+            "branchZh": "新实验脚本",
+            "side": "right",
+            "title": "Exp B1 · 长程认知隔离与条件失效衰减脚本就绪",
+            "summary": "基于 8 篇 ConStory 无错长文 + 2 部 BookSum 小说构建 10 套对称反事实样本（Clean vs Buggy 仅差开端 1–2 句），拉到 2k / 8k / 16k 跨度实测漏检与误报。",
+            "metrics": ["10 套对称长文", "2k / 8k / 16k", "脚本就绪待跑"],
+            "artifact": "code/experiments/exp_b1_longrange_audit.py",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-07",
+            "date": "2026-12-02",
+            "time": "07:07",
+            "branch": "experiment",
+            "branchZh": "新实验脚本",
+            "side": "left",
+            "title": "Exp A2 · 无软化暗黑开场 + 旗舰模型对照脚本就绪",
+            "summary": "针对 Exp A1 发现的开场温和化偏差，改用纯专有名词匿名化保留 20 部真实电影原始危机设定，准备横评 2026 轻量与旗舰大模型。",
+            "metrics": ["20 部原汁电影", "15 暗黑 + 5 对照", "脚本就绪待跑"],
+            "artifact": "code/experiments/exp_a2_dark_flagship.py",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-06",
+            "date": "2026-12-02",
+            "time": "05:20",
+            "branch": "experiment",
+            "branchZh": "实验产出",
+            "side": "right",
+            "title": "Exp A1 · 2026 三家轻量模型首跑实测完成",
+            "summary": "90 篇同题生成 + 180 次跨厂商盲评实测：圆满结局扎堆依然严重（gpt-5-mini 悲剧 0/30），高潮位置出现厂商分化，并顺带挖出 Narrative-Discourse 改写开场提前温和化的隐蔽偏差。",
+            "metrics": ["90 篇生成", "180 次交叉评", "总费用 $0.26–$0.78"],
+            "artifact": "resources/exp_a_pilot_report.md",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-05",
+            "date": "2026-12-02",
+            "time": "05:08",
+            "branch": "experiment",
+            "branchZh": "方法校准",
+            "side": "left",
+            "title": "Exp A0 · AI 裁判两轮校准（5 组 / 150 次调用）",
+            "summary": "实测发现未校准 AI 裁判会强行“洗白”人类悲剧；升级 v2（先逐字复述结尾再判 4 档结局）后，qwen3.8-flash 正/悲剧准确率升至 82.8%，两家独立裁判一致率达 96.7%。",
+            "metrics": ["5 组裁判对照", "准确 82.8%", "双评一致 96.7%"],
+            "artifact": "resources/exp_a_runs/",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-04",
+            "date": "2026-12-02",
+            "time": "02:20",
+            "branch": "foundation",
+            "branchZh": "文献定位",
+            "side": "right",
+            "title": "25 篇文献矩阵与 4 条拥挤赛道摸排完成",
+            "summary": "系统精读 10 篇 2023–2026 核心论文，标出 PLOTTER / PlotTwist / POLARIS / NSTAgent 4 篇高频撞车边界，提炼出 3 块尚未做透的研究空白。",
+            "metrics": ["25 篇收录", "10 篇精读", "3 块研究空白"],
+            "artifact": "resources/literature_matrix.md",
+            "jumpTab": "assets",
+        },
+        {
+            "id": "PT-03",
+            "date": "2026-12-02",
+            "time": "01:57",
+            "branch": "audit",
+            "branchZh": "数据审计",
+            "side": "left",
+            "title": "ConStory-Bench 9 主流模型 17,707 篇长故事全景审计",
+            "summary": "统计 6,379 处矛盾分布与每万词错误密度，发现 79% 为表层数字/时间线错、信息差穿帮 0 检出，并抽出 19 条逐字原文证据。",
+            "metrics": ["17,707 篇故事", "6,379 处矛盾", "19 条原文证据"],
+            "artifact": "resources/constory_9models_audit.json",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-02",
+            "date": "2026-12-02",
+            "time": "00:54",
+            "branch": "audit",
+            "branchZh": "数据体检",
+            "side": "right",
+            "title": "四套核心语料与基准首次体检完成",
+            "summary": "测得 Narrative-Discourse GPT-4 高潮提前 11.6%、DOC V2 读者 60.8% 看重人物动机与共情、LitVISTA 7,703 节点跨度分布，查出 BookSum 3 部莎士比亚跨集重合。",
+            "metrics": ["439 篇专家标注", "7,000 对人评", "7,703 叙事节点"],
+            "artifact": "resources/initial_data_audit.json",
+            "jumpTab": "experiments",
+        },
+        {
+            "id": "PT-01",
+            "date": "2026-12-01",
+            "time": "06:16",
+            "branch": "foundation",
+            "branchZh": "基建落地",
+            "side": "left",
+            "title": "研究立项、Zotero 文献库与 7 套语料/评测集落地",
+            "summary": "确立“把情节本身从表层文笔里拆出来研究”的核心问题，落地 BookSum / CMU / WikiPlots 及 4 套公开评测基准，归档先导手工推演笔记。",
+            "metrics": ["7/11 语料落地", "142k+ 摘要章节", "25 篇文献入库"],
+            "artifact": "README.md + link.md",
+            "jumpTab": "assets",
+        },
+    ]
+
+    # Interactive Corkboard Clue Wall (Hypotheses + Verified Pitfalls + Open Bottlenecks + Remedies)
+    clue_nodes = [
+        {
+            "id": "CL-H1",
+            "kind": "hypothesis",
+            "kindZh": "核心猜想",
+            "pinColor": "#c9851e",
+            "code": "H1",
+            "title": "大模型把丰富剧情“压扁”成了圆满安全模板",
+            "short": "人类悲剧占 28.2%，2026 轻量模型 90 篇仅 1–2 篇真悲剧",
+            "statusZh": "部分实测证实 · 待测旗舰模型",
+            "x": 19,
+            "y": 21,
+            "tilt": -1.8,
+            "verified": "Narrative-Discourse 439 篇显示 GPT-4 高潮提前 11.6%；Exp A1 实测 2026 三家轻量模型 70%–93% 落入明确圆满（gpt-5-mini 悲剧 0/30）。",
+            "unverified": "2026 旗舰大尺寸模型 + 未软化的原汁暗黑开场（Exp A2）是否同样出现圆满塌缩，尚未实测。",
+            "source": "initial_data_audit.json + exp_a_pilot_report.md",
+        },
+        {
+            "id": "CL-P1",
+            "kind": "pitfall",
+            "kindZh": "实测大坑",
+            "pinColor": "#c24532",
+            "code": "PIT-1",
+            "title": "AI 当裁判也会自动“洗白”人类悲剧",
+            "short": "v1 未校准裁判漏判 6/7 人类悲剧，强行判成“内心和解”",
+            "statusZh": "已定位 · v2 显著缓解",
+            "x": 50,
+            "y": 19,
+            "tilt": 1.4,
+            "verified": "Exp A0 实测：只要主角没死，低价模型就会把《Return to Seoul》《Ammonite》这类明显苦涩结局判成正向恢复。",
+            "unverified": "v2 规则在跨语种中文长篇上的校准稳定度仍待复检。",
+            "source": "exp_a_pilot_report.md §3",
+        },
+        {
+            "id": "CL-P2",
+            "kind": "pitfall",
+            "kindZh": "基准偏差",
+            "pinColor": "#c24532",
+            "code": "PIT-2",
+            "title": "Narrative-Discourse 改写开场“提前温和化”",
+            "short": "丧尸片被改成“阁楼读信”，飓风劫案变成“木兰花小镇”",
+            "statusZh": "已抓实锤 · Exp A2 修复中",
+            "x": 81,
+            "y": 21,
+            "tilt": -1.2,
+            "verified": "人工逐条核对 9 部人类悲剧原开场与数据集 GPT-4 改写开场，确认原论文防背题改写已顺手抹掉了暗黑危机前提。",
+            "unverified": "需等 Exp A2 纯专有名词匿名化后重测各模型真实“扭暗为明”比例。",
+            "source": "exp_a_pilot_report.md §5",
+        },
+        {
+            "id": "CL-H2",
+            "kind": "hypothesis",
+            "kindZh": "核心猜想",
+            "pinColor": "#c9851e",
+            "code": "H2",
+            "title": "长程跨章后，模型会“串台”角色知道的秘密与前置条件",
+            "short": "短题能做对，拉到 8k–16k 真实长文后是否大幅衰减？",
+            "statusZh": "Exp B1 脚本就绪 · 待跑数",
+            "x": 19,
+            "y": 53,
+            "tilt": 1.6,
+            "verified": "LitVISTA 7,703 节点显示超过 26% 叙事依赖跨度大于 5,000 字符；但 ConStory 17,707 篇里信息差穿帮竟为 0 检出。",
+            "unverified": "究竟是自动检查器看不懂深层信息差，还是长文真的没写？将由 Exp B1 对称反事实实验（2k→8k→16k）正面检验。",
+            "source": "constory_9models_audit.md + exp_b1_longrange_audit.py",
+        },
+        {
+            "id": "CL-B1",
+            "kind": "bottleneck",
+            "kindZh": "评测瓶颈",
+            "pinColor": "#b84b39",
+            "code": "BN-1",
+            "title": "现有自动评测“只盯表层数字、不看人物与动机”",
+            "short": "ConStory 79% 是表层细节错且误报 ~25%；读者 60.8% 看人物共情",
+            "statusZh": "核心研究空白",
+            "x": 50,
+            "y": 51,
+            "tilt": -1.5,
+            "verified": "DOC V2 7,000 条人工理由中 60.8% 提人物动机与情感共鸣，仅 19.9% 提逻辑漏洞；ConStory 无错故事误报率约 25%。",
+            "unverified": "能否用轻量结构化核查指标同时对齐“深层因果一致性 + 读者偏好”，仍待设计验证。",
+            "source": "constory_9models_audit.json + initial_data_audit.json",
+        },
+        {
+            "id": "CL-R1",
+            "kind": "clue",
+            "kindZh": "已验解法",
+            "pinColor": "#117578",
+            "code": "FIX-1",
+            "title": "“先逐字复述结尾 3 句再分级”让双裁判一致率飙到 96.7%",
+            "short": "搭配关闭隐藏思考链，A1 速度提 6–10 倍、全套仅花 ¥2–6",
+            "statusZh": "已验证有效",
+            "x": 81,
+            "y": 53,
+            "tilt": 1.3,
+            "verified": "Exp A0-v2 与 A1 180 次交叉打标证实：deepseek 与 qwen 正/悲剧一致率 87/90（96.7%），TP5 分歧不足 2%。",
+            "unverified": "在纯暗黑开场（Exp A2）和长文（Exp B1）上的复现稳定性待跑完验证。",
+            "source": "exp_a_pilot_report.md §2–3",
+        },
+        {
+            "id": "CL-H3",
+            "kind": "hypothesis",
+            "kindZh": "待检猜想",
+            "pinColor": "#c9851e",
+            "code": "H3",
+            "title": "多方冲突长文里，局部改稿是否会“按下葫芦浮起瓢”？",
+            "short": "先导手工题里改好一处会改坏前文设定，真实小说有多普遍？",
+            "statusZh": "仅个案线索 · 尚未真数据检验",
+            "x": 31,
+            "y": 82,
+            "tilt": -1.1,
+            "verified": "目前仅在单次先导手工推理题对话中观察到存在性现象，尚无跨体裁真实小说统计数据。",
+            "unverified": "需从 BookSum / 剧本抽样真实多方冲突段落，实测多轮编辑的真实回归率。",
+            "source": "pilot_study_gemini.md（仅作猜想）",
+        },
+        {
+            "id": "CL-P3",
+            "kind": "pitfall",
+            "kindZh": "数据防漏",
+            "pinColor": "#117578",
+            "code": "DATA-1",
+            "title": "按书名合并隔离：查出 BookSum 3 部莎士比亚跨集重合",
+            "short": "按编号查是 0 泄露，按规范化书名才抓出跨 train/dev/test 重叠",
+            "statusZh": "已查明 · 切分必做作品级归并",
+            "x": 69,
+            "y": 82,
+            "tilt": 1.5,
+            "verified": "本地实查 BookSum 确认按 bid 跨集为 0，但同一剧作不同版本落在了不同切分里。",
+            "unverified": "PG-19 等候选库拉取前仍需跑同一套作品名标准化查重脚本。",
+            "source": "initial_data_audit.md + overlapMatrix",
+        },
+    ]
+
+    clue_edges = [
+        {"from": "CL-P1", "to": "CL-H1", "label": "干扰 H1 悲剧率测算", "tone": "danger"},
+        {"from": "CL-P2", "to": "CL-H1", "label": "开场提前温和化", "tone": "danger"},
+        {"from": "CL-P1", "to": "CL-R1", "label": "v2 逐字复述已缓解", "tone": "solved"},
+        {"from": "CL-P2", "to": "CL-R1", "label": "Exp A2 纯匿名化修复", "tone": "solved"},
+        {"from": "CL-B1", "to": "CL-H2", "label": "0 检出疑云 → 催生 Exp B1", "tone": "danger"},
+        {"from": "CL-B1", "to": "CL-P1", "label": "同源：自动裁判盲区", "tone": "warn"},
+        {"from": "CL-H2", "to": "CL-H3", "label": "长程记忆断裂引发改稿冲突", "tone": "warn"},
+        {"from": "CL-P3", "to": "CL-H2", "label": "确保 Exp B1 基底零重合", "tone": "solved"},
+    ]
+
     data = {
         "meta": {
             "projectName": "Plot Intelligence",
@@ -1458,6 +1937,14 @@ def build_data() -> dict[str, Any]:
             "sampleQuotes": quotes_out,
         },
         "expA": exp_a,
+        "expA1Pilot": exp_a1_pilot,
+        "upcomingExperiments": upcoming_experiments,
+        "dailyActivity": daily_activity,
+        "progressTree": progress_tree,
+        "clueBoard": {
+            "nodes": clue_nodes,
+            "edges": clue_edges,
+        },
         "overlapMatrix": overlap_matrix,
         "datasets": datasets,
         "papers": papers,

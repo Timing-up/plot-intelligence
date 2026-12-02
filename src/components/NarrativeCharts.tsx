@@ -19,6 +19,7 @@ const ARC_ORDER = [
 ];
 
 export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, models }) => {
+  const [subTab, setSubTab] = useState<'arcs' | 'doc' | 'bubble' | 'litvista'>('arcs');
   const [selectedModelId, setSelectedModelId] = useState<string>('gpt5_reasoning');
   const activeModel = models.find((m) => m.id === selectedModelId) || models[0];
 
@@ -52,9 +53,39 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
   const mapSY = (rate: number) => scatterH - padB - (Math.min(rate, yMax) / yMax) * (scatterH - padT - padB);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div className="space-y-4">
+      {/* Focused Sub-View Switcher (1 clean chart on stage at a time!) */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {(
+          [
+            { id: 'arcs', label: '7 类故事弧（439 篇）' },
+            { id: 'doc', label: 'DOC V2 读者偏好（7,000 对）' },
+            { id: 'bubble', label: '9 模型篇幅 × 错误率气泡图' },
+            { id: 'litvista', label: 'LitVISTA 小说骨架与跨度' },
+          ] as const
+        ).map((t) => {
+          const active = subTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setSubTab(t.id)}
+              className="pressable px-3.5 py-1.5 rounded-full text-xs font-medium border cursor-pointer"
+              style={{
+                backgroundColor: active ? 'var(--teal)' : 'var(--surface)',
+                borderColor: active ? 'var(--teal)' : 'var(--border)',
+                color: active ? '#fff' : 'var(--ink-2)',
+              }}
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Chart A: Vonnegut 7 Story Arcs Comparison */}
-      <section className="lg:col-span-6 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+      {subTab === 'arcs' && (
+      <section className="manuscript-card p-5 sm:p-7 flex flex-col justify-between gap-5 animate-panel-enter">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--navy)' }}>
             <BarChart3 className="w-3.5 h-3.5" />
@@ -141,9 +172,11 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           <span>n = 202 vs 237</span>
         </div>
       </section>
+      )}
 
       {/* Chart B: DOC V2 Real Reader Preferences */}
-      <section className="lg:col-span-6 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+      {subTab === 'doc' && (
+      <section className="manuscript-card p-5 sm:p-7 flex flex-col justify-between gap-5 animate-panel-enter">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--teal)' }}>
             <Users className="w-3.5 h-3.5" />
@@ -227,9 +260,11 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           </div>
         </div>
       </section>
+      )}
 
       {/* Chart C: 9 Models Length vs Error Density Bubble Chart */}
-      <section className="lg:col-span-7 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+      {subTab === 'bubble' && (
+      <section className="manuscript-card p-5 sm:p-7 flex flex-col justify-between gap-5 animate-panel-enter">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
             <ScatterChart className="w-3.5 h-3.5" />
@@ -412,9 +447,11 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           </div>
         </div>
       </section>
+      )}
 
       {/* Chart D: LitVISTA Narrative Functions & Dependency Span + CMU Genres */}
-      <section className="lg:col-span-5 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+      {subTab === 'litvista' && (
+      <section className="manuscript-card p-5 sm:p-7 flex flex-col justify-between gap-5 animate-panel-enter">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ochre)' }}>
             <Layers className="w-3.5 h-3.5" />
@@ -507,6 +544,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 };

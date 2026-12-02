@@ -1,17 +1,17 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   BookOpen,
-  CalendarClock,
   Command,
-  Database,
   Eye,
   EyeOff,
-  FileText,
+  Feather,
   FlaskConical,
+  GitBranch,
   LayoutDashboard,
+  Library,
   Moon,
+  Pin,
   Search,
-  ShieldAlert,
   Sun,
 } from 'lucide-react';
 import type { TabId } from '../types/research';
@@ -31,7 +31,7 @@ interface LayoutProps {
   onOpenSearch: () => void;
   syncedAt: string;
   planVersion: string;
-  issueOpenCount: number;
+  clueCount: number;
   skyRightOverlay?: React.ReactNode;
   children: React.ReactNode;
 }
@@ -43,11 +43,11 @@ export const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
 }[] = [
   { id: 'overview', label: '总览', shortLabel: '总览', icon: LayoutDashboard },
-  { id: 'experiments', label: '实验看板', shortLabel: '实验', icon: FlaskConical },
-  { id: 'timeline', label: '时间线', shortLabel: '时间线', icon: CalendarClock },
-  { id: 'assets', label: '书架与文献', shortLabel: '书架', icon: Database },
-  { id: 'issues', label: '问题矩阵', shortLabel: '问题', icon: ShieldAlert },
-  { id: 'notes', label: '灵感笔记', shortLabel: '笔记', icon: FileText },
+  { id: 'experiments', label: '实验台', shortLabel: '实验', icon: FlaskConical },
+  { id: 'timeline', label: '进展树', shortLabel: '进展', icon: GitBranch },
+  { id: 'assets', label: '书架', shortLabel: '书架', icon: Library },
+  { id: 'issues', label: '线索板', shortLabel: '线索', icon: Pin },
+  { id: 'notes', label: '随笔', shortLabel: '随笔', icon: Feather },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -64,10 +64,43 @@ export const Layout: React.FC<LayoutProps> = ({
   onOpenSearch,
   syncedAt,
   planVersion,
-  issueOpenCount,
+  clueCount,
   skyRightOverlay,
   children,
 }) => {
+  const navRef = useRef<HTMLElement | null>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Dynamic Magnifier Liquid-Glass Lens State
+  const [hoveredTab, setHoveredTab] = useState<TabId | null>(null);
+  const [lensRect, setLensRect] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 4,
+    width: 78,
+    ready: false,
+  });
+
+  const targetTab = hoveredTab || activeTab;
+
+  const measureLens = useCallback((tabId: TabId) => {
+    const btn = tabRefs.current[tabId];
+    if (!btn) return;
+    setLensRect({
+      left: btn.offsetLeft,
+      width: btn.offsetWidth,
+      ready: true,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    measureLens(targetTab);
+  }, [targetTab, measureLens]);
+
+  useEffect(() => {
+    const onResize = () => measureLens(hoveredTab || activeTab);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [activeTab, hoveredTab, measureLens]);
+
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -75,10 +108,11 @@ export const Layout: React.FC<LayoutProps> = ({
   }, []);
 
   const showScenicBackdrop = activeTab === 'overview';
+  const activeIdx = Math.max(0, NAV_ITEMS.findIndex((i) => i.id === activeTab));
 
   return (
     <div className="min-h-screen flex flex-col pb-22 md:pb-12">
-      {/* True Optical Liquid Glass 3-Cluster Floating Header */}
+      {/* True Optical Liquid Glass 3-Cluster Floating Header with Dynamic Magnifier Lens */}
       <header className="fixed top-0 left-0 right-0 z-30 pointer-events-none px-3 sm:px-6 pt-3">
         <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
           {/* Left Liquid Glass Brand Pill */}
@@ -98,53 +132,74 @@ export const Layout: React.FC<LayoutProps> = ({
               />
               <circle cx="26" cy="9.4" r="3" fill="var(--teal)" />
             </svg>
-            <span className="font-editorial text-sm sm:text-[15px] font-semibold tracking-tight truncate" style={{ color: 'var(--ink)' }}>
+            <span className="font-editorial text-sm sm:text-[15px] font-bold tracking-tight truncate" style={{ color: 'var(--ink)' }}>
               {blindMode ? 'Plot Research' : 'Plot Studio'}
             </span>
             <span
               className="hidden xl:inline-flex font-mono-num text-[10px] px-1.5 py-0.5 rounded-full"
-              style={{ backgroundColor: 'rgba(255,255,255,0.35)', color: 'var(--ink-2)' }}
+              style={{ backgroundColor: 'rgba(255,255,255,0.34)', color: 'var(--ink-2)' }}
             >
               {planVersion.split(' ')[0]}
             </span>
           </button>
 
-          {/* Center Liquid Glass Menu Bar */}
+          {/* Center Liquid Glass Menu Bar with Dynamic Pointer-Tracking Magnifier Lens */}
           <nav
+            ref={navRef}
             onPointerMove={handlePointerMove}
-            className="liquid-glass pointer-events-auto hidden md:flex items-center rounded-full p-1 gap-0.5 max-w-[60vw] overflow-x-auto no-scrollbar"
+            onMouseLeave={() => setHoveredTab(null)}
+            className="liquid-glass pointer-events-auto hidden md:flex items-center rounded-full p-1 gap-0.5 max-w-[62vw] overflow-visible"
             aria-label="研究看板主导航"
           >
+            {/* Floating Optical Liquid-Glass Magnifier Lens Capsule */}
+            <span
+              aria-hidden="true"
+              className={`liquid-lens ${hoveredTab ? 'liquid-lens-magnifying' : ''}`}
+              style={{
+                width: `${lensRect.width}px`,
+                transform: `translate3d(${lensRect.left}px, 0, 0) scaleY(${hoveredTab ? 1.12 : 1})`,
+                opacity: lensRect.ready ? 1 : 0,
+              }}
+            />
+
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
+              const isMagnified = targetTab === item.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    tabRefs.current[item.id] = el;
+                  }}
                   type="button"
+                  onMouseEnter={() => setHoveredTab(item.id)}
+                  onFocus={() => setHoveredTab(item.id)}
+                  onBlur={() => setHoveredTab(null)}
                   onClick={() => onSelectTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`pressable inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-[13px] font-medium cursor-pointer whitespace-nowrap ${
-                    isActive ? 'liquid-active-thumb' : ''
-                  }`}
+                  className="relative z-10 inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-[13px] font-medium cursor-pointer whitespace-nowrap transition-transform duration-200"
                   style={{
-                    color: isActive ? 'var(--ink)' : 'var(--ink-2)',
+                    color: isMagnified ? 'var(--ink)' : 'var(--ink-2)',
+                    transform: isMagnified && hoveredTab ? 'scale(1.07)' : 'scale(1)',
                   }}
                 >
                   <Icon
-                    className="w-3.5 h-3.5"
-                    style={{ color: isActive ? 'var(--teal)' : 'var(--ink-3)' }}
+                    className="w-3.5 h-3.5 transition-colors duration-200"
+                    style={{
+                      color: isActive || isMagnified ? 'var(--teal)' : 'var(--ink-3)',
+                    }}
                   />
                   <span>{item.label}</span>
-                  {item.id === 'issues' && issueOpenCount > 0 && (
+                  {item.id === 'issues' && clueCount > 0 && (
                     <span
                       className="font-mono-num text-[10px] px-1.5 rounded-full"
                       style={{
-                        backgroundColor: isActive ? 'var(--vermilion-soft)' : 'rgba(255,255,255,0.28)',
-                        color: isActive ? 'var(--vermilion)' : 'var(--ink-2)',
+                        backgroundColor: isMagnified ? 'var(--vermilion-soft)' : 'rgba(255,255,255,0.28)',
+                        color: isMagnified ? 'var(--vermilion)' : 'var(--ink-2)',
                       }}
                     >
-                      {issueOpenCount}
+                      {clueCount}
                     </span>
                   )}
                 </button>
@@ -199,7 +254,7 @@ export const Layout: React.FC<LayoutProps> = ({
         </div>
       </header>
 
-      {/* Jiuzhaigou Five-Color Lake 4-Season Panoramic Backdrop */}
+      {/* Jiuzhaigou Five-Color Lake 4-Season Hi-Bit Pixel Backdrop */}
       {showScenicBackdrop ? (
         <JiuzhaigouSky
           theme={theme}
@@ -225,7 +280,7 @@ export const Layout: React.FC<LayoutProps> = ({
             }}
           >
             <EyeOff className="w-3.5 h-3.5 shrink-0" />
-            <span>双盲匿名视图已开启 · 已隐去未公开细节与敏感笔记</span>
+            <span>双盲匿名视图已开启 · 已隐去未公开细节与敏感随笔</span>
           </div>
         </div>
       )}
@@ -239,7 +294,7 @@ export const Layout: React.FC<LayoutProps> = ({
         {children}
       </main>
 
-      {/* Minimalist Footer */}
+      {/* Minimalist Archival Footer */}
       <footer
         className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 border-t text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
         style={{ borderColor: 'var(--border)', color: 'var(--ink-3)' }}
@@ -247,13 +302,11 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="flex items-center gap-2">
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
           <span>
-            {blindMode ? 'Plot Research Ledger · 双盲匿名视图' : 'Plot Intelligence · 实证数据驱动的情节研究看板'}
+            {blindMode ? 'Plot Research Studio · 双盲匿名视图' : 'Plot Studio · 实证数据驱动的情节研究手记'}
           </span>
         </div>
         <div className="font-mono-num flex items-center gap-3 shrink-0">
           <span>同步 {syncedAt}</span>
-          <span>·</span>
-          <span>npm run deploy</span>
         </div>
       </footer>
 
@@ -276,11 +329,20 @@ export const Layout: React.FC<LayoutProps> = ({
         </kbd>
       </button>
 
-      {/* Mobile Floating Liquid Glass Bottom Menu Bar */}
+      {/* Mobile Floating Liquid Glass Bottom Bar with Smooth Sliding Lens */}
       <nav
-        className="md:hidden fixed bottom-2.5 left-3 right-3 z-30 liquid-glass rounded-2xl px-1 py-1.5 grid grid-cols-6 gap-0.5"
+        className="md:hidden fixed bottom-2.5 left-3 right-3 z-30 liquid-glass rounded-2xl p-1 grid grid-cols-6"
         aria-label="移动端导航"
       >
+        <span
+          aria-hidden="true"
+          className="absolute top-1 bottom-1 left-1 rounded-xl liquid-active-thumb pointer-events-none transition-transform duration-300"
+          style={{
+            width: 'calc((100% - 8px) / 6)',
+            transform: `translate3d(${activeIdx * 100}%, 0, 0)`,
+            transitionTimingFunction: 'var(--ease-liquid)',
+          }}
+        />
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -289,11 +351,10 @@ export const Layout: React.FC<LayoutProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`pressable flex flex-col items-center justify-center py-1 rounded-xl text-[10px] gap-0.5 cursor-pointer ${
-                isActive ? 'liquid-active-thumb' : ''
-              }`}
+              className="relative z-10 flex flex-col items-center justify-center py-1 rounded-xl text-[10px] gap-0.5 cursor-pointer transition-transform duration-200"
               style={{
                 color: isActive ? 'var(--teal)' : 'var(--ink-2)',
+                transform: isActive ? 'scale(1.05)' : 'scale(1)',
               }}
             >
               <Icon className="w-4 h-4" />

@@ -284,6 +284,118 @@ export interface NoteItem {
   isLocal?: boolean;
 }
 
+export interface ExpA1ModelRow {
+  id: string;
+  name: string;
+  group: 'baseline' | '2026_new';
+  medSents: number;
+  medWords: number;
+  tragicRatePct: number;
+  clearTragedyPct: number | null;
+  clearPositivePct: number | null;
+  bittersweetPct: number | null;
+  entropyBits: number;
+  tp4Pct: number;
+  tp5Pct: number;
+  judgeDetail?: {
+    deepseekTragicPct: number | null;
+    qwenTragicPct: number | null;
+    deepseekTp5Pct: number | null;
+    qwenTp5Pct: number | null;
+  };
+  note: string;
+}
+
+export interface ExpA1Pilot {
+  available: boolean;
+  date: string;
+  nPairs: number;
+  crossJudgeAgreePct: number;
+  crossJudgeTp5GapPct: number;
+  totalCalls: number;
+  totalPromptTokens: number;
+  totalCompletionTokens: number;
+  estCostUsd: string;
+  estCostCny: string;
+  runtimeMin: string;
+  models: ExpA1ModelRow[];
+  costRows: {
+    stage: string;
+    desc: string;
+    calls: number;
+    tokens: string;
+    cost: string;
+    time: string;
+  }[];
+  findings: {
+    id: string;
+    tag: string;
+    title: string;
+    detail: string;
+  }[];
+}
+
+export interface UpcomingExperiment {
+  id: string;
+  script: string;
+  title: string;
+  status: 'script_ready' | 'running' | 'done';
+  statusZh: string;
+  purpose: string;
+  designSteps: { label: string; sub: string }[];
+}
+
+export interface DailyActivityDay {
+  date: string;
+  isFuture: boolean;
+  isToday: boolean;
+  count: number;
+  level: number;
+  experiments: number;
+  dataTasks: number;
+  papers: number;
+  highlights: string[];
+}
+
+export interface ProgressTreeNode {
+  id: string;
+  date: string;
+  time: string;
+  branch: 'experiment' | 'audit' | 'foundation';
+  branchZh: string;
+  side: 'left' | 'right';
+  title: string;
+  summary: string;
+  metrics: string[];
+  artifact: string;
+  jumpTab: TabId;
+}
+
+export interface ClueNode {
+  id: string;
+  kind: 'hypothesis' | 'pitfall' | 'bottleneck' | 'clue';
+  kindZh: string;
+  pinColor: string;
+  code: string;
+  title: string;
+  short: string;
+  statusZh: string;
+  x: number;
+  y: number;
+  tilt: number;
+  verified: string;
+  unverified: string;
+  source: string;
+  isLocal?: boolean;
+}
+
+export interface ClueEdge {
+  from: string;
+  to: string;
+  label: string;
+  tone: 'danger' | 'warn' | 'solved';
+}
+
 export interface ResearchData {
   meta: {
     projectName: string;
@@ -364,6 +476,14 @@ export interface ResearchData {
     status: string;
     note: string;
     models: ExpAJudgeModel[];
+  };
+  expA1Pilot: ExpA1Pilot;
+  upcomingExperiments: UpcomingExperiment[];
+  dailyActivity: DailyActivityDay[];
+  progressTree: ProgressTreeNode[];
+  clueBoard: {
+    nodes: ClueNode[];
+    edges: ClueEdge[];
   };
   overlapMatrix: {
     rows: { id: string; label: string; size: string }[];

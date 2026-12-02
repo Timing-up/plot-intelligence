@@ -41,13 +41,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const allItems = useMemo<SearchHit[]>(() => {
     const items: SearchHit[] = [];
 
-    for (const h of data.hypotheses) {
+    for (const c of data.clueBoard.nodes) {
       items.push({
-        id: `hyp-${h.id}`,
-        group: '待检假说',
-        title: `${h.id} · ${h.title}`,
-        subtitle: h.statusZh,
-        tab: 'overview',
+        id: `clue-${c.id}`,
+        group: `线索板 · ${c.kindZh}`,
+        title: `${c.code} · ${c.title}`,
+        subtitle: c.short,
+        tab: 'issues',
+      });
+    }
+
+    for (const pt of data.progressTree) {
+      items.push({
+        id: `pt-${pt.id}`,
+        group: `进展树 · ${pt.branchZh}`,
+        title: `${pt.date} · ${pt.title}`,
+        subtitle: pt.summary,
+        tab: 'timeline',
       });
     }
 

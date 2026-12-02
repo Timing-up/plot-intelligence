@@ -6,14 +6,10 @@ import type { SeasonId } from './components/JiuzhaigouSky';
 import { FlipCountdown } from './components/FlipCountdown';
 import { CommandPalette } from './components/CommandPalette';
 import { HeroStoryArc } from './components/HeroStoryArc';
-import { ActivityHeatmap } from './components/ActivityHeatmap';
-import { HypothesisBoard } from './components/HypothesisBoard';
-import { SprintTimeline } from './components/SprintTimeline';
-import { ConStoryHeatmap } from './components/ConStoryHeatmap';
-import { NarrativeCharts } from './components/NarrativeCharts';
-import { ExpACalibration } from './components/ExpACalibration';
+import { ResearchTreeTimeline } from './components/ResearchTreeTimeline';
+import { ExperimentLab } from './components/ExperimentLab';
 import { AssetLibrary } from './components/AssetLibrary';
-import { IssueTracker } from './components/IssueTracker';
+import { ClueBoard } from './components/ClueBoard';
 import { ResearchNotes } from './components/ResearchNotes';
 
 const data = rawData as unknown as ResearchData;
@@ -107,7 +103,7 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openIssueCount = data.issues.filter((i) => i.status === 'open').length;
+  const clueCount = data.clueBoard.nodes.length;
 
   return (
     <Layout
@@ -127,7 +123,7 @@ export const App: React.FC = () => {
       onOpenSearch={() => setSearchOpen(true)}
       syncedAt={data.meta.syncedAt}
       planVersion={data.meta.planVersion}
-      issueOpenCount={openIssueCount}
+      clueCount={clueCount}
       skyRightOverlay={<FlipCountdown deadlines={data.meta.deadlines} />}
     >
       {activeTab === 'overview' && (
@@ -136,72 +132,50 @@ export const App: React.FC = () => {
             data={data}
             blindMode={blindMode}
             onGoExperiments={() => handleJump('experiments')}
-            onGoTimeline={() => handleJump('timeline')}
-            onGoAssets={() => handleJump('assets')}
+            onGoProgressTree={() => handleJump('timeline')}
           />
 
-          {/* Compact 4 KPI Ribbon */}
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="核心实测数据概览">
+          {/* Clean Archival Metric Strip (4 real workspace figures) */}
+          <section
+            className="manuscript-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x overflow-hidden"
+            style={{ borderColor: 'var(--border)' }}
+            aria-label="核心实测数据概览"
+          >
             {data.meta.kpis.map((kpi) => (
-              <div key={kpi.label} className="manuscript-card px-4 py-3.5 flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[11px] font-medium" style={{ color: 'var(--ink-3)' }}>
-                    {kpi.label}
-                  </div>
-                  <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="font-mono-num text-2xl font-bold" style={{ color: 'var(--ink)' }}>
-                      {kpi.value}
-                    </span>
-                    <span className="text-xs" style={{ color: 'var(--ink-3)' }}>
-                      {kpi.unit}
-                    </span>
-                  </div>
+              <div key={kpi.label} className="px-5 py-4 flex flex-col justify-between gap-0.5" style={{ borderColor: 'var(--border)' }}>
+                <div className="text-[11px] font-medium" style={{ color: 'var(--ink-3)' }}>
+                  {kpi.label}
+                </div>
+                <div className="flex items-baseline gap-1.5 mt-0.5">
+                  <span className="font-mono-num text-2xl font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
+                    {kpi.value}
+                  </span>
+                  <span className="text-xs" style={{ color: 'var(--ink-3)' }}>
+                    {kpi.unit}
+                  </span>
                 </div>
               </div>
             ))}
           </section>
 
-          {/* Compact Activity Strip */}
-          <ActivityHeatmap days={data.sprintCalendar} />
-
-          {/* Interactive Evidence Flow Graph (Hypotheses -> Routes) */}
-          <HypothesisBoard
-            hypotheses={data.hypotheses}
-            routes={data.candidateRoutes}
-            blindMode={blindMode}
+          {/* Compact Vertical Branching Research Tree Preview */}
+          <ResearchTreeTimeline
+            nodes={data.progressTree}
+            compact
+            onJumpTab={(tab) => handleJump(tab)}
+            onExpandAllView={() => handleJump('timeline')}
           />
         </div>
       )}
 
       {activeTab === 'experiments' && (
-        <div className="space-y-5 animate-panel-enter">
-          <ConStoryHeatmap
-            models={data.constoryAudit.models}
-            subtypes={data.constoryAudit.subtypes}
-            quotes={data.constoryAudit.sampleQuotes}
-            totalStories={data.constoryAudit.totalValidStories}
-            totalBugs={data.constoryAudit.totalBugs}
-            highlightModelId={highlightModelId}
-          />
-
-          <NarrativeCharts
-            initialAudit={data.initialAudit}
-            models={data.constoryAudit.models}
-          />
-
-          <ExpACalibration
-            arcs={data.expA.arcs}
-            note={data.expA.note}
-            models={data.expA.models}
-          />
-        </div>
+        <ExperimentLab data={data} highlightModelId={highlightModelId} />
       )}
 
       {activeTab === 'timeline' && (
-        <SprintTimeline
-          phases={data.longTermPhases}
-          weeks={data.sprintWeeks}
-          blindMode={blindMode}
+        <ResearchTreeTimeline
+          nodes={data.progressTree}
+          onJumpTab={(tab) => handleJump(tab)}
         />
       )}
 
@@ -217,7 +191,9 @@ export const App: React.FC = () => {
         />
       )}
 
-      {activeTab === 'issues' && <IssueTracker issues={data.issues} />}
+      {activeTab === 'issues' && (
+        <ClueBoard nodes={data.clueBoard.nodes} edges={data.clueBoard.edges} />
+      )}
 
       {activeTab === 'notes' && (
         <ResearchNotes repoNotes={data.notes} blindMode={blindMode} />
