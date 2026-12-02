@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, FileSearch, Flame, Quote, X } from 'lucide-react';
 import type { ConStoryModel, SampleQuote, SubtypeInfo } from '../types/research';
 
@@ -305,7 +306,8 @@ export const ConStoryHeatmap: React.FC<ConStoryHeatmapProps> = ({
       </div>
 
       {/* Right-Slide Archival Inspection Drawer */}
-      {drawerSelection && (
+      {drawerSelection &&
+        createPortal(
         <div
           className="fixed inset-0 z-50 flex justify-end"
           style={{ backgroundColor: 'rgba(18, 17, 14, 0.45)', backdropFilter: 'blur(2px)' }}
@@ -444,7 +446,8 @@ export const ConStoryHeatmap: React.FC<ConStoryHeatmapProps> = ({
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

@@ -44,7 +44,7 @@ export const NAV_ITEMS: {
   { id: 'overview', label: '总览', shortLabel: '总览', icon: LayoutDashboard },
   { id: 'experiments', label: '实验看板', shortLabel: '实验', icon: FlaskConical },
   { id: 'timeline', label: '时间线', shortLabel: '时间线', icon: CalendarClock },
-  { id: 'assets', label: '资产星图', shortLabel: '资产', icon: Database },
+  { id: 'assets', label: '书架与文献', shortLabel: '书架', icon: Database },
   { id: 'issues', label: '问题矩阵', shortLabel: '问题', icon: ShieldAlert },
   { id: 'notes', label: '灵感笔记', shortLabel: '笔记', icon: FileText },
 ];

@@ -191,9 +191,35 @@ export interface OverlapCell {
   note: string;
 }
 
+export interface DatasetMetric {
+  label: string;
+  value: string;
+}
+
+export interface DatasetSplit {
+  label: string;
+  value: number;
+  pct: number;
+  color: string;
+}
+
+export interface DatasetFlowNode {
+  title: string;
+  sub: string;
+}
+
+export interface DatasetSchemaField {
+  name: string;
+  type: string;
+  role: string;
+  desc: string;
+}
+
 export interface DatasetItem {
   id: string;
   name: string;
+  spineTag: string;
+  coverColor: string;
   kind: 'dataset' | 'benchmark';
   direction: string;
   status: 'linked' | 'partial' | 'planned' | 'audited';
@@ -204,6 +230,13 @@ export interface DatasetItem {
   usage: string;
   caveat: string;
   url: string;
+  schemaVerified: boolean;
+  formatBadge: string;
+  metrics: DatasetMetric[];
+  splits: DatasetSplit[];
+  flowNodes: DatasetFlowNode[];
+  schemaFields: DatasetSchemaField[];
+  samplePreview: string;
 }
 
 export interface PaperItem {

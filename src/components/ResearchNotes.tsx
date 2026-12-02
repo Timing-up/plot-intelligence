@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, EyeOff, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import type { NoteItem } from '../types/research';
 
@@ -218,7 +219,8 @@ export const ResearchNotes: React.FC<ResearchNotesProps> = ({ repoNotes, blindMo
       </section>
 
       {/* Slide-Over Reading Drawer */}
-      {activeNote && (
+      {activeNote &&
+        createPortal(
         <div
           className="fixed inset-0 z-50 flex justify-end"
           style={{ backgroundColor: 'rgba(15, 25, 36, 0.42)', backdropFilter: 'blur(3px)' }}
@@ -288,7 +290,8 @@ export const ResearchNotes: React.FC<ResearchNotesProps> = ({ repoNotes, blindMo
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
