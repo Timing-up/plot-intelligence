@@ -109,13 +109,13 @@ export const ConStoryHeatmap: React.FC<ConStoryHeatmapProps> = ({
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
             <Flame className="w-3.5 h-3.5" />
-            <span>热力图 ② · ConStory-Bench 9 主流模型 × 19 类长故事错误矩阵</span>
+            <span>ConStory-Bench · 9 个模型 × 19 类长故事报错</span>
           </div>
           <h3 className="font-editorial text-lg font-semibold mt-0.5">
-            {totalStories.toLocaleString()} 篇长故事 · {totalBugs.toLocaleString()} 条报错热力矩阵
+            {totalStories.toLocaleString()} 篇长故事 · {totalBugs.toLocaleString()} 处报错分布
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
-            前 5 类表层事实占 79% · 点击任意格从右侧滑出原文抽查与误报批注
+            前 5 类表层事实与数字错误占 79%
           </p>
         </div>
 

@@ -126,18 +126,18 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
               {view === 'bookshelf' ? <BookOpen className="w-4 h-4" /> : <BookMarked className="w-4 h-4" />}
             </span>
             <h2 className="font-editorial text-xl font-bold m-0">
-              {view === 'bookshelf' ? '语料与评测藏书架' : '核心文献坐标星图'}
+              {view === 'bookshelf' ? '数据与评测' : '相关文献'}
             </h2>
           </div>
 
           <LiquidSegmented
-            ariaLabel="切换语料书架或文献星图"
+            ariaLabel="切换数据与文献"
             size="md"
             value={view}
             onChange={setView}
             options={[
-              { id: 'bookshelf', label: '语料书架', badge: datasets.length, icon: BookOpen },
-              { id: 'papers', label: '文献星图', badge: papers.length, icon: BookMarked },
+              { id: 'bookshelf', label: '数据集', badge: datasets.length, icon: BookOpen },
+              { id: 'papers', label: '文献', badge: papers.length, icon: BookMarked },
             ]}
           />
         </div>
@@ -153,7 +153,7 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={view === 'bookshelf' ? '快速筛选书架上的语料或评测集…' : '快速过滤 25 篇文献…'}
+              placeholder={view === 'bookshelf' ? '搜索数据集或评测集…' : '搜索 25 篇文献…'}
               className="flex-1 bg-transparent outline-none"
               style={{ color: 'var(--ink)' }}
             />

@@ -58,12 +58,12 @@ export const OverlapHeatmap: React.FC<OverlapHeatmapProps> = ({ matrix }) => {
     <section className="manuscript-card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--vermilion)' }}>
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>热力图 ④ · 语料库 × 评测集跨库作品重合与防污染审计矩阵</span>
+            <span>跨库重合检查</span>
           </div>
           <h3 className="font-editorial text-lg font-bold mt-1">
-            严守「同一部作品绝不同时落入训练集与测试集」红线
+            同一部作品不拆进训练集和测试集
           </h3>
         </div>
       </div>

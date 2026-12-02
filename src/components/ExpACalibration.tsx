@@ -36,13 +36,13 @@ export const ExpACalibration: React.FC<ExpACalibrationProps> = ({ arcs, models }
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--navy)' }}>
             <Grid3X3 className="w-3.5 h-3.5" />
-            <span>热力图 ③ · 实验 A 自动裁判校准 7×7 混淆矩阵</span>
+            <span>Exp A0 · 自动裁判 7 类故事结局校准</span>
           </div>
           <h3 className="font-editorial text-lg font-semibold mt-0.5">
-            实验 A 自动裁判 7×7 校准混淆矩阵
+            自动裁判 7 类结局对照表
           </h3>
           <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
-            行 = 专家真值 · 列 = 裁判预测 · 点击任意数字格查看裁判原始判断理由
+            行：人工真值 · 列：模型判断
           </p>
         </div>
 

@@ -44,7 +44,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     for (const c of data.clueBoard.nodes) {
       items.push({
         id: `clue-${c.id}`,
-        group: `线索板 · ${c.kindZh}`,
+        group: `问题与猜想 · ${c.kindZh}`,
         title: `${c.code} · ${c.title}`,
         subtitle: c.short,
         tab: 'issues',
@@ -54,7 +54,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     for (const pt of data.progressTree) {
       items.push({
         id: `pt-${pt.id}`,
-        group: `进展树 · ${pt.branchZh}`,
+        group: `研究进展 · ${pt.branchZh}`,
         title: `${pt.date} · ${pt.title}`,
         subtitle: pt.summary,
         tab: 'timeline',

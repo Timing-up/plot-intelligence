@@ -29,11 +29,11 @@ interface CircuitCommit {
   jumpTab: TabId;
 }
 
-const BRANCH_CONFIG: Record<GitBranchId, { label: string; color: string; soft: string; lane: 0 | 1 | 2 | 3 }> = {
-  main: { label: 'main', color: 'var(--teal)', soft: 'var(--teal-soft)', lane: 0 },
-  'lit/data': { label: 'lit/data', color: 'var(--ochre)', soft: 'var(--ochre-soft)', lane: 1 },
-  'exp/arc': { label: 'exp/arc', color: 'var(--vermilion)', soft: 'var(--vermilion-soft)', lane: 2 },
-  'exp/long': { label: 'exp/long', color: 'var(--navy)', soft: 'var(--navy-soft)', lane: 3 },
+const BRANCH_CONFIG: Record<GitBranchId, { label: string; shortLabel: string; color: string; soft: string; lane: 0 | 1 | 2 | 3 }> = {
+  main: { label: '主线', shortLabel: '主线', color: 'var(--teal)', soft: 'var(--teal-soft)', lane: 0 },
+  'lit/data': { label: '语料与文献', shortLabel: '语料', color: 'var(--ochre)', soft: 'var(--ochre-soft)', lane: 1 },
+  'exp/arc': { label: '故事弧实验', shortLabel: '弧线', color: 'var(--vermilion)', soft: 'var(--vermilion-soft)', lane: 2 },
+  'exp/long': { label: '长程实验', shortLabel: '长程', color: 'var(--navy)', soft: 'var(--navy-soft)', lane: 3 },
 };
 
 // Real workspace research history modeled as a true branching Git PCB Circuit DAG (newest at top)
@@ -47,8 +47,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     isHead: true,
     date: '12-02',
     time: '09:41',
-    title: 'Exp B1 · 长程认知隔离与条件失效衰减脚本',
-    summary: '基于 8 篇 ConStory 无错长文 + 2 部 BookSum 构造 10 套对称反事实样本（仅差开端 1–2 句），拉伸至 2k / 8k / 16k 跨度实测漏检与误报。',
+    title: 'Exp B1 · 长程前后文矛盾测试脚本',
+    summary: '基于 8 篇 ConStory 无错长文 + 2 部 BookSum 构造 10 套对照样本（仅差开头 1–2 句），拉伸至 2k / 8k / 16k 长度实测漏检与误报。',
     metrics: ['10 套长文', '2k→16k', '脚本就绪'],
     artifact: 'code/experiments/exp_b1_longrange_audit.py',
     jumpTab: 'experiments',
@@ -62,8 +62,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     isHead: true,
     date: '12-02',
     time: '07:07',
-    title: 'Exp A2 · 无软化暗黑原汁开场 + 旗舰对照脚本',
-    summary: '针对 A1 抓出的改写温和化偏差，改为仅替换 20 部真实电影片名与人名，100% 保留原始危机冲突设定，横评轻量与 2026 旗舰模型。',
+    title: 'Exp A2 · 无改写暗黑原片开场 + 旗舰对比脚本',
+    summary: '针对 A1 查出的改写开场偏温和问题，改为只替换 20 部真实电影片名和人名，完整保留原始冲突设定，对比轻量和 2026 旗舰模型。',
     metrics: ['20 部原片', '15 暗黑+5 对照', '脚本就绪'],
     artifact: 'code/experiments/exp_a2_dark_flagship.py',
     jumpTab: 'experiments',
@@ -78,8 +78,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     isMerge: true,
     date: '12-02',
     time: '05:20',
-    title: '主线阶段汇合 · 圆满塌缩与两项基准偏差入档',
-    summary: '合入 Exp A0/A1 实测报告与 25 篇文献防撞车边界：确认轻量新模型悲剧率仅 0–3.3%，并立项 Exp A2（原汁开场）与 Exp B1（长程反事实）。',
+    title: '主线汇总 · 结局趋同与两项数据偏差',
+    summary: '汇总 Exp A0/A1 实测结果与 25 篇相关文献边界：轻量新模型悲剧结局仅 0–3.3%，定下下一步 Exp A2（原汁开场）和 Exp B1（长程前后文测试）。',
     metrics: ['420 次实测', '双评 96.7%', '$0.26–$0.78'],
     artifact: 'resources/exp_a_pilot_report.md',
     jumpTab: 'issues',
@@ -93,7 +93,7 @@ const GIT_COMMITS: CircuitCommit[] = [
     date: '12-02',
     time: '05:17',
     title: 'Exp A1 · 2026 三家轻量模型 90 篇首跑实测',
-    summary: 'gpt-5-mini / deepseek-v4-flash / qwen3.8-flash 同题各写 30 篇并完成 180 次跨厂商盲评，同时发现 Narrative-Discourse 改写开场温和化偏差。',
+    summary: 'gpt-5-mini / deepseek-v4-flash / qwen3.8-flash 同题各写 30 篇并完成 180 次跨厂商盲评，同时查出 Narrative-Discourse 改写开场偏温和的问题。',
     metrics: ['90 篇生成', '180 次盲评', '悲剧 0–3.3%'],
     artifact: 'resources/exp_a_pilot_report.json',
     jumpTab: 'experiments',
@@ -107,7 +107,7 @@ const GIT_COMMITS: CircuitCommit[] = [
     date: '12-02',
     time: '05:08',
     title: 'Exp A0 · AI 裁判两轮校准（5 组 / 150 次）',
-    summary: '发现未校准裁判会“洗白”人类悲剧；升级 v2 逐字复述结尾规则后，qwen3.8-flash 正/悲剧准确升至 82.8%，关闭隐藏思考提速 6–10 倍。',
+    summary: '发现未校准裁判会把人类悲剧判成喜剧；改用先复述原文结尾再判定的规则后，qwen3.8-flash 正/悲剧判断准确率升至 82.8%，关闭隐藏思考提速 6–10 倍。',
     metrics: ['5 组裁判', '准确 82.8%', '一致 96.7%'],
     artifact: 'resources/exp_a_runs/',
     jumpTab: 'experiments',
@@ -120,8 +120,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     parents: ['c02'],
     date: '12-02',
     time: '02:20',
-    title: '25 篇文献星图与 4 条拥挤赛道摸排',
-    summary: '精读 10 篇 2023–2026 核心论文，标明 PLOTTER / PlotTwist / POLARIS / NSTAgent 撞车红线，凝练 3 块尚未做透的研究空白。',
+    title: '25 篇相关文献整理与 4 条拥挤方向',
+    summary: '精读 10 篇 2023–2026 核心论文，标出 PLOTTER / PlotTwist / POLARIS / NSTAgent 已占满的方向，整理出 3 块还没做透的研究空白。',
     metrics: ['25 篇文献', '10 篇精读', '4 条红线'],
     artifact: 'resources/literature_matrix.md',
     jumpTab: 'assets',
@@ -134,8 +134,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     parents: ['c03'],
     date: '12-02',
     time: '01:57',
-    title: 'ConStory-Bench 9 主流模型 17,707 篇错误谱审计',
-    summary: '统计 6,379 处矛盾与每万词密度：79% 属表层事实数字错，信息差穿帮为 0 检出，抽出 19 条原文证据并分叉开启 exp/long。',
+    title: 'ConStory-Bench 9 个模型 17,707 篇长故事报错分析',
+    summary: '统计 6,379 处矛盾和每万词出错率：79% 是表层数字和事实错误，角色信息差穿帮检出为 0，抽出 19 条原文证据并分出长程测试分支。',
     metrics: ['17,707 篇', '6,379 处错', '19 条原文'],
     artifact: 'resources/constory_9models_audit.json',
     jumpTab: 'experiments',
@@ -149,8 +149,8 @@ const GIT_COMMITS: CircuitCommit[] = [
     isMerge: true,
     date: '12-02',
     time: '00:54',
-    title: '四套核心语料与基准首次全景体检',
-    summary: '测得 GPT-4 高潮提前 11.6%、DOC V2 读者 60.8% 看重人物动机与共情、LitVISTA 7,703 节点跨度分布，查出 BookSum 3 部莎士比亚跨集重合。',
+    title: '4 套核心数据与评测首次核对',
+    summary: '测得 GPT-4 高潮提前 11.6%、DOC V2 读者 60.8% 更在意人物动机和牵挂、LitVISTA 7,703 个事件跨度分布，查出 BookSum 有 3 部莎士比亚作品跨集重合。',
     metrics: ['439 篇弧线', '7,000 对人评', '7,703 节点'],
     artifact: 'resources/initial_data_audit.json',
     jumpTab: 'experiments',
@@ -163,9 +163,9 @@ const GIT_COMMITS: CircuitCommit[] = [
     parents: ['c01'],
     date: '12-01',
     time: '06:16',
-    title: '7 套语料/评测落地与 Zotero 接入',
-    summary: 'BookSum / CMU / WikiPlots 及 4 套公开基准全部本地解析验证字段 Schema，归档先导手工推演笔记为待检猜想池。',
-    metrics: ['7/11 落地', '142k+ 章节', 'Schema 已验'],
+    title: '7 套数据落地与 Zotero 文献接入',
+    summary: '本地验证 BookSum / CMU / WikiPlots 及 4 套公开评测的字段结构，把早期手工例子单独标为待验证猜想。',
+    metrics: ['7/11 落地', '142k+ 章节', '字段已验'],
     artifact: 'link.md + paper/index.md',
     jumpTab: 'assets',
   },
@@ -177,9 +177,9 @@ const GIT_COMMITS: CircuitCommit[] = [
     parents: [],
     date: '12-01',
     time: '01:54',
-    title: 'init · 确立「情节与文笔解耦」核心问题',
-    summary: '建立实证驱动研究规范：不预设模型缺陷、不做单案例外推，先在真实多体裁语料与公开基准上做平行体检。',
-    metrics: ['Plot Studio', '实证基线'],
+    title: '确立「情节与文笔分开测」研究方向',
+    summary: '定下基本做法：不提前预设模型哪里不行，也不用单个例子下结论，先在真实多题材文本和公开评测上实测。',
+    metrics: ['Plot Studio', '起点记录'],
     artifact: 'README.md',
     jumpTab: 'overview',
   },
@@ -317,29 +317,29 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
           </span>
           <div>
             <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight m-0 leading-tight">
-              {compact ? '研究电路进展树' : 'Git 研究进展电路树'}
+              {compact ? '最近研究进展' : '研究进展'}
             </h2>
           </div>
           <span
             className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0"
             style={{ backgroundColor: 'var(--teal-soft)', borderColor: 'color-mix(in srgb, var(--teal) 26%, transparent)', color: 'var(--teal)' }}
           >
-            4 分支 · {GIT_COMMITS.length} 节点
+            4 条分支 · {GIT_COMMITS.length} 条记录
           </span>
         </div>
 
         <div className="flex items-center gap-2 max-w-full min-w-0">
           {!compact ? (
             <LiquidSegmented
-              ariaLabel="按分支筛选电路节点"
+              ariaLabel="按分支筛选研究进展"
               value={branchFilter}
               onChange={setBranchFilter}
               options={[
                 { id: 'all', label: '全部', badge: GIT_COMMITS.length },
-                { id: 'main', label: 'main', dotColor: 'var(--teal)' },
-                { id: 'exp/arc', label: 'exp/arc', dotColor: 'var(--vermilion)' },
-                { id: 'exp/long', label: 'exp/long', dotColor: 'var(--navy)' },
-                { id: 'lit/data', label: 'lit/data', dotColor: 'var(--ochre)' },
+                { id: 'main', label: '主线', dotColor: 'var(--teal)' },
+                { id: 'exp/arc', label: '故事弧', dotColor: 'var(--vermilion)' },
+                { id: 'exp/long', label: '长程', dotColor: 'var(--navy)' },
+                { id: 'lit/data', label: '语料', dotColor: 'var(--ochre)' },
               ]}
             />
           ) : (
@@ -350,7 +350,7 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
                 className="liquid-glass pressable px-3.5 h-8 rounded-full text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                 style={{ color: 'var(--teal)' }}
               >
-                <span>完整电路树</span>
+                <span>全部进展</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             )
@@ -358,16 +358,15 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
         </div>
       </div>
 
-      {/* Main Split Stage: Left PCB Circuit Git Graph | Right Sticky Liquid-Glass Commit Inspector */}
+      {/* Main Split Stage: Left Branching Graph | Right Sticky Liquid-Glass Detail Inspector */}
       <div className={`grid grid-cols-1 ${compact ? '' : 'lg:grid-cols-12'} gap-5 items-start`}>
-        {/* PCB Circuit Canvas + Aligned Commit Rows */}
         <div
           className={`${compact ? '' : 'lg:col-span-7'} pcb-blueprint rounded-2xl border overflow-x-auto editorial-scroll`}
           style={{ borderColor: 'var(--border)' }}
         >
           {/* Branch Bus Header Rail */}
           <div
-            className="flex items-center border-b px-2 py-2 text-[10px] font-mono-num min-w-[480px]"
+            className="flex items-center border-b px-2 py-2 text-[10px] min-w-[480px]"
             style={{ borderColor: 'var(--border)', backgroundColor: 'rgba(255,255,255,0.22)' }}
           >
             <div className="shrink-0 relative h-4" style={{ width: `${SVG_W}px` }}>
@@ -376,17 +375,17 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
                 return (
                   <span
                     key={bId}
-                    className="absolute -translate-x-1/2 top-0 text-[9px] font-bold px-1 rounded"
+                    className="absolute -translate-x-1/2 top-0 text-[10px] font-semibold px-1 rounded whitespace-nowrap"
                     style={{ left: `${LANE_X[cfg.lane]}px`, color: cfg.color }}
                   >
-                    {bId === 'main' ? 'MAIN' : bId === 'lit/data' ? 'DATA' : bId === 'exp/arc' ? 'ARC' : 'LONG'}
+                    {cfg.shortLabel}
                   </span>
                 );
               })}
             </div>
-            <div className="flex-1 flex items-center justify-between px-2" style={{ color: 'var(--ink-3)' }}>
-              <span>COMMIT / ARTIFACT NODE</span>
-              <span>TIMESTAMP</span>
+            <div className="flex-1 flex items-center justify-between px-2 font-medium" style={{ color: 'var(--ink-3)' }}>
+              <span>进展记录</span>
+              <span>日期</span>
             </div>
           </div>
 
@@ -398,7 +397,7 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
               height={svgH}
               viewBox={`0 0 ${SVG_W} ${svgH}`}
               className="shrink-0 block"
-              aria-label="研究分支电路拓扑图"
+              aria-label="研究进展分支图"
             >
               {/* Faint vertical PCB background guide rails */}
               {LANE_X.map((lx, idx) => (
@@ -545,20 +544,20 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span
-                            className="font-mono-num text-[10px] font-bold px-1.5 py-0.2 rounded"
+                            className="text-[10px] font-semibold px-1.5 py-0.2 rounded"
                             style={{ backgroundColor: meta.soft, color: meta.color }}
                           >
-                            {c.branch}
+                            {meta.label}
                           </span>
                           <code className="font-mono-num text-[10px]" style={{ color: 'var(--ink-3)' }}>
                             {c.hash}
                           </code>
                           {c.isHead && (
                             <span
-                              className="font-mono-num text-[9px] font-bold px-1.5 rounded-full"
+                              className="text-[9px] font-semibold px-1.5 rounded-full"
                               style={{ backgroundColor: meta.color, color: '#fff' }}
                             >
-                              HEAD
+                              最新
                             </span>
                           )}
                           {c.isMerge && (
@@ -595,11 +594,11 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
             <div className="flex items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-2">
                 <span
-                  className="inline-flex items-center gap-1 font-mono-num text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full"
                   style={{ backgroundColor: selectedBranchMeta.soft, color: selectedBranchMeta.color }}
                 >
                   <GitCommitHorizontal className="w-3.5 h-3.5" />
-                  {selectedCommit.branch}
+                  {selectedBranchMeta.label}
                 </span>
                 <code className="font-mono-num text-xs" style={{ color: 'var(--ink-3)' }}>
                   #{selectedCommit.hash}
@@ -634,8 +633,8 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
             {/* Parent Ancestry Links */}
             {selectedCommit.parents.length > 0 && (
               <div className="pt-3 border-t space-y-1.5" style={{ borderColor: 'var(--border)' }}>
-                <div className="font-mono-num text-[10px] tracking-wider uppercase" style={{ color: 'var(--ink-3)' }}>
-                  PARENT COMMITS ({selectedCommit.parents.length})
+                <div className="text-[11px] font-medium" style={{ color: 'var(--ink-3)' }}>
+                  前置进展（{selectedCommit.parents.length}）
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedCommit.parents.map((pid) => {
@@ -677,7 +676,7 @@ export const ResearchTreeTimeline: React.FC<ResearchTreeTimelineProps> = ({
                   className="liquid-glass pressable px-3.5 h-8 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
                   style={{ color: 'var(--teal)' }}
                 >
-                  <span>进入模块</span>
+                  <span>查看详情</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               )}

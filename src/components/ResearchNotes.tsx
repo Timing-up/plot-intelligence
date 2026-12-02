@@ -90,7 +90,7 @@ export const ResearchNotes: React.FC<ResearchNotesProps> = ({ repoNotes, blindMo
       <section className="manuscript-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <h2 className="font-editorial text-xl font-bold m-0">研究随笔与灵感</h2>
+            <h2 className="font-editorial text-xl font-bold m-0">研究笔记</h2>
             <span
               className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
               style={{ backgroundColor: 'var(--teal-soft)', borderColor: 'color-mix(in srgb, var(--teal) 26%, transparent)', color: 'var(--teal)' }}

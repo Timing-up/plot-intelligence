@@ -43,11 +43,11 @@ export const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
 }[] = [
   { id: 'overview', label: '总览', shortLabel: '总览', icon: LayoutDashboard },
-  { id: 'experiments', label: '实验台', shortLabel: '实验', icon: FlaskConical },
-  { id: 'timeline', label: '进展树', shortLabel: '进展', icon: GitBranch },
-  { id: 'assets', label: '书架', shortLabel: '书架', icon: Library },
-  { id: 'issues', label: '线索板', shortLabel: '线索', icon: Pin },
-  { id: 'notes', label: '随笔', shortLabel: '随笔', icon: Feather },
+  { id: 'experiments', label: '实验', shortLabel: '实验', icon: FlaskConical },
+  { id: 'timeline', label: '进展', shortLabel: '进展', icon: GitBranch },
+  { id: 'assets', label: '数据', shortLabel: '数据', icon: Library },
+  { id: 'issues', label: '线索', shortLabel: '线索', icon: Pin },
+  { id: 'notes', label: '笔记', shortLabel: '笔记', icon: Feather },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -336,7 +336,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="flex items-center gap-2">
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
           <span>
-            {blindMode ? 'Plot Research Studio · 双盲匿名视图' : 'Plot Studio · 实证数据驱动的情节研究手记'}
+            {blindMode ? 'Plot Research · 双盲匿名视图' : 'Plot Studio · 情节研究记录'}
           </span>
         </div>
         <div className="font-mono-num flex items-center gap-3 shrink-0">

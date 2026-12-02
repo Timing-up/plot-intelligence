@@ -65,7 +65,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
           { id: 'arcs', label: '7 类故事弧', badge: '439' },
           { id: 'doc', label: 'DOC V2 偏好', badge: '7k' },
           { id: 'bubble', label: '篇幅 × 错率' },
-          { id: 'litvista', label: 'LitVISTA 骨架' },
+          { id: 'litvista', label: 'LitVISTA 事件跨度' },
         ]}
       />
 
@@ -75,7 +75,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--navy)' }}>
             <BarChart3 className="w-3.5 h-3.5" />
-            <span>故事弧塌缩实测 · Narrative-Discourse（439 篇专家标注）</span>
+            <span>Narrative-Discourse · 439 篇人工标注</span>
           </div>
           <h3 className="font-editorial text-lg font-bold mt-1">
             GPT 51.1% 扎堆“先跌再爬”，三类悲剧仅剩人类四分之一
@@ -166,7 +166,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--teal)' }}>
             <Users className="w-3.5 h-3.5" />
-            <span>真实读者审美拆解 · DOC V2（7,000 对人工偏好与手写理由）</span>
+            <span>DOC V2 · 7,000 对人工偏好与理由</span>
           </div>
           <h3 className="font-editorial text-lg font-bold mt-1">
             单查“逻辑漏洞”只覆盖约 20%，人物牵挂才是 60.8% 的大头
@@ -254,7 +254,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
             <ScatterChart className="w-3.5 h-3.5" />
-            <span>篇幅 × 错误密度双维定位 · ConStory-Bench 9 模型</span>
+            <span>ConStory-Bench · 9 个模型篇幅与出错率</span>
           </div>
           <h3 className="font-editorial text-lg font-bold mt-1">
             同样写到 9,000 词，旗舰模型之间的出错率仍相差近 5 倍
@@ -438,7 +438,7 @@ export const NarrativeCharts: React.FC<NarrativeChartsProps> = ({ initialAudit, 
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--ochre)' }}>
             <Layers className="w-3.5 h-3.5" />
-            <span>真实小说骨架解剖 · LitVISTA & CMU Book Summary</span>
+            <span>LitVISTA & CMU · 99 部小说事件跨度</span>
           </div>
           <h3 className="font-editorial text-lg font-bold mt-1">
             驱动情节的“关键事件”不到两成，长程依赖是关键少数

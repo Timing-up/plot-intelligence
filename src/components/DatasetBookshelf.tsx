@@ -177,7 +177,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-2.5">
           <h3 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight m-0">
-            {datasets.length} 册藏书 · 已落地 {landedPct}%
+            {datasets.length} 套数据与评测 · 已落地 {landedPct}%
           </h3>
           {hoveredBook && (
             <span
@@ -195,7 +195,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
             className="liquid-glass pressable text-xs px-3 h-7 rounded-full cursor-pointer"
             style={{ color: 'var(--ink)' }}
           >
-            全部 {datasets.length} 册
+            全部 {datasets.length} 套
           </button>
         )}
       </div>
@@ -345,7 +345,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         {/* Card 1: Stacked Horizontal Book-Pile Chart */}
         <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-editorial text-sm font-bold m-0">藏书规模堆叠</h4>
+            <h4 className="font-editorial text-sm font-bold m-0">数据规模对比</h4>
             <span className="font-mono-num text-[11px]" style={{ color: 'var(--ink-3)' }}>7 套代表</span>
           </div>
 
@@ -365,7 +365,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                   type="button"
                   onClick={() => setOpenBookId(b.id)}
                   className="flex flex-col items-center gap-1.5 cursor-pointer group"
-                  title={`点击翻开 ${b.name} (${b.scale})`}
+                  title={`${b.name} (${b.scale})`}
                 >
                   <span className="font-mono-num text-[10px] font-semibold" style={{ color: isPlanned ? 'var(--ink-3)' : 'var(--ink)' }}>
                     {b.scaleScore}
@@ -395,16 +395,16 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         {/* Card 2: Punched Library Catalog Index Cards (A / B / C / D) */}
         <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-editorial text-sm font-bold m-0">藏书索引卡</h4>
+            <h4 className="font-editorial text-sm font-bold m-0">数据概览</h4>
             <span className="font-mono-num text-[10.5px]" style={{ color: 'var(--ink-3)' }}>A–D</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             {[
-              { code: 'A', title: '已落地语料', val: '142k+', sub: '3 册 · 作品级核查', target: 'D:booksum' },
+              { code: 'A', title: '已落地语料', val: '142k+', sub: '3 套 · 已按作品核查', target: 'D:booksum' },
               { code: 'B', title: '已落地评测', val: '4 套', sub: '含 17.7k 篇与 7k 对', target: 'B:constory_bench' },
-              { code: 'C', title: '已验 Schema', val: '7 / 11', sub: '本地实读表头与字段', target: 'B:doc_v2' },
-              { code: 'D', title: '防污染重叠', val: '4 处', sub: '已查明跨库重合部数', target: 'B:litvista' },
+              { code: 'C', title: '已验证字段', val: '7 / 11', sub: '本地实读表头与字段', target: 'B:doc_v2' },
+              { code: 'D', title: '跨库重合', val: '4 处', sub: '已查明重复作品部数', target: 'B:litvista' },
             ].map((card) => (
               <button
                 key={card.code}
@@ -438,7 +438,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
         {/* Card 3: Bookmark-Ribbon Scale Leaderboard */}
         <div className="glass-tile glass-tile-interactive p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-editorial text-sm font-bold m-0">体量前五榜</h4>
+            <h4 className="font-editorial text-sm font-bold m-0">规模前五</h4>
             <span className="font-mono-num text-[10.5px]" style={{ color: 'var(--vermilion)' }}>TOP 5</span>
           </div>
 
@@ -511,7 +511,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                     style={{ color: 'var(--ink-2)' }}
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>返回书架</span>
+                    <span>返回列表</span>
                   </button>
 
                   <div
@@ -528,10 +528,10 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                       style={{ color: 'var(--ink-2)' }}
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">上一本</span>
+                      <span className="hidden sm:inline">上一套</span>
                     </button>
                     <span className="font-mono-num px-2 text-[11px]" style={{ color: 'var(--ink-3)' }}>
-                      第 {openIndex + 1} / {shelfBooks.length} 本
+                      第 {openIndex + 1} / {shelfBooks.length} 套
                     </span>
                     <button
                       type="button"
@@ -542,7 +542,7 @@ export const DatasetBookshelf: React.FC<DatasetBookshelfProps> = ({ datasets }) 
                       className="pressable inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full cursor-pointer hover:bg-black/5"
                       style={{ color: 'var(--ink-2)' }}
                     >
-                      <span className="hidden sm:inline">下一本</span>
+                      <span className="hidden sm:inline">下一套</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

@@ -70,12 +70,12 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ days, onGoProg
       <div className="flex items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold min-w-0" style={{ color: 'var(--teal)' }}>
           <Activity className="w-3.5 h-3.5 shrink-0" />
-          <span className="whitespace-nowrap">每日研究活跃热力图</span>
+          <span className="whitespace-nowrap">研究活跃记录</span>
           <span
             className="font-mono-num text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap"
             style={{ backgroundColor: 'var(--bg)', color: 'var(--ink-2)', border: '1px solid var(--border)' }}
           >
-            {totals.events} 次实证记录
+            {totals.events} 条记录
           </span>
         </div>
         {onGoProgressTree && (
@@ -85,7 +85,7 @@ export const ActivityHeatmap: React.FC<ActivityHeatmapProps> = ({ days, onGoProg
             className="pressable text-[11px] font-medium inline-flex items-center gap-0.5 cursor-pointer whitespace-nowrap shrink-0"
             style={{ color: 'var(--teal)' }}
           >
-            <span>进展树</span>
+            <span>全部进展</span>
             <ArrowUpRight className="w-3 h-3" />
           </button>
         )}

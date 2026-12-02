@@ -19,11 +19,11 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
   const [expandedFinding, setExpandedFinding] = useState<string>(data.expA1Pilot.findings[0]?.id || 'A1-F1');
 
   const tabs: { id: ExpTabId; code: string; label: string; badge: string; done: boolean }[] = [
-    { id: 'exp_a1', code: 'Exp A1', label: '2026 模型结局首跑', badge: '90 篇 · 已出数', done: true },
+    { id: 'exp_a1', code: 'Exp A1', label: '2026 模型结局测试', badge: '90 篇 · 已出数', done: true },
     { id: 'exp_a0', code: 'Exp A0', label: 'AI 裁判校准', badge: `${data.expA.models.length} 组 · 已出数`, done: true },
-    { id: 'constory', code: 'ConStory', label: '9 模型长故事错误谱', badge: '17.7k 篇', done: true },
-    { id: 'baselines', code: '跨库体检', label: '人类与读者偏好基线', badge: '3 套基准', done: true },
-    { id: 'upcoming', code: 'A2 & B1', label: '在途实验设计', badge: '脚本就绪', done: false },
+    { id: 'constory', code: 'ConStory', label: '9 模型长故事报错', badge: '17.7k 篇', done: true },
+    { id: 'baselines', code: '基线对比', label: '人类与读者偏好', badge: '3 套数据', done: true },
+    { id: 'upcoming', code: 'A2 & B1', label: '待跑实验', badge: '脚本就绪', done: false },
   ];
 
   const pilot = data.expA1Pilot;
@@ -38,13 +38,13 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
               <FlaskConical className="w-4 h-4" />
             </span>
             <h2 className="font-editorial text-lg sm:text-xl font-bold tracking-tight m-0">
-              实验台
+              实验记录
             </h2>
             <span
               className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
               style={{ backgroundColor: 'var(--teal-soft)', borderColor: 'color-mix(in srgb, var(--teal) 26%, transparent)', color: 'var(--teal)' }}
             >
-              5 组视窗
+              5 组实验
             </span>
           </div>
         </div>
@@ -122,9 +122,9 @@ export const ExperimentLab: React.FC<ExperimentLabProps> = ({ data, highlightMod
               value={a1Metric}
               onChange={setA1Metric}
               options={[
-                { id: 'tragic', label: '结局极性' },
+                { id: 'tragic', label: '结局走向' },
                 { id: 'tp', label: '高潮位置' },
-                { id: 'entropy', label: '弧线多样度' },
+                { id: 'entropy', label: '结局丰富度' },
                 { id: 'bill', label: '成本账单' },
               ]}
             />

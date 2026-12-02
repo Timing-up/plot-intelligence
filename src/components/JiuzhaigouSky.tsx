@@ -262,7 +262,6 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
     };
   }, [theme, season, paused]);
 
-  const activeSeason = SEASONS.find((s) => s.id === season) || SEASONS[1];
   const isDark = theme === 'dark';
 
   return (
@@ -286,9 +285,9 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
                 objectPosition: s.objectPosition,
                 opacity: isActive ? 1 : 0,
                 filter: isDark
-                  ? 'brightness(0.46) contrast(1.14) saturate(0.86) hue-rotate(-8deg)'
-                  : 'brightness(1.01) saturate(0.96)',
-                transition: 'opacity 800ms cubic-bezier(0.23, 1, 0.32, 1), filter 500ms ease',
+                  ? 'brightness(0.46) contrast(1.14) saturate(0.88) hue-rotate(-8deg)'
+                  : 'none',
+                transition: 'opacity 750ms cubic-bezier(0.23, 1, 0.32, 1), filter 500ms ease',
               }}
             />
           );
@@ -333,7 +332,7 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
             <div
               className="liquid-glass rounded-full p-0.5 inline-flex items-center gap-0.5"
               role="group"
-              aria-label="切换九寨沟五色海四季像素风景"
+              aria-label="切换四季背景"
             >
               {SEASONS.map((s) => {
                 const Icon = s.icon;
@@ -347,7 +346,7 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
                       active ? 'liquid-active-thumb' : ''
                     }`}
                     style={{ color: active ? 'var(--ink)' : 'var(--ink-2)' }}
-                    title={`九寨沟 · ${s.label}（${s.tag}）`}
+                    title={`${s.label} · ${s.tag}`}
                   >
                     <Icon className="w-3 h-3" />
                     <span>{s.label}</span>
@@ -355,13 +354,6 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
                 );
               })}
             </div>
-
-            <span
-              className="hidden lg:inline-flex liquid-glass rounded-full px-2.5 h-7 items-center text-[11px] font-medium"
-              style={{ color: 'var(--ink-2)' }}
-            >
-              九寨沟五色海 · {activeSeason.tag}
-            </span>
           </div>
 
           {/* Top-right floating Mechanical Flip-Clock Countdown */}

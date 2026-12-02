@@ -193,7 +193,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
       pinColor: pinColors[newKind],
       code: `NEW-${localClues.length + 1}`,
       title: newTitle.trim(),
-      short: newShort.trim() || '本地钉上的研究新线索（点击打开卷宗补充细节）',
+      short: newShort.trim() || '本地新记下的线索',
       statusZh: '本地新记录 · 待验证',
       x: 34 + ((localClues.length * 17) % 34),
       y: 32 + ((localClues.length * 13) % 36),
@@ -226,13 +226,13 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
               <Pin className="w-4 h-4" />
             </span>
             <h2 className="font-editorial text-xl sm:text-2xl font-bold tracking-tight m-0">
-              研究线索板
+              问题、猜想与瓶颈
             </h2>
             <span
               className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full border"
               style={{ backgroundColor: 'var(--vermilion-soft)', borderColor: 'color-mix(in srgb, var(--vermilion) 26%, transparent)', color: 'var(--vermilion)' }}
             >
-              {allNodes.length} 线索 · {edges.length} 因果链
+              {allNodes.length} 条线索 · {edges.length} 条关联
             </span>
           </div>
 
@@ -571,7 +571,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
             onClick={() => setSelectedId(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={`线索卷宗 ${selectedNode.title}`}
+            aria-label={`线索详情 ${selectedNode.title}`}
           >
             <div
               className="relative w-full max-w-lg h-full overflow-y-auto editorial-scroll border-l p-6 sm:p-8 flex flex-col justify-between gap-6 animate-drawer-in"
@@ -619,7 +619,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ nodes, edges }) => {
                     onClick={() => setSelectedId(null)}
                     className="pressable p-1.5 rounded-full border cursor-pointer shrink-0"
                     style={{ borderColor: 'var(--border)', color: 'var(--ink-3)' }}
-                    aria-label="关闭卷宗"
+                    aria-label="关闭详情"
                   >
                     <X className="w-4 h-4" />
                   </button>

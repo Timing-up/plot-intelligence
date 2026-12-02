@@ -75,14 +75,14 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                   className="status-pulse w-1.5 h-1.5 rounded-full inline-block"
                   style={{ backgroundColor: 'var(--teal)', color: 'var(--teal)' }}
                 />
-                <span>实证研究进行中</span>
+                <span>研究进行中</span>
               </span>
               <span className="font-mono-num" style={{ color: 'var(--ink-3)' }}>
                 17,707 篇长故事 · Exp A1 首跑完成
               </span>
             </div>
             <h1 className="font-editorial text-2xl sm:text-[26px] font-bold tracking-tight leading-snug">
-              {blindMode ? '大语言模型情节结构与评测手记' : 'Plot Studio · 情节智能研究手记'}
+              {blindMode ? '大语言模型情节结构与评测手记' : '情节智能研究手记'}
             </h1>
           </div>
 
@@ -102,7 +102,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
               className="liquid-glass pressable inline-flex items-center gap-1 text-xs font-medium px-3 h-9 rounded-full cursor-pointer"
               style={{ color: 'var(--teal)' }}
             >
-              <span>实验台</span>
+              <span>看实验</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
