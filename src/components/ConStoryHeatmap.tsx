@@ -110,11 +110,11 @@ export const ConStoryHeatmap: React.FC<ConStoryHeatmapProps> = ({
             <Flame className="w-3.5 h-3.5" />
             <span>热力图 ② · ConStory-Bench 9 主流模型 × 19 类长故事错误矩阵</span>
           </div>
-          <h3 className="font-editorial text-xl font-bold mt-1">
-            {totalStories.toLocaleString()} 篇长故事 · {totalBugs.toLocaleString()} 条报错全分布（点击任意格抽查原文）
+          <h3 className="font-editorial text-lg font-semibold mt-0.5">
+            {totalStories.toLocaleString()} 篇长故事 · {totalBugs.toLocaleString()} 条报错热力矩阵
           </h3>
-          <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--ink-3)' }}>
-            前 5 行全是表层事实核对与线索忘收（占 79.0%），越往下到深层因果与人物信息差几乎全冷。不同模型篇幅从 690 词到 9,272 词差距极大，默认按「每 1 万词错误密度」消除长度偏差。
+          <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
+            前 5 类表层事实占 79% · 点击任意格从右侧滑出原文抽查与误报批注
           </p>
         </div>
 

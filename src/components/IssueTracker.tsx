@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { AlertTriangle, CheckCircle2, HelpCircle, ShieldAlert } from 'lucide-react';
+import React, { useState } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, HelpCircle, ShieldAlert } from 'lucide-react';
 import type { IssueItem } from '../types/research';
 
 interface IssueTrackerProps {
@@ -7,152 +7,167 @@ interface IssueTrackerProps {
 }
 
 export const IssueTracker: React.FC<IssueTrackerProps> = ({ issues }) => {
-  const [typeFilter, setTypeFilter] = useState<'all' | IssueItem['type']>('all');
+  const [expandedId, setExpandedId] = useState<string>(issues[0]?.id || '');
 
-  const filtered = useMemo(() => {
-    if (typeFilter === 'all') return issues;
-    return issues.filter((i) => i.type === typeFilter);
-  }, [issues, typeFilter]);
+  const statusCols: { id: IssueItem['status']; label: string; color: string }[] = [
+    { id: 'open', label: '待解决', color: 'var(--vermilion)' },
+    { id: 'watching', label: '持续盯防', color: 'var(--ochre)' },
+    { id: 'mitigated', label: '已有应对', color: 'var(--teal)' },
+  ];
 
-  const counts = {
-    all: issues.length,
-    verified_pitfall: issues.filter((i) => i.type === 'verified_pitfall').length,
-    open_question: issues.filter((i) => i.type === 'open_question').length,
-    risk_plan: issues.filter((i) => i.type === 'risk_plan').length,
-  };
+  const severityRows: { id: 'high' | 'medium'; label: string }[] = [
+    { id: 'high', label: '高优先' },
+    { id: 'medium', label: '中优先' },
+  ];
 
-  const badgeVisual = (iss: IssueItem) => {
-    if (iss.type === 'verified_pitfall') {
-      return { bg: 'var(--vermilion-soft)', fg: 'var(--vermilion)', icon: AlertTriangle };
-    }
-    if (iss.type === 'open_question') {
-      return { bg: 'var(--ochre-soft)', fg: 'var(--ochre)', icon: HelpCircle };
-    }
-    return { bg: 'var(--navy-soft)', fg: 'var(--navy)', icon: ShieldAlert };
-  };
-
-  const statusTag = (st: IssueItem['status']) => {
-    if (st === 'mitigated') return { label: '已有应对', bg: 'var(--teal-soft)', fg: 'var(--teal)' };
-    if (st === 'watching') return { label: '持续盯防', bg: 'var(--navy-soft)', fg: 'var(--navy)' };
-    return { label: '待解决', bg: 'var(--vermilion-soft)', fg: 'var(--vermilion)' };
+  const typeIcon = (type: IssueItem['type']) => {
+    if (type === 'verified_pitfall') return AlertTriangle;
+    if (type === 'open_question') return HelpCircle;
+    return ShieldAlert;
   };
 
   return (
-    <div className="space-y-6 animate-panel-enter">
-      <section className="manuscript-card p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-5 animate-panel-enter">
+      {/* Visual 2x3 Priority × Resolution Matrix */}
+      <section className="manuscript-card p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
-              问题、数据坑与投稿风险台账
-            </span>
-            <h2 className="font-editorial text-xl font-bold mt-0.5">
-              把已经踩出来的坑和还没测清的疑问摊在明面上
-            </h2>
-            <p className="text-xs mt-1" style={{ color: 'var(--ink-3)' }}>
-              所有“已踩实”条目均来自本地代码抽查或原文肉眼核对；“待实测疑问”提醒自己绝不能靠脑补下结论。
+            <h2 className="font-editorial text-lg font-semibold">问题与风险可视化矩阵</h2>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
+              点击矩阵内任意编号胶囊，下方自动展开完整原因、影响与出处
             </p>
           </div>
+          <div className="flex items-center gap-3 text-xs font-mono-num">
+            <span style={{ color: 'var(--vermilion)' }}>
+              待解 {issues.filter((i) => i.status === 'open').length}
+            </span>
+            <span style={{ color: 'var(--ochre)' }}>
+              盯防 {issues.filter((i) => i.status === 'watching').length}
+            </span>
+            <span style={{ color: 'var(--teal)' }}>
+              已应对 {issues.filter((i) => i.status === 'mitigated').length}
+            </span>
+          </div>
+        </div>
 
-          <div className="flex flex-wrap gap-1.5 text-xs">
-            {(
-              [
-                { id: 'all', label: `全部 (${counts.all})` },
-                { id: 'verified_pitfall', label: `已踩实坑点 (${counts.verified_pitfall})` },
-                { id: 'open_question', label: `待实测疑问 (${counts.open_question})` },
-                { id: 'risk_plan', label: `风险预案 (${counts.risk_plan})` },
-              ] as const
-            ).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setTypeFilter(f.id)}
-                className="pressable px-3 py-1.5 rounded-lg border font-medium cursor-pointer"
-                style={{
-                  backgroundColor: typeFilter === f.id ? 'var(--vermilion-soft)' : 'var(--bg)',
-                  borderColor: typeFilter === f.id ? 'var(--vermilion)' : 'var(--border)',
-                  color: typeFilter === f.id ? 'var(--vermilion)' : 'var(--ink-2)',
-                }}
-              >
-                {f.label}
-              </button>
+        <div className="overflow-x-auto">
+          <div className="grid grid-cols-[76px_repeat(3,minmax(0,1fr))] gap-2.5 min-w-[520px]">
+            {/* Header Row */}
+            <div />
+            {statusCols.map((c) => (
+              <div key={c.id} className="text-center text-xs font-semibold pb-1" style={{ color: c.color }}>
+                {c.label}
+              </div>
+            ))}
+
+            {/* 2 Severity Rows */}
+            {severityRows.map((row) => (
+              <React.Fragment key={row.id}>
+                <div className="flex items-center text-xs font-semibold" style={{ color: row.id === 'high' ? 'var(--vermilion)' : 'var(--ink-2)' }}>
+                  {row.label}
+                </div>
+                {statusCols.map((col) => {
+                  const cellIssues = issues.filter(
+                    (i) => i.severity === row.id && i.status === col.id
+                  );
+                  return (
+                    <div
+                      key={`${row.id}-${col.id}`}
+                      className="rounded-2xl border p-2.5 min-h-[72px] flex flex-wrap items-start content-start gap-1.5"
+                      style={{
+                        backgroundColor:
+                          row.id === 'high' && col.id === 'open' ? 'var(--vermilion-soft)' : 'var(--bg)',
+                        borderColor:
+                          row.id === 'high' && col.id === 'open'
+                            ? 'color-mix(in srgb, var(--vermilion) 38%, transparent)'
+                            : 'var(--border)',
+                      }}
+                    >
+                      {cellIssues.length === 0 ? (
+                        <span className="text-[11px] m-auto" style={{ color: 'var(--ink-4)' }}>—</span>
+                      ) : (
+                        cellIssues.map((iss) => {
+                          const active = expandedId === iss.id;
+                          return (
+                            <button
+                              key={iss.id}
+                              type="button"
+                              onClick={() => setExpandedId(iss.id)}
+                              className="pressable px-2.5 py-1 rounded-full text-[11px] font-mono-num font-semibold border cursor-pointer"
+                              style={{
+                                backgroundColor: active ? col.color : 'var(--surface)',
+                                borderColor: active ? col.color : 'var(--border-strong)',
+                                color: active ? '#FFFFFF' : 'var(--ink)',
+                              }}
+                              title={iss.title}
+                            >
+                              {iss.id}
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
+                  );
+                })}
+              </React.Fragment>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((iss) => {
-            const vis = badgeVisual(iss);
-            const st = statusTag(iss.status);
-            const Icon = vis.icon;
+      {/* Compact Progressive Accordion List */}
+      <section className="manuscript-card p-4 sm:p-5 divide-y" style={{ borderColor: 'var(--border)' }}>
+        {issues.map((iss) => {
+          const isOpen = expandedId === iss.id;
+          const Icon = typeIcon(iss.type);
+          const color =
+            iss.status === 'mitigated'
+              ? 'var(--teal)'
+              : iss.status === 'watching'
+                ? 'var(--ochre)'
+                : 'var(--vermilion)';
 
-            return (
-              <article
-                key={iss.id}
-                className="rounded-xl border p-4 flex flex-col justify-between gap-3"
-                style={{
-                  backgroundColor: 'var(--bg)',
-                  borderColor:
-                    iss.severity === 'high' && iss.status === 'open'
-                      ? 'color-mix(in srgb, var(--vermilion) 45%, var(--border))'
-                      : 'var(--border)',
-                }}
+          return (
+            <div key={iss.id} className="py-2 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                onClick={() => setExpandedId(isOpen ? '' : iss.id)}
+                className="w-full py-2 px-2 rounded-xl flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
+                aria-expanded={isOpen}
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded"
-                        style={{ backgroundColor: vis.bg, color: vis.fg }}
-                      >
-                        <Icon className="w-3 h-3" />
-                        <span>{iss.typeZh}</span>
-                      </span>
-                      <span className="font-mono-num text-[11px]" style={{ color: 'var(--ink-3)' }}>
-                        {iss.id}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {iss.severity === 'high' && (
-                        <span
-                          className="text-[10px] font-semibold px-1.5 py-0.5 rounded border"
-                          style={{ borderColor: 'var(--vermilion)', color: 'var(--vermilion)' }}
-                        >
-                          高优先级
-                        </span>
-                      )}
-                      <span
-                        className="text-[10px] font-medium px-2 py-0.5 rounded-full inline-flex items-center gap-1"
-                        style={{ backgroundColor: st.bg, color: st.fg }}
-                      >
-                        {iss.status === 'mitigated' && <CheckCircle2 className="w-2.5 h-2.5" />}
-                        {st.label}
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="font-semibold text-sm leading-snug">{iss.title}</h3>
-                  <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-2)' }}>
-                    {iss.detail}
-                  </p>
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Icon className="w-4 h-4 shrink-0" style={{ color }} />
+                  <span className="font-mono-num text-xs font-bold shrink-0" style={{ color }}>
+                    {iss.id}
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium truncate">{iss.title}</span>
                 </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--ink-3)' }}>
+                    {iss.typeZh}
+                  </span>
+                  {isOpen ? <ChevronUp className="w-4 h-4" style={{ color: 'var(--ink-3)' }} /> : <ChevronDown className="w-4 h-4" style={{ color: 'var(--ink-3)' }} />}
+                </div>
+              </button>
 
-                <div
-                  className="pt-2.5 border-t space-y-1.5 text-xs"
-                  style={{ borderColor: 'var(--border)' }}
-                >
-                  <p style={{ color: 'var(--ink-2)' }}>
-                    <strong style={{ color: 'var(--ink)' }}>对研究的影响与动作：</strong>
-                    {iss.impact}
-                  </p>
+              {isOpen && (
+                <div className="mt-2 mx-2 mb-2 rounded-xl border p-3.5 text-xs space-y-2 animate-panel-enter" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}>
+                  <p className="leading-relaxed" style={{ color: 'var(--ink-2)' }}>{iss.detail}</p>
+                  <div className="flex items-start gap-1.5 leading-relaxed">
+                    <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: 'var(--teal)' }} />
+                    <span>
+                      <strong>影响与应对：</strong>
+                      {iss.impact}
+                    </span>
+                  </div>
                   <div className="font-mono-num text-[11px]" style={{ color: 'var(--ink-3)' }}>
-                    证据出处：{iss.source}
+                    证据来源：{iss.source}
                   </div>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              )}
+            </div>
+          );
+        })}
       </section>
     </div>
   );

@@ -1,60 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  /* Chora Studio inspired Lilac-Paper & Plum-Ink editorial palette */
-  --bg: #f5f3f7;
-  --surface: #fcfbfd;
-  --surface-2: #ece9f0;
-  --surface-sunken: #e4e0ea;
-  --surface-hover: #f3eff7;
+  /* Jiuzhaigou Crystal Mist & Chora Studio refined palette */
+  --bg: #f3f6f8;
+  --surface: #fcfdfe;
+  --surface-2: #e9eff3;
+  --surface-sunken: #dfe7ec;
+  --surface-hover: #edf3f7;
 
-  --border: rgba(36, 27, 44, 0.1);
-  --border-strong: rgba(36, 27, 44, 0.19);
+  --border: rgba(20, 42, 56, 0.09);
+  --border-strong: rgba(20, 42, 56, 0.18);
 
-  --ink: #241b2c;
-  --ink-2: #4b4154;
-  --ink-3: #655b6e;
-  --ink-4: #9a90a3;
+  --ink: #172734;
+  --ink-2: #3d5160;
+  --ink-3: #607484;
+  --ink-4: #8ea0ae;
 
-  /* Harmonized semantic tones (Terracotta, Sky-Slate, Warm Amber, Botanical Leaf, Lilac) */
-  --vermilion: #c0473a;
-  --vermilion-ink: #9a3626;
-  --vermilion-soft: #f8e4e0;
+  /* Natural Jiuzhaigou & Editorial semantic encoding */
+  --vermilion: #c44536;
+  --vermilion-ink: #9c3125;
+  --vermilion-soft: rgba(196, 69, 54, 0.11);
 
-  --navy: #326494;
-  --navy-soft: rgba(130, 192, 231, 0.22);
+  --navy: #1f5f8b;
+  --navy-soft: rgba(31, 95, 139, 0.11);
 
-  --ochre: #b86c0b;
-  --ochre-soft: rgba(242, 150, 15, 0.14);
+  --ochre: #b96d0f;
+  --ochre-soft: rgba(185, 109, 15, 0.12);
 
-  --teal: #3f8a4a;
-  --teal-soft: rgba(144, 193, 140, 0.22);
+  --teal: #127a7f;
+  --teal-soft: rgba(18, 122, 127, 0.12);
 
-  --lilac: #7c74bf;
-  --lilac-soft: rgba(169, 164, 220, 0.22);
+  --lilac: #5e66b8;
+  --lilac-soft: rgba(94, 102, 184, 0.12);
 
-  /* Glass & Liquid Glass surface tokens */
-  --glass-bg: rgba(252, 251, 253, 0.78);
-  --glass-edge: rgba(255, 255, 255, 0.72);
-  --liquid-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(252, 251, 253, 0.62));
+  /* True Optical Liquid Glass tokens (crystal clear refraction over sky & lake) */
+  --glass-bg: rgba(252, 253, 254, 0.80);
+  --glass-edge: rgba(255, 255, 255, 0.82);
+
+  --liquid-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(246, 251, 255, 0.36) 52%,
+    rgba(255, 255, 255, 0.50) 100%
+  );
   --liquid-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.96),
-    rgba(255, 255, 255, 0.22) 38%,
-    rgba(36, 27, 44, 0.12) 62%,
-    rgba(255, 255, 255, 0.78)
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.28) 36%,
+    rgba(23, 39, 52, 0.14) 64%,
+    rgba(255, 255, 255, 0.88) 100%
   );
-  --liquid-glow: rgba(255, 255, 255, 0.55);
+  --liquid-glow: rgba(255, 255, 255, 0.72);
+  --liquid-pill-active: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(244, 249, 252, 0.80)
+  );
   --liquid-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.38),
-    0 14px 36px -12px rgba(36, 27, 44, 0.24),
-    0 2px 8px rgba(36, 27, 44, 0.08);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.42),
+    0 12px 32px -10px rgba(15, 42, 62, 0.26),
+    0 2px 8px rgba(15, 42, 62, 0.08);
 
-  --shadow-hair: 0 1px 2px rgba(36, 27, 44, 0.05);
-  --shadow-card: 0 1px 2px rgba(36, 27, 44, 0.05), 0 10px 30px -14px rgba(36, 27, 44, 0.14);
-  --shadow-float: 0 10px 30px -8px rgba(36, 27, 44, 0.18), 0 2px 6px rgba(36, 27, 44, 0.06);
-  --shadow-drawer: -16px 0 48px rgba(36, 27, 44, 0.2);
+  --shadow-hair: 0 1px 2px rgba(20, 42, 56, 0.06);
+  --shadow-card: 0 1px 2px rgba(20, 42, 56, 0.04), 0 8px 26px -14px rgba(20, 42, 56, 0.14);
+  --shadow-float: 0 12px 32px -10px rgba(20, 42, 56, 0.18), 0 2px 6px rgba(20, 42, 56, 0.06);
+  --shadow-drawer: -18px 0 52px rgba(15, 35, 50, 0.22);
 
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -63,57 +74,69 @@
 }
 
 [data-theme="dark"] {
-  --bg: #18131b;
-  --surface: #221a26;
-  --surface-2: #2e2433;
-  --surface-sunken: #120e15;
-  --surface-hover: #35293b;
+  /* Deep Starlit Jiuzhaigou Sapphire-Night palette */
+  --bg: #0f161d;
+  --surface: #16202a;
+  --surface-2: #1f2d3a;
+  --surface-sunken: #0b1117;
+  --surface-hover: #243444;
 
-  --border: rgba(246, 236, 230, 0.12);
-  --border-strong: rgba(246, 236, 230, 0.24);
+  --border: rgba(226, 241, 250, 0.11);
+  --border-strong: rgba(226, 241, 250, 0.22);
 
-  --ink: #f6ece6;
-  --ink-2: #cfc1c2;
-  --ink-3: #ab9ca5;
-  --ink-4: #8f818b;
+  --ink: #eef5f9;
+  --ink-2: #bfd0dc;
+  --ink-3: #8fa6b7;
+  --ink-4: #6a8091;
 
-  --vermilion: #ec8c6c;
-  --vermilion-ink: #f4a98e;
-  --vermilion-soft: rgba(236, 140, 108, 0.19);
+  --vermilion: #f0826b;
+  --vermilion-ink: #f7a694;
+  --vermilion-soft: rgba(240, 130, 107, 0.18);
 
-  --navy: #82c0e7;
-  --navy-soft: rgba(130, 192, 231, 0.18);
+  --navy: #74b8ec;
+  --navy-soft: rgba(116, 184, 236, 0.18);
 
-  --ochre: #f2cf5b;
-  --ochre-soft: rgba(242, 207, 91, 0.16);
+  --ochre: #f2c45a;
+  --ochre-soft: rgba(242, 196, 90, 0.16);
 
-  --teal: #90c18c;
-  --teal-soft: rgba(144, 193, 140, 0.18);
+  --teal: #4cc9c0;
+  --teal-soft: rgba(76, 201, 192, 0.17);
 
-  --lilac: #a9a4dc;
-  --lilac-soft: rgba(169, 164, 220, 0.2);
+  --lilac: #a5a6ec;
+  --lilac-soft: rgba(165, 166, 236, 0.18);
 
-  --glass-bg: rgba(34, 26, 38, 0.76);
-  --glass-edge: rgba(246, 236, 230, 0.15);
-  --liquid-bg: linear-gradient(180deg, rgba(62, 50, 70, 0.68), rgba(34, 26, 38, 0.58));
+  --glass-bg: rgba(20, 30, 40, 0.76);
+  --glass-edge: rgba(226, 241, 250, 0.16);
+
+  --liquid-bg: linear-gradient(
+    145deg,
+    rgba(38, 56, 74, 0.62) 0%,
+    rgba(20, 31, 42, 0.44) 55%,
+    rgba(30, 46, 62, 0.54) 100%
+  );
   --liquid-rim: linear-gradient(
     135deg,
-    rgba(246, 236, 230, 0.36),
-    rgba(246, 236, 230, 0.06) 40%,
-    rgba(12, 8, 16, 0.32) 64%,
-    rgba(246, 236, 230, 0.24)
+    rgba(232, 246, 255, 0.42) 0%,
+    rgba(232, 246, 255, 0.08) 38%,
+    rgba(6, 12, 18, 0.40) 64%,
+    rgba(130, 210, 230, 0.28) 100%
   );
-  --liquid-glow: rgba(246, 236, 230, 0.18);
+  --liquid-glow: rgba(160, 224, 245, 0.20);
+  --liquid-pill-active: linear-gradient(
+    180deg,
+    rgba(50, 74, 96, 0.85),
+    rgba(34, 52, 69, 0.72)
+  );
   --liquid-shadow:
-    inset 0 1px 0.5px rgba(246, 236, 230, 0.22),
-    inset 0 -1px 1px rgba(12, 8, 16, 0.35),
-    0 16px 40px -12px rgba(8, 5, 12, 0.65),
-    0 2px 10px rgba(8, 5, 12, 0.32);
+    inset 0 1px 0.8px rgba(232, 246, 255, 0.26),
+    inset 0 -1px 1.2px rgba(6, 12, 18, 0.45),
+    0 16px 40px -10px rgba(4, 9, 14, 0.68),
+    0 2px 10px rgba(4, 9, 14, 0.35);
 
-  --shadow-hair: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 14px 36px -8px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.32);
-  --shadow-drawer: -18px 0 54px rgba(0, 0, 0, 0.65);
+  --shadow-hair: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.46);
+  --shadow-float: 0 14px 36px -8px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-drawer: -18px 0 54px rgba(0, 0, 0, 0.68);
 
   color-scheme: dark;
 }
@@ -148,7 +171,6 @@ body {
   z-index: 1;
 }
 
-/* Friendly rounded studio display typography */
 .font-editorial {
   font-family: 'PingFang SC', 'Hiragino Sans GB', 'SF Pro Rounded', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
@@ -165,12 +187,12 @@ body {
 }
 
 @layer components {
-  /* Chora-inspired Liquid Glass capsule with specular rim + cursor spotlight */
+  /* True Optical Liquid Glass (refractive blur + specular diagonal rim + cursor caustic glow) */
   .liquid-glass {
     position: relative;
     background: var(--liquid-bg);
-    backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
-    -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+    backdrop-filter: blur(22px) saturate(210%) brightness(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.06);
     box-shadow: var(--liquid-shadow);
     isolation: isolate;
   }
@@ -180,7 +202,7 @@ body {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1px;
+    padding: 1.2px;
     background: var(--liquid-rim);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
@@ -195,9 +217,9 @@ body {
     inset: 0;
     border-radius: inherit;
     background: radial-gradient(
-      140px circle at var(--mx, 50%) var(--my, 50%),
+      150px circle at var(--mx, 50%) var(--my, 50%),
       var(--liquid-glow),
-      transparent 70%
+      transparent 72%
     );
     opacity: 0;
     transition: opacity 220ms var(--ease-out-expo);
@@ -214,17 +236,24 @@ body {
     z-index: 2;
   }
 
-  /* Frosted Glass card for floating over atmospheric horizon */
+  .liquid-active-thumb {
+    background: var(--liquid-pill-active);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
+      0 2px 8px rgba(15, 42, 62, 0.12);
+  }
+
+  /* Frosted Glass panel overlapping the lake horizon */
   .glass-panel {
     background: var(--glass-bg);
-    backdrop-filter: blur(16px) saturate(165%);
-    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid var(--glass-edge);
     box-shadow: var(--shadow-float);
     border-radius: 20px;
   }
 
-  /* Standard Studio Surface Card */
+  /* Studio Data Surface Card */
   .manuscript-card {
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -254,13 +283,11 @@ body {
   }
 }
 
-/* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--vermilion);
+  outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
 
-/* Motion keyframes */
 @keyframes pageIn {
   from {
     opacity: 0;
@@ -350,7 +377,6 @@ body {
   pointer-events: none;
 }
 
-/* Custom subtle scrollbars */
 .editorial-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -369,7 +395,6 @@ body {
   background: var(--ink-3);
 }
 
-/* Hide scrollbars cleanly in horizontal pill nav */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -378,7 +403,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Respect reduced motion strictly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

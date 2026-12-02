@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckSquare, ChevronDown, ChevronUp, Flag, RotateCcw, ShieldCheck, Square } from 'lucide-react';
+import { CheckSquare, Flag, GitFork, RotateCcw, Square } from 'lucide-react';
 import type { LongTermPhase, SprintWeek } from '../types/research';
 
 interface SprintTimelineProps {
@@ -11,7 +11,7 @@ interface SprintTimelineProps {
 const STORAGE_KEY = 'plot_atlas_checklist_overrides_v1';
 
 export const SprintTimeline: React.FC<SprintTimelineProps> = ({ phases, weeks, blindMode }) => {
-  const [expandedWeek, setExpandedWeek] = useState<string>('Week 1');
+  const [selectedWeek, setSelectedWeek] = useState<string>('Week 1');
   const [overrides, setOverrides] = useState<Record<string, boolean>>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -25,7 +25,7 @@ export const SprintTimeline: React.FC<SprintTimelineProps> = ({ phases, weeks, b
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
     } catch {
-      // ignore storage quota errors
+      // ignore
     }
   }, [overrides]);
 
@@ -36,239 +36,230 @@ export const SprintTimeline: React.FC<SprintTimelineProps> = ({ phases, weeks, b
     }));
   };
 
-  const resetChecklist = () => {
-    setOverrides({});
+  const activeWeekObj = weeks.find((w) => w.week === selectedWeek) || weeks[0];
+
+  // Gantt horizontal positioning (Day 1..33)
+  const ganttSpans: Record<string, { start: number; end: number; gateTag: string }> = {
+    'Week 1': { start: 1, end: 6, gateTag: 'G1A' },
+    'Week 2': { start: 7, end: 13, gateTag: 'G1B' },
+    'Week 3': { start: 14, end: 20, gateTag: 'G2' },
+    'Week 4': { start: 21, end: 27, gateTag: 'ARR' },
+    'Week 5': { start: 28, end: 33, gateTag: 'DDL' },
   };
 
-  const totalTasks = weeks.reduce((acc, w) => acc + w.tasks.length, 0);
-  const doneTasks = weeks.reduce(
-    (acc, w) =>
-      acc +
-      w.tasks.filter((t, idx) => {
-        const k = `${w.week}-${idx}`;
-        return k in overrides ? overrides[k] : t.done;
-      }).length,
-    0
-  );
-
   return (
-    <div className="space-y-6 animate-panel-enter">
-      {/* Long-Term 5-Phase Roadmap */}
-      <section className="manuscript-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--navy)' }}>
-              宏观研究主线 · Data → Model → Evaluation
-            </span>
-            <h2 className="font-editorial text-xl font-bold mt-0.5">五阶段长期研究路线图</h2>
-          </div>
-          <span className="text-xs font-mono-num px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--ink-2)' }}>
-            当前处于 Phase 1–2 交叉推进
+    <div className="space-y-5 animate-panel-enter">
+      {/* 1. Compact 5-Phase Horizontal Progress Stepper */}
+      <section className="manuscript-card p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-editorial text-base font-semibold">长期研究主线（Data → Model → Evaluation）</h2>
+          <span className="font-mono-num text-[11px]" style={{ color: 'var(--teal)' }}>
+            Phase 1–2 进行中
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {phases.map((p, idx) => {
-            const active = p.status === 'in_progress';
-            return (
-              <div
-                key={p.id}
-                className="rounded-xl border p-3.5 relative flex flex-col justify-between gap-2"
-                style={{
-                  backgroundColor: active ? 'var(--surface-hover)' : 'var(--bg)',
-                  borderColor: active ? 'var(--navy)' : 'var(--border)',
-                }}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="font-mono-num text-[11px] font-bold"
-                      style={{ color: active ? 'var(--navy)' : 'var(--ink-3)' }}
-                    >
-                      0{idx + 1} · {p.id}
-                    </span>
-                    <span
-                      className="text-[10px] px-1.5 py-0.5 rounded font-medium"
-                      style={{
-                        backgroundColor: active ? 'var(--navy-soft)' : 'var(--surface-2)',
-                        color: active ? 'var(--navy)' : 'var(--ink-3)',
-                      }}
-                    >
-                      {active ? '进行中' : '规划中'}
-                    </span>
+        <div className="relative">
+          <div className="hidden sm:block absolute left-6 right-6 top-3.5 h-[2px]" style={{ backgroundColor: 'var(--border-strong)' }} />
+          <div className="hidden sm:block absolute left-6 top-3.5 h-[2px] w-[28%]" style={{ backgroundColor: 'var(--teal)' }} />
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 relative">
+            {phases.map((p, idx) => {
+              const active = p.status === 'in_progress';
+              return (
+                <div key={p.id} className="flex flex-col items-start sm:items-center sm:text-center gap-1.5" title={p.desc}>
+                  <span
+                    className="w-7 h-7 rounded-full border-2 font-mono-num text-xs font-bold flex items-center justify-center"
+                    style={{
+                      backgroundColor: active ? 'var(--teal)' : 'var(--surface)',
+                      borderColor: active ? 'var(--teal)' : 'var(--border-strong)',
+                      color: active ? '#FFFFFF' : 'var(--ink-3)',
+                    }}
+                  >
+                    {idx + 1}
+                  </span>
+                  <div className="text-xs font-semibold">{p.name}</div>
+                  <div className="text-[10px] font-mono-num" style={{ color: active ? 'var(--teal)' : 'var(--ink-3)' }}>
+                    {p.id}
                   </div>
-                  <h3 className="font-semibold text-sm mt-1.5">{p.name}</h3>
                 </div>
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-3)' }}>
-                  {p.desc}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 5-Week ACL 2027 Sprint Timeline */}
-      <section className="manuscript-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      {/* 2. Interactive 5-Week Visual Gantt Chart + Progressive Task Checklist */}
+      <section className="manuscript-card p-5 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
-              ACL 2027 冲刺执行清单 · 2026-12-02 → 2027-01-04
-            </span>
-            <h2 className="font-editorial text-xl font-bold mt-0.5">
-              5 周逐周排期与门控清单（支持本地勾选记录）
-            </h2>
+            <h2 className="font-editorial text-lg font-semibold">ACL 2027 · 5 周冲刺甘特进度图</h2>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
+              点击任意周进度条，下方按需展开该周可勾选任务清单
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="font-mono-num text-xs font-semibold" style={{ color: 'var(--teal)' }}>
-              已完成 {doneTasks} / {totalTasks} 项
-            </span>
-            {Object.keys(overrides).length > 0 && (
-              <button
-                type="button"
-                onClick={resetChecklist}
-                className="pressable inline-flex items-center gap-1 text-xs px-2 py-1 rounded border cursor-pointer"
-                style={{ borderColor: 'var(--border)', color: 'var(--ink-3)' }}
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>还原仓库同步态</span>
-              </button>
-            )}
-          </div>
+          {Object.keys(overrides).length > 0 && (
+            <button
+              type="button"
+              onClick={() => setOverrides({})}
+              className="pressable inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border cursor-pointer"
+              style={{ borderColor: 'var(--border)', color: 'var(--ink-3)' }}
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>还原同步态</span>
+            </button>
+          )}
         </div>
 
-        <div className="space-y-3">
+        {/* Visual Gantt Tracks */}
+        <div className="space-y-2.5">
           {weeks.map((w) => {
-            const isOpen = expandedWeek === w.week;
-            const weekDone = w.tasks.filter((t, i) => {
+            const span = ganttSpans[w.week] || { start: 1, end: 6, gateTag: '' };
+            const leftPct = ((span.start - 1) / 33) * 100;
+            const widthPct = ((span.end - span.start + 1) / 33) * 100;
+            const doneCount = w.tasks.filter((t, i) => {
               const k = `${w.week}-${i}`;
               return k in overrides ? overrides[k] : t.done;
             }).length;
+            const ratio = w.tasks.length ? (doneCount / w.tasks.length) * 100 : 0;
+            const isSel = selectedWeek === w.week;
             const isCurrent = w.status === 'in_progress';
 
             return (
-              <div
+              <button
                 key={w.week}
-                className="rounded-xl border overflow-hidden transition-colors"
+                type="button"
+                onClick={() => setSelectedWeek(w.week)}
+                className="pressable w-full grid grid-cols-12 gap-3 items-center rounded-xl p-2 text-left cursor-pointer border"
                 style={{
-                  backgroundColor: 'var(--bg)',
-                  borderColor: isCurrent ? 'var(--vermilion)' : 'var(--border)',
+                  backgroundColor: isSel ? 'var(--surface-hover)' : 'transparent',
+                  borderColor: isSel ? 'var(--teal)' : 'transparent',
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => setExpandedWeek(isOpen ? '' : w.week)}
-                  className="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left cursor-pointer hover:opacity-95"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-                    <span
-                      className="font-mono-num text-xs font-bold px-2.5 py-1 rounded-md shrink-0"
-                      style={{
-                        backgroundColor: isCurrent ? 'var(--vermilion)' : 'var(--surface-2)',
-                        color: isCurrent ? '#FFFFFF' : 'var(--ink)',
-                      }}
-                    >
-                      {w.week}
-                    </span>
-                    <span className="font-mono-num text-xs shrink-0" style={{ color: 'var(--ink-3)' }}>
-                      {w.dates} ({w.days})
-                    </span>
-                    <span className="font-semibold text-sm" style={{ color: 'var(--ink)' }}>
-                      {w.title}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono-num text-xs" style={{ color: weekDone === w.tasks.length ? 'var(--teal)' : 'var(--ink-3)' }}>
-                      {weekDone}/{w.tasks.length}
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4" style={{ color: 'var(--ink-3)' }} />
-                    ) : (
-                      <ChevronDown className="w-4 h-4" style={{ color: 'var(--ink-3)' }} />
-                    )}
-                  </div>
-                </button>
+                <div className="col-span-4 sm:col-span-3 flex items-center gap-2 min-w-0">
+                  <span
+                    className="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
+                    style={{
+                      backgroundColor: isCurrent ? 'var(--vermilion)' : isSel ? 'var(--teal)' : 'var(--surface-2)',
+                      color: isCurrent || isSel ? '#FFFFFF' : 'var(--ink-2)',
+                    }}
+                  >
+                    {w.week}
+                  </span>
+                  <span className="font-mono-num text-[11px] truncate" style={{ color: 'var(--ink-3)' }}>
+                    {w.dates}
+                  </span>
+                </div>
 
-                {isOpen && (
-                  <div className="px-4 pb-4 pt-2 border-t space-y-3" style={{ borderColor: 'var(--border)' }}>
+                {/* Horizontal Gantt Track */}
+                <div className="col-span-6 sm:col-span-7 relative h-7 rounded-lg overflow-hidden" style={{ backgroundColor: 'var(--bg)' }}>
+                  <div
+                    className="absolute top-1 bottom-1 rounded-md border overflow-hidden flex items-center"
+                    style={{
+                      left: `${leftPct}%`,
+                      width: `${widthPct}%`,
+                      backgroundColor: 'var(--surface)',
+                      borderColor: isSel ? 'var(--teal)' : 'var(--border-strong)',
+                    }}
+                  >
                     <div
-                      className="rounded-lg px-3 py-2 text-xs flex items-start gap-2"
-                      style={{ backgroundColor: 'var(--vermilion-soft)', color: 'var(--vermilion)' }}
-                    >
-                      <Flag className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                      <span>
-                        <strong>阶段验收门：</strong>
-                        {w.gate}
-                      </span>
-                    </div>
-
-                    <ul className="space-y-2">
-                      {w.tasks.map((task, idx) => {
-                        const key = `${w.week}-${idx}`;
-                        const checked = key in overrides ? overrides[key] : task.done;
-                        return (
-                          <li key={key}>
-                            <button
-                              type="button"
-                              onClick={() => toggleTask(key, task.done)}
-                              className="w-full flex items-start gap-2.5 text-left text-xs sm:text-sm py-1 px-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
-                            >
-                              {checked ? (
-                                <CheckSquare className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--teal)' }} />
-                              ) : (
-                                <Square className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--ink-3)' }} />
-                              )}
-                              <span
-                                style={{
-                                  color: checked ? 'var(--ink-3)' : 'var(--ink)',
-                                  textDecoration: checked ? 'line-through' : 'none',
-                                }}
-                              >
-                                {task.text}
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${ratio}%`,
+                        backgroundColor: isCurrent ? 'var(--teal-soft)' : 'var(--navy-soft)',
+                      }}
+                    />
+                    <span className="absolute right-1.5 font-mono-num text-[9px] font-bold" style={{ color: 'var(--vermilion)' }}>
+                      ◆ {span.gateTag}
+                    </span>
                   </div>
-                )}
-              </div>
+                </div>
+
+                <div className="col-span-2 text-right font-mono-num text-xs font-semibold" style={{ color: doneCount === w.tasks.length ? 'var(--teal)' : 'var(--ink-2)' }}>
+                  {doneCount}/{w.tasks.length}
+                </div>
+              </button>
             );
           })}
         </div>
+
+        {/* Progressive Checklist Panel for Selected Week Only */}
+        <div
+          className="rounded-2xl border p-4 space-y-3 animate-panel-enter"
+          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: 'var(--border)' }}>
+            <div>
+              <span className="font-mono-num text-xs font-bold mr-2" style={{ color: 'var(--teal)' }}>
+                {activeWeekObj.week} ({activeWeekObj.dates})
+              </span>
+              <span className="text-sm font-semibold">{activeWeekObj.title}</span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: 'var(--vermilion)' }}>
+              <Flag className="w-3 h-3" />
+              <span>{activeWeekObj.gate}</span>
+            </span>
+          </div>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            {activeWeekObj.tasks.map((task, idx) => {
+              const key = `${activeWeekObj.week}-${idx}`;
+              const checked = key in overrides ? overrides[key] : task.done;
+              return (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => toggleTask(key, task.done)}
+                    className="w-full flex items-start gap-2 text-left text-xs py-1.5 px-2.5 rounded-xl cursor-pointer hover:bg-black/5 dark:hover:bg-white/5"
+                  >
+                    {checked ? (
+                      <CheckSquare className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--teal)' }} />
+                    ) : (
+                      <Square className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--ink-3)' }} />
+                    )}
+                    <span
+                      style={{
+                        color: checked ? 'var(--ink-3)' : 'var(--ink)',
+                        textDecoration: checked ? 'line-through' : 'none',
+                      }}
+                    >
+                      {task.text}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
-      {/* 3-Tier Stop-Loss Submission Exits */}
+      {/* 3. Visual 3-Exit Submission Fork */}
       {!blindMode && (
-        <section className="manuscript-card p-5 sm:p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck className="w-4 h-4" style={{ color: 'var(--teal)' }} />
-            <h3 className="font-editorial text-lg font-bold">33 天窗口下的三档投稿止损出口</h3>
+        <section className="manuscript-card p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <GitFork className="w-4 h-4" style={{ color: 'var(--teal)' }} />
+            <h3 className="font-editorial text-sm font-semibold">Gate 1B 三档投稿分流出口</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
-            <div className="rounded-xl border p-4" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--teal)' }}>
-              <div className="font-mono-num font-bold" style={{ color: 'var(--teal)' }}>主目标 · LONG PAPER</div>
-              <div className="font-semibold text-sm mt-1">ARR 2027-01-04（8 页正文）</div>
-              <p className="mt-1.5" style={{ color: 'var(--ink-2)' }}>
-                Gate 1B 实证信号清晰且主表跨模型收敛，直接提交并 Commit 至 ACL 2027 主会。
-              </p>
-            </div>
-            <div className="rounded-xl border p-4" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--ochre)' }}>
-              <div className="font-mono-num font-bold" style={{ color: 'var(--ochre)' }}>收缩出口 · SHORT PAPER</div>
-              <div className="font-semibold text-sm mt-1">ACL 2027 短文（4 页正文）</div>
-              <p className="mt-1.5" style={{ color: 'var(--ink-2)' }}>
-                若已获得干净、可复现的核心发现但放量训练或人评时间吃紧，聚焦最硬证据打磨短文。
-              </p>
-            </div>
-            <div className="rounded-xl border p-4" style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border-strong)' }}>
-              <div className="font-mono-num font-bold" style={{ color: 'var(--ink-2)' }}>顺延出口 · NEXT CYCLE</div>
-              <div className="font-semibold text-sm mt-1">ARR 2027 年 3 月周期</div>
-              <p className="mt-1.5" style={{ color: 'var(--ink-2)' }}>
-                若真实数据指向更重的模型训练与大规模人工标注，不强投半成品，顺延冲刺 EMNLP 2027。
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            {[
+              { tag: '主目标', title: 'ACL Long (8p)', sub: '01/04 截稿 · 主表收敛', color: 'var(--teal)' },
+              { tag: '收缩出口', title: 'ACL Short (4p)', sub: '放量偏紧时聚焦硬发现', color: 'var(--ochre)' },
+              { tag: '顺延止损', title: 'ARR Mar 2027', sub: '重训练/人评转战 EMNLP', color: 'var(--navy)' },
+            ].map((ex) => (
+              <div
+                key={ex.title}
+                className="rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2"
+                style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+              >
+                <div>
+                  <span className="font-mono-num text-[10px] font-bold" style={{ color: ex.color }}>
+                    {ex.tag}
+                  </span>
+                  <div className="font-semibold text-sm mt-0.5">{ex.title}</div>
+                </div>
+                <span className="text-[11px] text-right" style={{ color: 'var(--ink-3)' }}>
+                  {ex.sub}
+                </span>
+              </div>
+            ))}
           </div>
         </section>
       )}

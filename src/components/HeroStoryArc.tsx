@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Clock, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
 import type { DeadlineItem, GateItem, ResearchData } from '../types/research';
 import { getCountdownParts, pad2, TP_LABELS } from '../utils/format';
 
@@ -19,6 +19,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
   const [selectedDeadlineId, setSelectedDeadlineId] = useState<string>(data.meta.deadlines[0].id);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [hoveredTp, setHoveredTp] = useState<string>('tp5');
+  const [activeGateId, setActiveGateId] = useState<string>('G1A');
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
@@ -32,7 +33,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
   const tpHuman = data.initialAudit.narrative_discourse.turning_point_relative_pos.Human;
   const tpGpt = data.initialAudit.narrative_discourse.turning_point_relative_pos.GPT;
 
-  const mapX = (frac: number) => 24 + frac * 512;
+  const mapX = (frac: number) => 22 + frac * 516;
   const humanPts = [
     { key: 'start', x: mapX(0), y: 112 },
     { key: 'tp1', x: mapX(tpHuman.tp1.mean), y: 94 },
@@ -69,72 +70,72 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
   const deltaPct = ((gTp.mean - hTp.mean) * 100).toFixed(1);
 
   const gates: GateItem[] = data.meta.gates;
+  const activeGate = gates.find((g) => g.id === activeGateId) || gates[0];
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      {/* Left 7 cols: Translucent Frosted Studio Hero + Signature Interactive Story Arc */}
-      <div className="lg:col-span-7 glass-panel p-5 sm:p-7 flex flex-col justify-between gap-5">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-medium"
-              style={{ backgroundColor: 'var(--teal-soft)', color: 'var(--teal)' }}
-            >
-              <span className="status-pulse w-2 h-2 rounded-full inline-block" style={{ backgroundColor: 'var(--teal)', color: 'var(--teal)' }} />
-              <span>{data.meta.currentPhase}</span>
-            </span>
-            <span
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium"
-              style={{ backgroundColor: 'var(--lilac-soft)', color: 'var(--lilac)' }}
-            >
-              <Sparkles className="w-3 h-3" />
-              <span>实证驱动 · 不预设结论</span>
-            </span>
+      {/* Left 7 cols: Minimal Title + Interactive Dual-Track Turning Point Arc */}
+      <div className="lg:col-span-7 glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-[11px]">
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-medium"
+                style={{ backgroundColor: 'var(--teal-soft)', color: 'var(--teal)' }}
+              >
+                <span className="status-pulse w-1.5 h-1.5 rounded-full inline-block" style={{ backgroundColor: 'var(--teal)', color: 'var(--teal)' }} />
+                <span>Phase 1–2 · 实证体检期</span>
+              </span>
+              <span className="font-mono-num" style={{ color: 'var(--ink-3)' }}>
+                439 篇专家标注 · 17,707 篇长故事
+              </span>
+            </div>
+            <h1 className="font-editorial text-xl sm:text-2xl font-semibold tracking-tight">
+              {blindMode ? '大语言模型情节结构与评测研究' : 'Plot Intelligence · 情节智能研究看板'}
+            </h1>
           </div>
 
-          <h1 className="font-editorial text-2xl sm:text-[30px] font-semibold leading-snug tracking-tight">
-            {blindMode
-              ? '面向大语言模型的情节结构、生成与评测研究档案'
-              : 'Plot Intelligence：把“情节本身”从表层文笔里拆出来研究'}
-          </h1>
-
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>
-            {data.meta.coreQuestion} 我们先在跨体裁真实小说、电影梗概与 9 个主流模型的 17,707 篇长故事上做平行实证体检，让真实数据决定最终主攻路线。
-          </p>
+          <button
+            type="button"
+            onClick={onGoExperiments}
+            className="pressable inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full border cursor-pointer"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--teal)' }}
+          >
+            <span>实验看板</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        {/* Signature Dual-Track Narrative Tension Wave */}
+        {/* Visual Centerpiece: Dual-Track Turning Point Curve */}
         <div
           className="rounded-2xl border p-4"
           style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div>
-              <h2 className="text-xs font-semibold tracking-wide" style={{ color: 'var(--ink-2)' }}>
-                核心已测信号 · 5 个转折点位置对比（Narrative-Discourse 439 篇专家标注）
-              </h2>
-              <p className="text-[11px] mt-0.5" style={{ color: 'var(--ink-3)' }}>
-                悬停或点击节点查看位置均值：GPT 高潮提前 11.6 个百分点，留下近四分之一“大团圆拖尾巴”
-              </p>
-            </div>
-            <div className="flex items-center gap-3 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-[11px]">
+            <span className="font-semibold" style={{ color: 'var(--ink-2)' }}>
+              5 转折点位置分布（人类 vs GPT-4）
+            </span>
+            <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-0.5 rounded-full inline-block" style={{ backgroundColor: 'var(--navy)' }} />
-                <span style={{ color: 'var(--ink-2)' }}>人类 (n=202)</span>
+                <span className="w-2.5 h-0.5 rounded-full inline-block" style={{ backgroundColor: 'var(--navy)' }} />
+                <span style={{ color: 'var(--ink-3)' }}>人类</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="w-3 h-0.5 rounded-full inline-block border-t-2 border-dashed"
-                  style={{ borderColor: 'var(--ochre)' }}
-                />
-                <span style={{ color: 'var(--ink-2)' }}>GPT-4 (n=237)</span>
+                <span className="w-2.5 h-0.5 rounded-full inline-block border-t-2 border-dashed" style={{ borderColor: 'var(--ochre)' }} />
+                <span style={{ color: 'var(--ink-3)' }}>GPT-4</span>
               </span>
             </div>
           </div>
 
           <div className="w-full overflow-x-auto">
-            <svg viewBox="0 0 560 156" className="w-full min-w-[440px] h-auto" role="img" aria-label="人类与大模型五个转折点位置对比弧线图">
-              {/* Trailing epilogue shaded zone */}
+            <svg viewBox="0 0 560 156" className="w-full min-w-[420px] h-auto" role="img" aria-label="人类与大模型五个转折点位置对比弧线图">
+              <defs>
+                <linearGradient id="humanAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="var(--navy)" stopOpacity="0.14" />
+                  <stop offset="100%" stopColor="var(--navy)" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
               <rect
                 x={mapX(tpGpt.tp5.mean)}
                 y={18}
@@ -152,65 +153,52 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                 fill="var(--vermilion)"
                 className="font-mono-num"
               >
-                提前 11.6%
+                -11.6%
               </text>
               <text
                 x={(mapX(tpGpt.tp5.mean) + mapX(tpHuman.tp5.mean)) / 2}
-                y={105}
+                y={104}
                 textAnchor="middle"
-                fontSize="9"
+                fontSize="8.5"
                 fill="var(--vermilion)"
-                opacity="0.88"
+                opacity="0.85"
               >
-                高潮空窗区
+                高潮提前
               </text>
 
-              {/* Axis guidelines */}
               {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
                 <g key={tick}>
-                  <line
-                    x1={mapX(tick)}
-                    y1={16}
-                    x2={mapX(tick)}
-                    y2={132}
-                    stroke="var(--border)"
-                    strokeDasharray="2 3"
-                  />
-                  <text
-                    x={mapX(tick)}
-                    y={148}
-                    textAnchor="middle"
-                    fontSize="10"
-                    fill="var(--ink-3)"
-                    className="font-mono-num"
-                  >
+                  <line x1={mapX(tick)} y1={16} x2={mapX(tick)} y2={132} stroke="var(--border)" strokeDasharray="2 3" />
+                  <text x={mapX(tick)} y={148} textAnchor="middle" fontSize="10" fill="var(--ink-3)" className="font-mono-num">
                     {Math.round(tick * 100)}%
                   </text>
                 </g>
               ))}
 
-              {/* GPT Curve */}
+              {/* Soft gradient wash under Human curve */}
+              <path
+                d={`${toSmoothPath(humanPts)} L ${humanPts[humanPts.length - 1].x} 132 L ${humanPts[0].x} 132 Z`}
+                fill="url(#humanAreaGrad)"
+              />
+
               <path
                 d={toSmoothPath(gptPts)}
                 fill="none"
                 stroke="var(--ochre)"
-                strokeWidth="2.2"
+                strokeWidth="2.1"
                 strokeDasharray="5 4"
                 strokeLinecap="round"
                 className="animate-arc-draw"
               />
-
-              {/* Human Curve */}
               <path
                 d={toSmoothPath(humanPts)}
                 fill="none"
                 stroke="var(--navy)"
-                strokeWidth="2.8"
+                strokeWidth="2.7"
                 strokeLinecap="round"
                 className="animate-arc-draw"
               />
 
-              {/* Interactive Turning Point nodes */}
               {(['tp1', 'tp2', 'tp3', 'tp4', 'tp5'] as const).map((tpKey, idx) => {
                 const hp = humanPts[idx + 1];
                 const gp = gptPts[idx + 1];
@@ -223,7 +211,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                     onClick={() => setHoveredTp(tpKey)}
                     tabIndex={0}
                     role="button"
-                    aria-label={`查看 ${TP_LABELS[tpKey].zh} 对比`}
+                    aria-label={`查看 ${TP_LABELS[tpKey].zh}`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
@@ -237,25 +225,11 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                       x2={gp.x}
                       y2={gp.y}
                       stroke={isSelected ? 'var(--vermilion)' : 'var(--border-strong)'}
-                      strokeWidth={isSelected ? 1.6 : 1}
+                      strokeWidth={isSelected ? 1.5 : 1}
                       strokeDasharray="2 2"
                     />
-                    <circle
-                      cx={gp.x}
-                      cy={gp.y}
-                      r={isSelected ? 5.5 : 4}
-                      fill="var(--surface)"
-                      stroke="var(--ochre)"
-                      strokeWidth="2.2"
-                    />
-                    <circle
-                      cx={hp.x}
-                      cy={hp.y}
-                      r={isSelected ? 6.5 : 4.5}
-                      fill={isSelected ? 'var(--vermilion)' : 'var(--navy)'}
-                      stroke="var(--surface)"
-                      strokeWidth="2"
-                    />
+                    <circle cx={gp.x} cy={gp.y} r={isSelected ? 5 : 3.8} fill="var(--surface)" stroke="var(--ochre)" strokeWidth="2.1" />
+                    <circle cx={hp.x} cy={hp.y} r={isSelected ? 6 : 4.4} fill={isSelected ? 'var(--vermilion)' : 'var(--navy)'} stroke="var(--surface)" strokeWidth="2" />
                     <text
                       x={hp.x}
                       y={hp.y < 60 ? hp.y - 10 : hp.y + 15}
@@ -273,48 +247,28 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             </svg>
           </div>
 
-          {/* Live Readout Strip */}
-          <div
-            className="mt-2 pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs"
-            style={{ borderColor: 'var(--border)' }}
-          >
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="font-semibold" style={{ color: 'var(--ink)' }}>
-                {TP_LABELS[hoveredTp].short} · {TP_LABELS[hoveredTp].zh}
-              </span>
-              <span className="font-mono-num" style={{ color: 'var(--navy)' }}>
-                人类 {(hTp.mean * 100).toFixed(1)}% (±{(hTp.std * 100).toFixed(1)}%)
-              </span>
-              <span className="font-mono-num" style={{ color: 'var(--ochre)' }}>
-                GPT {(gTp.mean * 100).toFixed(1)}% (±{(gTp.std * 100).toFixed(1)}%)
-              </span>
-              <span
-                className="font-mono-num font-semibold"
-                style={{ color: Number(deltaPct) < -3 ? 'var(--vermilion)' : 'var(--ink-3)' }}
-              >
-                差值 {Number(deltaPct) > 0 ? `+${deltaPct}` : deltaPct} pp
+          <div className="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs" style={{ borderColor: 'var(--border)' }}>
+            <span className="font-semibold" style={{ color: 'var(--ink)' }}>
+              {TP_LABELS[hoveredTp].short} · {TP_LABELS[hoveredTp].zh}
+            </span>
+            <div className="flex items-center gap-3 font-mono-num text-[11px]">
+              <span style={{ color: 'var(--navy)' }}>人类 {(hTp.mean * 100).toFixed(1)}%</span>
+              <span style={{ color: 'var(--ochre)' }}>GPT {(gTp.mean * 100).toFixed(1)}%</span>
+              <span className="font-bold" style={{ color: Number(deltaPct) < -3 ? 'var(--vermilion)' : 'var(--ink-3)' }}>
+                {Number(deltaPct) > 0 ? `+${deltaPct}` : deltaPct} pp
               </span>
             </div>
-            <button
-              type="button"
-              onClick={onGoExperiments}
-              className="pressable inline-flex items-center gap-1 font-medium cursor-pointer"
-              style={{ color: 'var(--vermilion)' }}
-            >
-              <span>看全部实验与热力图</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
       </div>
 
-      {/* Right 5 cols: Frosted Glass Multi-Conference Countdown & 3x2 Gate Deck */}
-      <div className="lg:col-span-5 glass-panel p-5 sm:p-7 flex flex-col justify-between gap-4">
-        <div className="space-y-3.5">
+      {/* Right 5 cols: Compact Countdown + Interactive Horizontal Gate Track */}
+      <div className="lg:col-span-5 glass-panel p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide" style={{ color: 'var(--vermilion)' }}>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--vermilion)' }}>
               <Clock className="w-3.5 h-3.5" />
-              <span>投稿倒计时 · 实时 AoE 锚点</span>
+              <span>投稿倒计时</span>
             </div>
             {activeDeadline.url && (
               <a
@@ -330,7 +284,6 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             )}
           </div>
 
-          {/* Switchable Conference Pills */}
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="切换关注会议与节点">
             {data.meta.deadlines.map((dl) => {
               const active = dl.id === activeDeadline.id;
@@ -343,110 +296,111 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                   onClick={() => setSelectedDeadlineId(dl.id)}
                   className="pressable px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer"
                   style={{
-                    backgroundColor: active ? 'var(--vermilion)' : 'var(--surface)',
-                    borderColor: active ? 'var(--vermilion)' : 'var(--border)',
+                    backgroundColor: active ? 'var(--teal)' : 'var(--surface)',
+                    borderColor: active ? 'var(--teal)' : 'var(--border)',
                     color: active ? '#FFFFFF' : 'var(--ink-2)',
                   }}
                 >
-                  {dl.name.split(' ')[0]} {dl.id === 'gate_1b' ? '1B 锁定门' : dl.id === 'acl2027_kyoto' ? '京都主会' : dl.id === 'arr_mar2027' ? '3月备选' : '2027 截稿'}
+                  {dl.id === 'gate_1b' ? 'Gate 1B' : dl.id === 'acl2027_kyoto' ? '京都主会' : dl.id === 'arr_mar2027' ? 'ARR 3月' : 'ACL 2027'}
                 </button>
               );
             })}
           </div>
 
-          {/* Active Deadline Headline */}
-          <div>
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-editorial text-xl font-semibold">{activeDeadline.name}</h2>
-              <span
-                className="text-[11px] px-2.5 py-0.5 rounded-full font-medium shrink-0"
-                style={{ backgroundColor: 'var(--vermilion-soft)', color: 'var(--vermilion)' }}
-              >
-                {activeDeadline.role}
-              </span>
-            </div>
-            <p className="text-xs mt-1 font-mono-num" style={{ color: 'var(--ink-3)' }}>
-              {activeDeadline.displayAoE} · {activeDeadline.displayLocalHint}
-            </p>
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-editorial text-lg font-semibold truncate">{activeDeadline.name}</h2>
+            <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--ink-3)' }}>
+              {activeDeadline.displayAoE}
+            </span>
           </div>
 
-          {/* Tactile Studio Flip-Clock Counter */}
-          <div className="grid grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-4 gap-2">
             {[
-              { val: String(countdown.days), unit: '天 DAYS' },
-              { val: pad2(countdown.hours), unit: '时 HRS' },
-              { val: pad2(countdown.minutes), unit: '分 MIN' },
-              { val: pad2(countdown.seconds), unit: '秒 SEC' },
+              { val: String(countdown.days), unit: 'DAYS' },
+              { val: pad2(countdown.hours), unit: 'HRS' },
+              { val: pad2(countdown.minutes), unit: 'MIN' },
+              { val: pad2(countdown.seconds), unit: 'SEC' },
             ].map((slot, i) => (
               <div
                 key={slot.unit}
-                className="rounded-2xl border py-3 px-2 text-center relative overflow-hidden"
+                className="rounded-2xl border py-2.5 px-1.5 text-center"
                 style={{
                   backgroundColor: 'var(--surface)',
                   borderColor: i === 0 ? 'color-mix(in srgb, var(--vermilion) 45%, var(--border))' : 'var(--border)',
-                  boxShadow: 'var(--shadow-hair)',
                 }}
               >
-                <div
-                  className="font-mono-num text-2xl sm:text-3xl font-bold leading-none"
-                  style={{ color: i === 0 ? 'var(--vermilion)' : 'var(--ink)' }}
-                >
+                <div className="font-mono-num text-2xl sm:text-[26px] font-bold leading-none" style={{ color: i === 0 ? 'var(--vermilion)' : 'var(--ink)' }}>
                   {countdown.expired ? '00' : slot.val}
                 </div>
-                <div className="text-[10px] font-mono-num mt-1.5 tracking-wider" style={{ color: 'var(--ink-3)' }}>
+                <div className="text-[9px] font-mono-num mt-1 tracking-wider" style={{ color: 'var(--ink-3)' }}>
                   {slot.unit}
                 </div>
               </div>
             ))}
           </div>
-
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-2)' }}>
-            {activeDeadline.note}
-          </p>
         </div>
 
-        {/* 33-Day Sprint Gate Deck (3x2) */}
-        <div className="pt-3.5 border-t" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex items-center justify-between mb-2.5">
-            <span className="text-xs font-semibold" style={{ color: 'var(--ink-2)' }}>
-              33 天冲刺阶段门控（12/02 → 01/04）
-            </span>
+        {/* Visual 33-Day Horizontal Sprint Rail (progressive disclosure on click/hover) */}
+        <div className="pt-3 border-t space-y-2.5" style={{ borderColor: 'var(--border)' }}>
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-semibold" style={{ color: 'var(--ink-2)' }}>33 天冲刺门控轨</span>
             <button
               type="button"
               onClick={onGoTimeline}
-              className="pressable text-[11px] font-medium cursor-pointer inline-flex items-center gap-0.5"
-              style={{ color: 'var(--navy)' }}
+              className="pressable font-medium cursor-pointer inline-flex items-center gap-0.5"
+              style={{ color: 'var(--teal)' }}
             >
-              <span>展开排期</span>
+              <span>完整甘特图</span>
               <ArrowUpRight className="w-3 h-3" />
             </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {gates.map((g) => (
-              <div
-                key={g.id}
-                className="rounded-xl border px-2.5 py-2 text-left"
-                style={{
-                  backgroundColor: g.id === 'G1A' ? 'var(--vermilion-soft)' : 'var(--surface)',
-                  borderColor: g.id === 'G1A' ? 'color-mix(in srgb, var(--vermilion) 42%, transparent)' : 'var(--border)',
-                }}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span
-                    className="font-mono-num text-[10px] font-bold"
-                    style={{ color: g.id === 'G1A' || g.id === 'DDL' ? 'var(--vermilion)' : 'var(--navy)' }}
+
+          {/* Interactive SVG node rail */}
+          <div className="relative pt-2 pb-1">
+            <div className="absolute left-3 right-3 top-[17px] h-[2px] rounded-full" style={{ backgroundColor: 'var(--border-strong)' }} />
+            <div className="absolute left-3 top-[17px] h-[2px] rounded-full w-[12%]" style={{ backgroundColor: 'var(--teal)' }} />
+            <div className="relative grid grid-cols-6 gap-1">
+              {gates.map((g) => {
+                const isSel = g.id === activeGate.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setActiveGateId(g.id)}
+                    onMouseEnter={() => setActiveGateId(g.id)}
+                    className="flex flex-col items-center gap-1 cursor-pointer group"
                   >
-                    {g.date.slice(5)}
-                  </span>
-                  <span className="text-[11px] font-semibold" style={{ color: 'var(--ink)' }}>
-                    {g.label}
-                  </span>
-                </div>
-                <div className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--ink-3)' }}>
-                  {g.sub}
-                </div>
-              </div>
-            ))}
+                    <span
+                      className="w-4 h-4 rounded-full border-2 transition-transform"
+                      style={{
+                        backgroundColor: isSel ? 'var(--vermilion)' : g.id === 'G1A' ? 'var(--teal)' : 'var(--surface)',
+                        borderColor: isSel ? 'var(--vermilion)' : g.id === 'DDL' ? 'var(--vermilion)' : 'var(--border-strong)',
+                        transform: isSel ? 'scale(1.2)' : 'scale(1)',
+                      }}
+                    />
+                    <span
+                      className="font-mono-num text-[10px] font-semibold"
+                      style={{ color: isSel ? 'var(--vermilion)' : 'var(--ink-3)' }}
+                    >
+                      {g.date.slice(5)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Single-line progressive readout for active gate */}
+          <div
+            className="rounded-xl px-3 py-2 text-xs flex items-center justify-between gap-2"
+            style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}
+          >
+            <span className="font-semibold" style={{ color: 'var(--ink)' }}>
+              {activeGate.label} · {activeGate.sub}
+            </span>
+            <span className="font-mono-num text-[11px] shrink-0" style={{ color: 'var(--ink-3)' }}>
+              Day {activeGate.day}/33
+            </span>
           </div>
         </div>
       </div>

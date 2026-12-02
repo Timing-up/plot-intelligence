@@ -9,7 +9,7 @@ interface ExpACalibrationProps {
   models: ExpAJudgeModel[];
 }
 
-export const ExpACalibration: React.FC<ExpACalibrationProps> = ({ arcs, note, models }) => {
+export const ExpACalibration: React.FC<ExpACalibrationProps> = ({ arcs, models }) => {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedCell, setSelectedCell] = useState<{ gt: string; pred: string } | null>(null);
 
@@ -38,11 +38,11 @@ export const ExpACalibration: React.FC<ExpACalibrationProps> = ({ arcs, note, mo
             <Grid3X3 className="w-3.5 h-3.5" />
             <span>热力图 ③ · 实验 A 自动裁判校准 7×7 混淆矩阵</span>
           </div>
-          <h3 className="font-editorial text-xl font-bold mt-1">
-            便宜裁判标转折点很准，但七类故事弧容易偏向“正能量圆满”
+          <h3 className="font-editorial text-lg font-semibold mt-0.5">
+            实验 A 自动裁判 7×7 校准混淆矩阵
           </h3>
-          <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--ink-3)' }}>
-            {note} 行 = 专家真值标签，列 = 自动裁判预测标签；点击任意有数字的格子查看裁判原始判断理由。
+          <p className="text-xs mt-0.5" style={{ color: 'var(--ink-3)' }}>
+            行 = 专家真值 · 列 = 裁判预测 · 点击任意数字格查看裁判原始判断理由
           </p>
         </div>
 

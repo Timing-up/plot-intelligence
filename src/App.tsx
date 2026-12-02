@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import rawData from './data/researchData.json';
 import type { ResearchData, TabId } from './types/research';
 import { Layout } from './components/Layout';
+import type { SeasonId } from './components/JiuzhaigouSky';
 import { CommandPalette } from './components/CommandPalette';
 import { HeroStoryArc } from './components/HeroStoryArc';
 import { ActivityHeatmap } from './components/ActivityHeatmap';
@@ -18,6 +19,7 @@ const data = rawData as unknown as ResearchData;
 
 const THEME_KEY = 'plot_atlas_theme_v1';
 const BLIND_KEY = 'plot_atlas_blind_mode_v1';
+const SEASON_KEY = 'plot_atlas_season_v1';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
@@ -34,6 +36,18 @@ export const App: React.FC = () => {
       // ignore
     }
     return 'light';
+  });
+
+  const [season, setSeason] = useState<SeasonId>(() => {
+    try {
+      const saved = localStorage.getItem(SEASON_KEY) as SeasonId | null;
+      if (saved === 'spring' || saved === 'summer' || saved === 'autumn' || saved === 'winter') {
+        return saved;
+      }
+    } catch {
+      // ignore
+    }
+    return 'summer';
   });
 
   const [blindMode, setBlindMode] = useState<boolean>(() => {
@@ -54,6 +68,14 @@ export const App: React.FC = () => {
       // ignore
     }
   }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SEASON_KEY, season);
+    } catch {
+      // ignore
+    }
+  }, [season]);
 
   useEffect(() => {
     try {
@@ -95,6 +117,8 @@ export const App: React.FC = () => {
       }}
       theme={theme}
       onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+      season={season}
+      onChangeSeason={setSeason}
       blindMode={blindMode}
       onToggleBlindMode={() => setBlindMode((b) => !b)}
       skyPaused={skyPaused}
@@ -105,7 +129,7 @@ export const App: React.FC = () => {
       issueOpenCount={openIssueCount}
     >
       {activeTab === 'overview' && (
-        <div className="space-y-6 animate-panel-enter">
+        <div className="space-y-5 animate-panel-enter">
           <HeroStoryArc
             data={data}
             blindMode={blindMode}
@@ -113,32 +137,31 @@ export const App: React.FC = () => {
             onGoTimeline={() => handleJump('timeline')}
           />
 
-          {/* 4 Verified KPI Tiles */}
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5" aria-label="核心实测数据概览">
+          {/* Compact 4 KPI Ribbon */}
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="核心实测数据概览">
             {data.meta.kpis.map((kpi) => (
-              <div key={kpi.label} className="manuscript-card p-4 flex flex-col justify-between gap-1.5">
-                <div className="text-xs font-medium" style={{ color: 'var(--ink-3)' }}>
-                  {kpi.label}
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono-num text-2xl sm:text-3xl font-bold" style={{ color: 'var(--ink)' }}>
-                    {kpi.value}
-                  </span>
-                  <span className="text-xs font-medium" style={{ color: 'var(--ink-3)' }}>
-                    {kpi.unit}
-                  </span>
-                </div>
-                <div className="text-[11px] leading-snug" style={{ color: 'var(--ink-3)' }}>
-                  {kpi.sub}
+              <div key={kpi.label} className="manuscript-card px-4 py-3.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium" style={{ color: 'var(--ink-3)' }}>
+                    {kpi.label}
+                  </div>
+                  <div className="flex items-baseline gap-1 mt-0.5">
+                    <span className="font-mono-num text-2xl font-bold" style={{ color: 'var(--ink)' }}>
+                      {kpi.value}
+                    </span>
+                    <span className="text-xs" style={{ color: 'var(--ink-3)' }}>
+                      {kpi.unit}
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
           </section>
 
-          {/* Heatmap ①: 36-Day Sprint Activity Calendar */}
+          {/* Compact Activity Strip */}
           <ActivityHeatmap days={data.sprintCalendar} />
 
-          {/* Four Parallel Hypotheses + Three Candidate Routes */}
+          {/* Interactive Evidence Flow Graph (Hypotheses -> Routes) */}
           <HypothesisBoard
             hypotheses={data.hypotheses}
             routes={data.candidateRoutes}
@@ -148,8 +171,7 @@ export const App: React.FC = () => {
       )}
 
       {activeTab === 'experiments' && (
-        <div className="space-y-6 animate-panel-enter">
-          {/* Heatmap ②: ConStory 9 Models x 19 Subtypes + Quote Inspection Drawer */}
+        <div className="space-y-5 animate-panel-enter">
           <ConStoryHeatmap
             models={data.constoryAudit.models}
             subtypes={data.constoryAudit.subtypes}
@@ -159,13 +181,11 @@ export const App: React.FC = () => {
             highlightModelId={highlightModelId}
           />
 
-          {/* Core Scientific Charts Grid */}
           <NarrativeCharts
             initialAudit={data.initialAudit}
             models={data.constoryAudit.models}
           />
 
-          {/* Heatmap ③: Experiment A Calibration 7x7 Confusion Matrix */}
           <ExpACalibration
             arcs={data.expA.arcs}
             note={data.expA.note}
