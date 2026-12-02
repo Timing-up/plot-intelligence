@@ -3,6 +3,7 @@ import rawData from './data/researchData.json';
 import type { ResearchData, TabId } from './types/research';
 import { Layout } from './components/Layout';
 import type { SeasonId } from './components/JiuzhaigouSky';
+import { FlipCountdown } from './components/FlipCountdown';
 import { CommandPalette } from './components/CommandPalette';
 import { HeroStoryArc } from './components/HeroStoryArc';
 import { ActivityHeatmap } from './components/ActivityHeatmap';
@@ -127,6 +128,7 @@ export const App: React.FC = () => {
       syncedAt={data.meta.syncedAt}
       planVersion={data.meta.planVersion}
       issueOpenCount={openIssueCount}
+      skyRightOverlay={<FlipCountdown deadlines={data.meta.deadlines} />}
     >
       {activeTab === 'overview' && (
         <div className="space-y-5 animate-panel-enter">
@@ -135,6 +137,7 @@ export const App: React.FC = () => {
             blindMode={blindMode}
             onGoExperiments={() => handleJump('experiments')}
             onGoTimeline={() => handleJump('timeline')}
+            onGoAssets={() => handleJump('assets')}
           />
 
           {/* Compact 4 KPI Ribbon */}

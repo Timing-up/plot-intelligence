@@ -9,6 +9,7 @@ interface JiuzhaigouSkyProps {
   onChangeSeason: (s: SeasonId) => void;
   paused: boolean;
   onTogglePause: () => void;
+  rightOverlay?: React.ReactNode;
 }
 
 const SEASONS: {
@@ -258,6 +259,7 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
   onChangeSeason,
   paused,
   onTogglePause,
+  rightOverlay,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -712,54 +714,66 @@ export const JiuzhaigouSky: React.FC<JiuzhaigouSkyProps> = ({
   const activeSeason = SEASONS.find((s) => s.id === season) || SEASONS[1];
 
   return (
-    <div className="relative w-full h-[290px] sm:h-[340px] overflow-hidden select-none">
+    <div className="relative w-full h-[324px] sm:h-[352px] overflow-hidden select-none">
       <canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />
 
-      {/* Top-left floating Liquid Glass controls: Pause + Four-Season Jiuzhaigou Switcher */}
-      <div className="absolute left-3 sm:left-6 top-15 sm:top-16 z-20 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onTogglePause}
-          className="liquid-glass pressable w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-          style={{ color: 'var(--ink)' }}
-          title={paused ? '继续九寨沟云海与水波动画' : '暂停背景动画'}
-          aria-label={paused ? '继续背景动画' : '暂停背景动画'}
-        >
-          {paused ? <Play className="w-3.5 h-3.5 ml-0.5" /> : <Pause className="w-3.5 h-3.5" />}
-        </button>
+      {/* Top Overlay Row aligned with Header: Left Four-Season Switcher & Right Mechanical Flip-Clock */}
+      <div className="absolute inset-x-0 top-15 sm:top-[68px] z-20 pointer-events-none px-3 sm:px-6">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          {/* Top-left floating Liquid Glass controls: Pause + Four-Season Jiuzhaigou Switcher */}
+          <div className="pointer-events-auto flex items-center gap-2 self-start">
+            <button
+              type="button"
+              onClick={onTogglePause}
+              className="liquid-glass pressable w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+              style={{ color: 'var(--ink)' }}
+              title={paused ? '继续九寨沟云海与水波动画' : '暂停背景动画'}
+              aria-label={paused ? '继续背景动画' : '暂停背景动画'}
+            >
+              {paused ? <Play className="w-3.5 h-3.5 ml-0.5" /> : <Pause className="w-3.5 h-3.5" />}
+            </button>
 
-        <div
-          className="liquid-glass rounded-full p-0.5 inline-flex items-center gap-0.5"
-          role="group"
-          aria-label="切换九寨沟五色海四季风景"
-        >
-          {SEASONS.map((s) => {
-            const Icon = s.icon;
-            const active = s.id === season;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => onChangeSeason(s.id)}
-                className={`pressable h-7 px-2.5 rounded-full inline-flex items-center gap-1 text-[11px] font-medium cursor-pointer ${
-                  active ? 'liquid-active-thumb' : ''
-                }`}
-                style={{ color: active ? 'var(--ink)' : 'var(--ink-2)' }}
-                title={`九寨沟 · ${s.label}（${s.tag}）`}
-              >
-                <Icon className="w-3 h-3" />
-                <span>{s.label}</span>
-              </button>
-            );
-          })}
+            <div
+              className="liquid-glass rounded-full p-0.5 inline-flex items-center gap-0.5"
+              role="group"
+              aria-label="切换九寨沟五色海四季风景"
+            >
+              {SEASONS.map((s) => {
+                const Icon = s.icon;
+                const active = s.id === season;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => onChangeSeason(s.id)}
+                    className={`pressable h-7 px-2.5 rounded-full inline-flex items-center gap-1 text-[11px] font-medium cursor-pointer ${
+                      active ? 'liquid-active-thumb' : ''
+                    }`}
+                    style={{ color: active ? 'var(--ink)' : 'var(--ink-2)' }}
+                    title={`九寨沟 · ${s.label}（${s.tag}）`}
+                  >
+                    <Icon className="w-3 h-3" />
+                    <span>{s.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <span
+              className="hidden lg:inline-flex liquid-glass rounded-full px-2.5 h-7 items-center text-[11px] font-medium"
+              style={{ color: 'var(--ink-2)' }}
+            >
+              九寨沟五色海 · {activeSeason.tag}
+            </span>
+          </div>
+
+          {/* Top-right floating Mechanical Flip-Clock Countdown */}
+          {rightOverlay && (
+            <div className="pointer-events-auto self-end sm:self-start">
+              {rightOverlay}
+            </div>
+          )}
         </div>
-
-        <span
-          className="hidden md:inline-flex liquid-glass rounded-full px-2.5 h-7 items-center text-[11px] font-medium"
-          style={{ color: 'var(--ink-2)' }}
-        >
-          九寨沟五色海 · {activeSeason.tag}
-        </span>
       </div>
     </div>
   );

@@ -32,6 +32,7 @@ interface LayoutProps {
   syncedAt: string;
   planVersion: string;
   issueOpenCount: number;
+  skyRightOverlay?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -64,6 +65,7 @@ export const Layout: React.FC<LayoutProps> = ({
   syncedAt,
   planVersion,
   issueOpenCount,
+  skyRightOverlay,
   children,
 }) => {
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
@@ -205,6 +207,7 @@ export const Layout: React.FC<LayoutProps> = ({
           onChangeSeason={onChangeSeason}
           paused={skyPaused}
           onTogglePause={onToggleSkyPaused}
+          rightOverlay={skyRightOverlay}
         />
       ) : (
         <div className="h-18 sm:h-20" />
