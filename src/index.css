@@ -542,6 +542,24 @@ body {
   }
 }
 
+@keyframes scenicBreathe {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, -5px, 0);
+  }
+}
+
+.scenic-breathe {
+  animation: scenicBreathe 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.scenic-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -554,6 +572,7 @@ body {
   .animate-arc-draw,
   .flip-flap-top,
   .flip-flap-bottom,
+  .scenic-breathe,
   .status-pulse::after {
     animation: none !important;
     transition: none !important;

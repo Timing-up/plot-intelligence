@@ -233,7 +233,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Main Content */}
       <main
         className={`flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 ${
-          showScenicBackdrop ? (blindMode ? 'pt-1' : '-mt-16 sm:-mt-20 relative z-10') : 'pt-2'
+          showScenicBackdrop ? (blindMode ? 'pt-1' : '-mt-16 sm:-mt-20 lg:-mt-22 relative z-10') : 'pt-2'
         }`}
       >
         {children}
