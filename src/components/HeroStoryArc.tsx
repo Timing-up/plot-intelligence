@@ -32,10 +32,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
   const tpHuman = data.initialAudit.narrative_discourse.turning_point_relative_pos.Human;
   const tpGpt = data.initialAudit.narrative_discourse.turning_point_relative_pos.GPT;
 
-  // Build smooth SVG trajectory coordinates for 0%..100% narrative progression
-  // Width 560, Height 150, padding left 24, right 24
   const mapX = (frac: number) => 24 + frac * 512;
-  // Stylized dramatic tension height for TP1..TP5 (inciting -> shift -> commit -> crisis trough -> climax peak)
   const humanPts = [
     { key: 'start', x: mapX(0), y: 112 },
     { key: 'tp1', x: mapX(tpHuman.tp1.mean), y: 94 },
@@ -75,26 +72,27 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-      {/* Left 7 cols: Editorial Masthead + Signature Interactive Story Arc */}
-      <div className="lg:col-span-7 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+      {/* Left 7 cols: Translucent Frosted Studio Hero + Signature Interactive Story Arc */}
+      <div className="lg:col-span-7 glass-panel p-5 sm:p-7 flex flex-col justify-between gap-5">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-medium"
               style={{ backgroundColor: 'var(--teal-soft)', color: 'var(--teal)' }}
             >
-              <Sparkles className="w-3 h-3" />
-              {data.meta.currentPhase}
+              <span className="status-pulse w-2 h-2 rounded-full inline-block" style={{ backgroundColor: 'var(--teal)', color: 'var(--teal)' }} />
+              <span>{data.meta.currentPhase}</span>
             </span>
             <span
-              className="font-mono-num px-2 py-1 rounded-full border text-[11px]"
-              style={{ borderColor: 'var(--border)', color: 'var(--ink-3)' }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium"
+              style={{ backgroundColor: 'var(--lilac-soft)', color: 'var(--lilac)' }}
             >
-              实证驱动 · 不预设结论
+              <Sparkles className="w-3 h-3" />
+              <span>实证驱动 · 不预设结论</span>
             </span>
           </div>
 
-          <h1 className="font-editorial text-2xl sm:text-3xl font-bold leading-snug tracking-tight">
+          <h1 className="font-editorial text-2xl sm:text-[30px] font-semibold leading-snug tracking-tight">
             {blindMode
               ? '面向大语言模型的情节结构、生成与评测研究档案'
               : 'Plot Intelligence：把“情节本身”从表层文笔里拆出来研究'}
@@ -107,12 +105,12 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
 
         {/* Signature Dual-Track Narrative Tension Wave */}
         <div
-          className="rounded-xl border p-4"
-          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)' }}
+          className="rounded-2xl border p-4"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div>
-              <h2 className="text-xs font-semibold tracking-wide uppercase" style={{ color: 'var(--ink-2)' }}>
+              <h2 className="text-xs font-semibold tracking-wide" style={{ color: 'var(--ink-2)' }}>
                 核心已测信号 · 5 个转折点位置对比（Narrative-Discourse 439 篇专家标注）
               </h2>
               <p className="text-[11px] mt-0.5" style={{ color: 'var(--ink-3)' }}>
@@ -143,7 +141,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                 width={mapX(tpHuman.tp5.mean) - mapX(tpGpt.tp5.mean)}
                 height={114}
                 fill="var(--vermilion-soft)"
-                rx="4"
+                rx="6"
               />
               <text
                 x={(mapX(tpGpt.tp5.mean) + mapX(tpHuman.tp5.mean)) / 2}
@@ -162,7 +160,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                 textAnchor="middle"
                 fontSize="9"
                 fill="var(--vermilion)"
-                opacity="0.85"
+                opacity="0.88"
               >
                 高潮空窗区
               </text>
@@ -310,11 +308,11 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
         </div>
       </div>
 
-      {/* Right 5 cols: Multi-Conference Countdown & Gate Rail */}
-      <div className="lg:col-span-5 manuscript-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+      {/* Right 5 cols: Frosted Glass Multi-Conference Countdown & 3x2 Gate Deck */}
+      <div className="lg:col-span-5 glass-panel p-5 sm:p-7 flex flex-col justify-between gap-4">
         <div className="space-y-3.5">
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--vermilion)' }}>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide" style={{ color: 'var(--vermilion)' }}>
               <Clock className="w-3.5 h-3.5" />
               <span>投稿倒计时 · 实时 AoE 锚点</span>
             </div>
@@ -343,10 +341,10 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedDeadlineId(dl.id)}
-                  className="pressable px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer"
+                  className="pressable px-2.5 py-1 rounded-full text-[11px] font-medium border cursor-pointer"
                   style={{
-                    backgroundColor: active ? 'var(--navy)' : 'var(--surface-2)',
-                    borderColor: active ? 'var(--navy)' : 'var(--border)',
+                    backgroundColor: active ? 'var(--vermilion)' : 'var(--surface)',
+                    borderColor: active ? 'var(--vermilion)' : 'var(--border)',
                     color: active ? '#FFFFFF' : 'var(--ink-2)',
                   }}
                 >
@@ -359,9 +357,9 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
           {/* Active Deadline Headline */}
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-editorial text-xl font-bold">{activeDeadline.name}</h2>
+              <h2 className="font-editorial text-xl font-semibold">{activeDeadline.name}</h2>
               <span
-                className="text-[11px] px-2 py-0.5 rounded font-medium shrink-0"
+                className="text-[11px] px-2.5 py-0.5 rounded-full font-medium shrink-0"
                 style={{ backgroundColor: 'var(--vermilion-soft)', color: 'var(--vermilion)' }}
               >
                 {activeDeadline.role}
@@ -372,7 +370,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             </p>
           </div>
 
-          {/* Archival Flip-Clock Style Counter */}
+          {/* Tactile Studio Flip-Clock Counter */}
           <div className="grid grid-cols-4 gap-2.5">
             {[
               { val: String(countdown.days), unit: '天 DAYS' },
@@ -382,10 +380,11 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             ].map((slot, i) => (
               <div
                 key={slot.unit}
-                className="rounded-xl border py-3 px-2 text-center relative overflow-hidden"
+                className="rounded-2xl border py-3 px-2 text-center relative overflow-hidden"
                 style={{
-                  backgroundColor: 'var(--bg)',
+                  backgroundColor: 'var(--surface)',
                   borderColor: i === 0 ? 'color-mix(in srgb, var(--vermilion) 45%, var(--border))' : 'var(--border)',
+                  boxShadow: 'var(--shadow-hair)',
                 }}
               >
                 <div
@@ -406,7 +405,7 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
           </p>
         </div>
 
-        {/* 33-Day Sprint Gate Rail */}
+        {/* 33-Day Sprint Gate Deck (3x2) */}
         <div className="pt-3.5 border-t" style={{ borderColor: 'var(--border)' }}>
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-xs font-semibold" style={{ color: 'var(--ink-2)' }}>
@@ -426,10 +425,10 @@ export const HeroStoryArc: React.FC<HeroStoryArcProps> = ({
             {gates.map((g) => (
               <div
                 key={g.id}
-                className="rounded-lg border px-2.5 py-2 text-left"
+                className="rounded-xl border px-2.5 py-2 text-left"
                 style={{
-                  backgroundColor: g.id === 'G1A' ? 'var(--vermilion-soft)' : 'var(--bg)',
-                  borderColor: g.id === 'G1A' ? 'color-mix(in srgb, var(--vermilion) 45%, transparent)' : 'var(--border)',
+                  backgroundColor: g.id === 'G1A' ? 'var(--vermilion-soft)' : 'var(--surface)',
+                  borderColor: g.id === 'G1A' ? 'color-mix(in srgb, var(--vermilion) 42%, transparent)' : 'var(--border)',
                 }}
               >
                 <div className="flex items-center justify-between gap-1">

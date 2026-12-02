@@ -139,8 +139,9 @@ export const ConStoryHeatmap: React.FC<ConStoryHeatmapProps> = ({
                 onClick={() => setMetric(opt.id)}
                 className="pressable px-2.5 py-1 rounded-md font-medium cursor-pointer whitespace-nowrap"
                 style={{
-                  backgroundColor: metric === opt.id ? 'var(--navy)' : 'transparent',
-                  color: metric === opt.id ? '#FFFFFF' : 'var(--ink-2)',
+                  backgroundColor: metric === opt.id ? 'var(--surface)' : 'transparent',
+                  color: metric === opt.id ? 'var(--ink)' : 'var(--ink-3)',
+                  boxShadow: metric === opt.id ? 'var(--shadow-hair)' : 'none',
                 }}
               >
                 {opt.label}

@@ -62,9 +62,9 @@ export const ExpACalibration: React.FC<ExpACalibrationProps> = ({ arcs, note, mo
                 }}
                 className="pressable px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer"
                 style={{
-                  backgroundColor: isSel ? 'var(--navy)' : 'var(--bg)',
-                  borderColor: isSel ? 'var(--navy)' : 'var(--border)',
-                  color: isSel ? '#FFFFFF' : 'var(--ink-2)',
+                  backgroundColor: isSel ? 'var(--vermilion-soft)' : 'var(--bg)',
+                  borderColor: isSel ? 'var(--vermilion)' : 'var(--border)',
+                  color: isSel ? 'var(--vermilion)' : 'var(--ink-2)',
                 }}
               >
                 <span>{m.judgeModel}</span>

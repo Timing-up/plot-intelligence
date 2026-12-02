@@ -22,6 +22,7 @@ const BLIND_KEY = 'plot_atlas_blind_mode_v1';
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [skyPaused, setSkyPaused] = useState(false);
   const [assetQueryHint, setAssetQueryHint] = useState('');
   const [highlightModelId, setHighlightModelId] = useState<string | undefined>(undefined);
 
@@ -96,6 +97,8 @@ export const App: React.FC = () => {
       onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
       blindMode={blindMode}
       onToggleBlindMode={() => setBlindMode((b) => !b)}
+      skyPaused={skyPaused}
+      onToggleSkyPaused={() => setSkyPaused((p) => !p)}
       onOpenSearch={() => setSearchOpen(true)}
       syncedAt={data.meta.syncedAt}
       planVersion={data.meta.planVersion}

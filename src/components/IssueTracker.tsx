@@ -68,9 +68,9 @@ export const IssueTracker: React.FC<IssueTrackerProps> = ({ issues }) => {
                 onClick={() => setTypeFilter(f.id)}
                 className="pressable px-3 py-1.5 rounded-lg border font-medium cursor-pointer"
                 style={{
-                  backgroundColor: typeFilter === f.id ? 'var(--navy)' : 'var(--bg)',
-                  borderColor: typeFilter === f.id ? 'var(--navy)' : 'var(--border)',
-                  color: typeFilter === f.id ? '#FFFFFF' : 'var(--ink-2)',
+                  backgroundColor: typeFilter === f.id ? 'var(--vermilion-soft)' : 'var(--bg)',
+                  borderColor: typeFilter === f.id ? 'var(--vermilion)' : 'var(--border)',
+                  color: typeFilter === f.id ? 'var(--vermilion)' : 'var(--ink-2)',
                 }}
               >
                 {f.label}

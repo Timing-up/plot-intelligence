@@ -90,8 +90,9 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
               onClick={() => setView('data_bench')}
               className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium cursor-pointer"
               style={{
-                backgroundColor: view === 'data_bench' ? 'var(--navy)' : 'transparent',
-                color: view === 'data_bench' ? '#FFFFFF' : 'var(--ink-2)',
+                backgroundColor: view === 'data_bench' ? 'var(--surface)' : 'transparent',
+                color: view === 'data_bench' ? 'var(--ink)' : 'var(--ink-3)',
+                boxShadow: view === 'data_bench' ? 'var(--shadow-hair)' : 'none',
               }}
             >
               <Database className="w-3.5 h-3.5" />
@@ -104,8 +105,9 @@ export const AssetLibrary: React.FC<AssetLibraryProps> = ({
               onClick={() => setView('papers')}
               className="pressable inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium cursor-pointer"
               style={{
-                backgroundColor: view === 'papers' ? 'var(--navy)' : 'transparent',
-                color: view === 'papers' ? '#FFFFFF' : 'var(--ink-2)',
+                backgroundColor: view === 'papers' ? 'var(--surface)' : 'transparent',
+                color: view === 'papers' ? 'var(--ink)' : 'var(--ink-3)',
+                boxShadow: view === 'papers' ? 'var(--shadow-hair)' : 'none',
               }}
             >
               <BookMarked className="w-3.5 h-3.5" />
